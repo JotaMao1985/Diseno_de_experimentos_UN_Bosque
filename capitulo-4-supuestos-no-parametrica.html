@@ -3881,7 +3881,10 @@
        fondo claro en línea; el `table th` del curso les pone letra blanca, y
        sin esto la cabecera sale blanca sobre blanco. Se vio en la primera
        captura. */
-    .simulacro-caso table th {
+    .simulacro-caso table th,
+    .simulacro-enunciado table th {
+      /* Las tablas de los enunciados del simulacro heredaban el blanco de las
+         cabeceras sobre un fondo lila claro (auditoría del cap. 7, dic 2026). */
       color: #012820;
     }
 
@@ -8853,7 +8856,15 @@ const SOLUCIONES_CAP4 = {"capitulo":4,"fecha_corte":"2026-11-22","semilla":2026,
         // Defensivo: las preguntas de seleccion multiple no declaran
         // `retroAcierto`, y sin esta guarda el estudiante veia la palabra
         // "undefined" detras de "Correcto". (Bug encontrado auditando el cap. 6.)
-        retro.innerHTML = encabezado + (textoRetro || '');
+        // Si la retroalimentación ya empieza por «Correcto», el encabezado no se
+        // repite: salía «Correcto. Correcto, y conviene…» (auditoría del cap. 7,
+        // dic 2026).
+        let cuerpo = textoRetro || '';
+        if (acierto) {
+          cuerpo = cuerpo.replace(/^\s*(?:<strong>)?(?:Correcto|Exacto)(?:<\/strong>)?[.,:]?\s*/, '');
+          cuerpo = cuerpo.charAt(0).toUpperCase() + cuerpo.slice(1);
+        }
+        retro.innerHTML = encabezado + cuerpo;
         retro.hidden = false;
         katexEn(retro);
         actualizarMarcador();
@@ -9035,7 +9046,11 @@ const SOLUCIONES_CAP4 = {"capitulo":4,"fecha_corte":"2026-11-22","semilla":2026,
               // declaran `retroAcierto`: se junta la retroalimentacion de las
               // opciones correctas, que ya estaba escrita y no se mostraba.
               cerrar(i, bloque, true, p.retroAcierto || p.opciones
-                .filter(o => o.correcta).map(o => o.retro).filter(Boolean).join(' '));
+                .filter(o => o.correcta).map(o => o.retro).filter(Boolean)
+                // Cada retro de una opción correcta empieza por «Correcto»: juntas
+                // decían «Correcto» tres veces (auditoría del cap. 7, dic 2026).
+                .map(r => r.replace(/^\s*(?:<strong>)?(?:Correcto|Exacto)(?:<\/strong>)?[.,:]?\s*/, ''))
+                .map(r => r.charAt(0).toUpperCase() + r.slice(1)).join(' '));
               // No hay desglose: acertar aquí significa haber juzgado bien
               // TODAS las opciones, así que no queda nada que explicar.
             } else if (estado[i].intentos === 1) {
@@ -9410,6 +9425,14 @@ const SOLUCIONES_CAP4 = {"capitulo":4,"fecha_corte":"2026-11-22","semilla":2026,
         if (columna.tipo === 'texto') return valor === undefined ? '' : String(valor);
         if (valor === null || valor === undefined || !Number.isFinite(Number(valor))) return '—';
         const d = columna.decimales === undefined ? 2 : columna.decimales;
+        // Un valor que no es cero y que con esos decimales se redondearía a
+        // cero no se escribe «0.000000»: se escribe «< 0.000001». Lo vio la
+        // auditoría del capítulo 6 en sus valores p (dic 2026). La ordenación
+        // sigue usando el valor exacto.
+        const umbral = Math.pow(10, -d);
+        if (Number(valor) !== 0 && Math.abs(Number(valor)) < umbral / 2) {
+          return (Number(valor) < 0 ? '> −' : '< ') + umbral.toFixed(d) + (columna.sufijo || '');
+        }
         // Punto decimal y sin agrupar miles (ver «Cifras con punto decimal»).
         // 'en-US' solo aporta el punto: el redondeo es el mismo que con 'es-CO'.
         return Number(valor).toLocaleString('en-US', {
@@ -9517,6 +9540,23 @@ const SOLUCIONES_CAP4 = {"capitulo":4,"fecha_corte":"2026-11-22","semilla":2026,
 
         marco.innerHTML = '';
         marco.appendChild(tabla);
+
+        // loadModule compone KaTeX una sola vez, al abrir el módulo, y cada
+        // clic en una cabecera reconstruye la tabla con innerHTML: sin esto,
+        // la descripción y los títulos con fórmulas se quedaban en LaTeX crudo
+        // desde el primer reordenamiento. Las opciones son las de loadModule,
+        // y retropropaga_ranking.py exige que sigan siéndolo. Sin KaTeX (sin
+        // internet) la tabla se queda en crudo, pero sigue ordenando.
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(marco, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ]
+          });
+        }
       }
 
       dibuja();

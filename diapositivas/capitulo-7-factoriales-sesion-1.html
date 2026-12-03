@@ -127,7 +127,7 @@
         :root[data-tema="ucompensar"] .idea .etq-idea,
         :root[data-tema="ucompensar"] .ra-caja .etq { color: rgba(var(--primary-rgb), 0.85); }
         :root[data-tema="ucompensar"] .pie { color: #566B7F; }
-        :root[data-tema="ucompensar"] .cierre .pie { color: rgba(255, 255, 255, 0.62); }
+        :root[data-tema="ucompensar"] .cierre .pie, :root[data-tema="ucompensar"] .gancho .pie { color: rgba(255, 255, 255, 0.62); }
         :root[data-tema="ucompensar"] .item-seccion.hecha { color: rgba(255, 255, 255, 0.6); }
         :root[data-tema="ucompensar"] .item-seccion.actual,
         :root[data-tema="ucompensar"] #indice .item-seccion.actual,
@@ -140,7 +140,10 @@
         :root[data-tema="ucompensar"] .codigo.con-foco .linea.foco { background: rgba(var(--secondary-rgb), 0.10); }
         :root[data-tema="ucompensar"] .diapo.idea { background: linear-gradient(135deg, rgba(105, 30, 122, 0.06), rgba(244, 98, 1, 0.08)), #fff; }
         :root[data-tema="ucompensar"] .portada h1,
-        :root[data-tema="ucompensar"] .principal h2 { font-weight: 700; }
+        :root[data-tema="ucompensar"] .principal h2,
+        :root[data-tema="ucompensar"] .idea h2,
+        :root[data-tema="ucompensar"] .gancho h2 { font-weight: 700; }
+        :root[data-tema="ucompensar"] .dato .cifra, :root[data-tema="ucompensar"] .numero-grande { font-weight: 900; }
         :root[data-tema="ucompensar"] .cierre .cuerpo h3 { color: var(--gold); }
         :root[data-tema="ucompensar"] .caja.warn { border-color: #B84A00; background: #FFF7ED; }
         :root[data-tema="ucompensar"] .caja.warn .caja-etiqueta { background: #B84A00; }
@@ -151,7 +154,7 @@
         :root[data-tema="ucompensar"] .codigo.con-foco .linea { opacity: 0.85; }
         :root[data-tema="ucompensar"] .codigo.con-foco .linea.foco { opacity: 1; }
         :root[data-tema="ucompensar"] .pie .num { color: #566B7F; }
-        :root[data-tema="ucompensar"] .cierre .pie .num { color: rgba(255, 255, 255, 0.7); }
+        :root[data-tema="ucompensar"] .cierre .pie .num, :root[data-tema="ucompensar"] .gancho .pie .num { color: rgba(255, 255, 255, 0.7); }
         :root[data-tema="ucompensar"] .lateral .capitulo span { color: var(--gold); }
         :root[data-tema="ucompensar"] td mjx-container:not([display="true"]) { font-size: 125%; }
 
@@ -353,10 +356,16 @@
 
         .cuerpo mark { background: rgba(253, 185, 19, 0.35); color: inherit; padding: 0 0.15em; border-radius: 3px; }
 
+        /* Lo accesorio, de verdad pequeño: una aclaración no compite con la idea. */
+        .cuerpo small { font-size: 0.74em; color: var(--gris); }
+
+        /* La frase que remata la diapositiva: una banda, no un párrafo más. */
         .cita {
             margin: 0.4em 0 0.8em;
-            padding: 0.1em 0 0.1em 0.9em;
+            padding: 0.1em 0 0.1em 0.9em;   /* las medidas de antes: la banda no le quita ancho ni alto al texto */
             border-left: 4px solid var(--secondary);
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(90deg, rgba(var(--secondary-rgb), 0.09) 0%, rgba(var(--secondary-rgb), 0.02) 70%, transparent 100%);
             color: var(--primary);
             font-weight: 600;
             font-size: 1.08em;
@@ -366,12 +375,15 @@
         .cita p { margin: 0 0 0.3em; }
 
         /* --- Tablas: las de `prose-lp` -------------------------------- */
+        /* Proyectada, la rejilla completa pesa más que las cifras: solo filetes
+           horizontales y cabecera con el color del curso. Las medidas (cuerpo,
+           relleno) son las de antes: ninguna tabla que cabía deja de caber. */
         .cuerpo table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.82em;
             margin: 0.2em 0 0.8em;
-            background: #fff;
+            background: transparent;
         }
 
         .cuerpo th {
@@ -379,15 +391,20 @@
             color: var(--navy);
             text-align: left;
             padding: 0.5em 0.75em;
-            border: 1px solid var(--borde);
+            border: 0;
+            border-bottom: 2px solid var(--primary);
             font-weight: 700;
         }
 
         .cuerpo td {
             padding: 0.5em 0.75em;
-            border: 1px solid var(--borde);
+            border: 0;
+            border-bottom: 1px solid var(--borde);
             vertical-align: top;
         }
+
+        .cuerpo tbody tr:last-child td { border-bottom: 0; }
+        .cierre .cuerpo td { border-bottom-color: rgba(255, 255, 255, 0.14); }
 
         /* --- Columnas -------------------------------------------------- */
         .columnas {
@@ -679,11 +696,21 @@
             font-size: 11.5px;
             color: var(--gris-claro);
             letter-spacing: 0.02em;
+            z-index: 3;
         }
 
         .pie .num { font-weight: 700; color: var(--gris); font-variant-numeric: tabular-nums; }
         .pie .sello { display: inline-flex; align-items: center; gap: 10px; }
-        .pie .sello::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); }
+        .pie .sello::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); flex-shrink: 0; }
+
+        /* La cita bibliográfica (`fuente=`) vive aquí, no en el cuerpo: se puede
+           leer de cerca y no le quita sitio ni peso a lo que se proyecta. */
+        .pie.con-fuente { align-items: flex-end; gap: 28px; }
+        .pie .fuente { color: var(--gris); font-size: 12.5px; line-height: 1.35; letter-spacing: 0; max-width: 1010px; align-items: flex-start; }
+        .pie .fuente::before { margin-top: 7px; }
+        .pie .fuente code { font-size: 0.92em; }
+        .pie.con-fuente .num { white-space: nowrap; }
+        .cierre .pie .fuente, .gancho .pie .fuente { color: rgba(255, 255, 255, 0.62); }
 
         /* ============================================================
            PORTADA
@@ -814,6 +841,26 @@
         .principal .gancho { margin-top: 26px; font-size: 22px; line-height: 1.45; color: var(--primary); font-weight: 600; border-left: 3px solid var(--secondary); padding-left: 16px; }
         .principal .gancho p { margin: 0 0 0.3em; }
 
+        /* El divisor es un cambio de acto, no un índice: la barra lateral cede
+           ancho y el título de la sección manda en la lámina. */
+        .seccion .lateral { width: 340px; padding-right: 22px; }
+        .seccion .principal {
+            padding-left: 84px;
+            background:
+                radial-gradient(620px 440px at 100% 0%, rgba(var(--secondary-rgb), 0.11), transparent 70%),
+                radial-gradient(520px 380px at 0% 100%, rgba(var(--primary-rgb), 0.06), transparent 70%);
+        }
+        .seccion .parte { font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-texto); margin-bottom: 14px; }
+        .seccion .numero-grande { font-size: 156px; margin-bottom: 14px; }
+        .seccion .principal h2 { font-size: 54px; line-height: 1.06; max-width: 760px; }
+        .seccion .principal .gancho { font-size: 25px; line-height: 1.4; margin-top: 30px; border-left-width: 5px; padding-left: 20px; max-width: 740px; }
+        .seccion .enlace-material { left: 84px; }
+        .diapo.activa.seccion .numero-grande { animation: entrarNumero 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        @keyframes entrarNumero {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .enlace-material {
             position: absolute;
             left: 72px;
@@ -850,8 +897,76 @@
         .idea .marco { justify-content: center; padding: 60px 110px 70px; }
         .idea .etq-idea { display: flex; align-items: center; gap: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700; color: rgba(var(--primary-rgb), 0.62); margin-bottom: 26px; }
         .idea .etq-idea .punto { width: 38px; height: 38px; border-radius: 999px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25); }
-        .idea h2 { margin: 0; font-size: 46px; line-height: 1.2; font-weight: 700; color: var(--primary); border-left: 6px solid var(--secondary); padding-left: 30px; letter-spacing: -0.01em; }
-        .idea .cuerpo { flex: 0 1 auto; margin-top: 28px; padding-left: 36px; color: #475569; font-size: calc(24px * var(--k)); }
+        .idea h2 { margin: 0; font-size: 50px; line-height: 1.16; font-weight: 800; color: var(--primary); border-left: 8px solid var(--secondary); padding-left: 30px; letter-spacing: -0.015em; }
+        .idea .cuerpo { flex: 0 1 auto; margin-top: 30px; padding-left: 38px; color: #475569; font-size: calc(25px * var(--k)); }
+        /* Que la regla que se llevan se reconozca desde el fondo del aula y en
+           la hoja de contactos: una banda del degradado a todo lo alto y un
+           brillo del color secundario en la esquina. */
+        .diapo.idea::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--grad); z-index: 1; }
+        .diapo.idea::after { content: ''; position: absolute; inset: 0; background: radial-gradient(680px 460px at 100% 100%, rgba(var(--secondary-rgb), 0.16), transparent 70%); pointer-events: none; }
+        .idea .marco, .pregunta .marco { z-index: 2; }
+
+        /* --- Pregunta: un lavado del color claro, para que se note el cambio -- */
+        .diapo.pregunta { background: linear-gradient(180deg, var(--lila) 0%, #fff 62%); }
+
+        /* --- Gancho: el problema o la pregunta que abre, a lámina completa -- */
+        .diapo.gancho { background: var(--grad-navy); color: #fff; }
+        .gancho .brillo {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(720px 460px at 100% 0%, rgba(var(--secondary-rgb), 0.30), transparent 70%),
+                radial-gradient(520px 420px at 0% 100%, rgba(var(--primary-rgb), 0.55), transparent 70%);
+            pointer-events: none;
+        }
+        .gancho .marco { justify-content: center; padding: 60px 110px 76px; }
+        .gancho .etq-gancho { display: flex; align-items: center; gap: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; color: var(--gold); margin-bottom: 28px; }
+        .gancho .etq-gancho .punto { width: 38px; height: 38px; border-radius: 999px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+        .gancho h2 { margin: 0; font-size: 56px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; max-width: 1000px; }
+        .gancho .cuerpo { flex: 0 1 auto; margin-top: 30px; color: rgba(255, 255, 255, 0.82); font-size: calc(26px * var(--k)); max-width: 940px; }
+        .gancho .cuerpo strong { color: #fff; }
+        .gancho .cuerpo li::marker { color: var(--gold); }
+        .gancho .cuerpo code:not(pre code) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .gancho .cuerpo .cita { color: #fff; background: rgba(255, 255, 255, 0.07); }
+        .gancho .caja { color: var(--texto); }
+        .gancho .pie { color: rgba(255, 255, 255, 0.45); }
+        .gancho .pie .num { color: rgba(255, 255, 255, 0.7); }
+
+        /* --- Dato: una cifra que se lee desde la última fila --------------- */
+        .diapo.dato { background: linear-gradient(135deg, #fff 0%, #fff 55%, rgba(var(--secondary-rgb), 0.07) 100%); }
+        .dato .marco { justify-content: center; padding: 56px 110px 72px; }
+        .dato .antetitulo { margin-bottom: 6px; }
+        .dato .cifra {
+            width: fit-content;
+            max-width: 100%;
+            padding-right: 0.04em;
+            font-size: var(--cifra, 170px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+        .dato h2 { margin: 0; font-size: 40px; line-height: 1.18; font-weight: 700; color: var(--tinta); letter-spacing: -0.01em; max-width: 980px; }
+        .dato .cuerpo { flex: 0 1 auto; margin-top: 20px; color: #475569; font-size: calc(24px * var(--k)); max-width: 940px; }
+        .diapo.activa.dato .cifra { animation: entrarNumero 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+        /* --- Plena: la figura manda; el título, arriba y compacto ---------- */
+        .plena .marco { padding: 26px 48px 52px; }
+        .plena .cabecera { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; gap: 0; }
+        .plena .ficha-icono { display: none; }
+        .plena .antetitulo { font-size: 11.5px; margin-bottom: 2px; }
+        .plena .cabecera h2 { font-size: 28px; }
+        .plena .figura { --alto: 520px; margin-bottom: 0.2em; }
+        .plena .cuerpo { font-size: calc(21px * var(--k)); }
+        .plena .cuerpo > p, .plena .cuerpo > .cita { text-align: center; }
+        .plena .cuerpo > .cita { border-left: 0; border-radius: 12px; background: rgba(var(--secondary-rgb), 0.07); }
+        .plena .pie { left: 48px; right: 48px; }
 
         .chip-ejercicio {
             display: inline-flex;
@@ -915,6 +1030,13 @@
         ============================================================ */
         #progreso { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: rgba(226, 232, 240, 0.7); z-index: 20; }
         #progreso > div { height: 100%; background: var(--grad); transition: width 0.5s ease; width: 0; }
+        /* Una muesca donde empieza cada sección: cuánto falta se ve por actos. */
+        #progreso .muesca { position: absolute; top: 0; width: 2px; height: 100%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.18); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .diapo.activa > .marco, .diapo.activa.seccion .numero-grande, .diapo.activa.dato .cifra { animation: none; }
+            .paso { transition: none; }
+        }
 
         .btn-redondo {
             position: fixed;
@@ -1060,7 +1182,7 @@
 
         body.revision #controles, body.revision #btn-menu { display: none; }
         body.revision .paso { transition: none; }
-        body.revision .diapo.activa > .marco { animation: none; }
+        body.revision .diapo.activa > .marco, body.revision .diapo.activa .numero-grande, body.revision .diapo.activa .cifra { animation: none; }
 
         /* Revisión: diapositivas que no caben */
         .aviso-revision {
@@ -1090,6 +1212,9 @@
         #panel-presentador .barra { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
         #panel-presentador .reloj { font-size: 30px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
         #panel-presentador .reloj small { font-size: 13px; color: var(--gold); font-weight: 600; margin-left: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+        #panel-presentador .ritmo { margin-left: 12px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); }
+        #panel-presentador .ritmo:empty { display: none; }
+        #panel-presentador .ritmo.atras { background: var(--gold); color: #1E293B; }
         #panel-presentador .hueco { border-radius: 10px; }
         #panel-presentador .derecha { display: flex; flex-direction: column; gap: 14px; min-height: 0; pointer-events: auto; }
         #panel-presentador .etq { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
@@ -1211,9 +1336,18 @@
             <h2 style="margin-bottom:34px">Lo que vamos a construir hoy</h2>
             <div class="ra-caja"><div class="etq">Objetivo de la sesión</div><div class="ra">Distinguir efecto principal e interacción y leer un gráfico de interacción, partir la variación de un factorial de dos factores en cuatro trozos, leer su tabla empezando por la interacción y, si la hay, comparar los niveles de un factor dentro de cada nivel del otro.</div></div>
             <div class="chips"><span>Efecto principal</span><span>Interacción</span><span>Factorial frente a OFAT</span><span>Tabla ANOVA de dos factores</span><span>Comparaciones fijando el otro factor</span><span>Potencia</span></div>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">2 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">2 / 45</span></div>
         </div>
     </div>
+</section>
+<section class="diapo gancho">
+    <div class="brillo"></div>
+    <div class="marco">
+        <div class="etq-gancho"><span class="punto"><i aria-hidden="true" class="fas fa-question"></i></span>La pregunta de hoy</div>
+        <h2>Tu equipo trabajará a temperaturas que no controlas. ¿Con qué material haces la batería?</h2>
+        <div class="cuerpo"><p>Es la pregunta de un ingeniero con tres materiales para la placa. Para responderla hacen falta dos ideas: <strong>efecto principal</strong> e <strong>interacción</strong>.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), ejemplo 5.1, §5.3.1, pp. 183–184 · módulo 7.2</span></span><span class="num">3 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1225,11 +1359,12 @@
             <div class="lista-secciones"><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 1 de 7</div>
             <div class="numero-grande">01</div>
             <h2>Efecto principal e interacción</h2>
-            <div class="gancho"><p>Dos factores que interesan a la vez, con todos sus niveles combinados.</p></div>
+            <div class="gancho"><p>Dos factores que interesan a la vez, con todos sus niveles combinados. ¿Basta con mirar el efecto de cada uno por separado?</p></div>
             <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-1" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.1 Efecto principal, interacción y la ventaja del factorial <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">3 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">4 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1245,11 +1380,10 @@
 <li>Los factores quedan <strong>cruzados</strong>: cada nivel de \(A\) aparece con cada nivel de \(B\)</li>
 <li>Lo contrario es el diseño anidado del capítulo 9</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Ningún factor se descuenta: se estudia cómo actúan juntos.</p></div>
-<p><small>Fuente: Montgomery (2017), §5.1, pp. 179–180 · módulo 7.1</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Ningún factor se descuenta: se estudia cómo actúan juntos.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">4 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.1, pp. 179–180 · módulo 7.1</span></span><span class="num">5 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1267,12 +1401,11 @@
 <div class="col"><p>$$A = \tfrac{40+52}{2} - \tfrac{20+30}{2} = 46 - 25 = 21$$</p>
 <p>$$B = \tfrac{30+52}{2} - \tfrac{20+40}{2} = 41 - 30 = 11$$</p>
 <p>$$AB = \tfrac{1}{2}\big[(52-30) - (40-20)\big] = \tfrac{1}{2}(22-20) = 1$$</p>
-<div class="cita"><p><strong>Dato.</strong> El efecto de \(A\) vale 20 con \(B\) bajo y 22 con \(B\) alto: casi el mismo, y por eso \(AB = 1\).</p></div>
-<p><small>Fuente: Montgomery (2017), §5.1 y figura 5.1, pp. 180–181 · módulo 7.1</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> El efecto de \(A\) vale 20 con \(B\) bajo y 22 con \(B\) alto: casi el mismo, y por eso \(AB = 1\).</p></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">5 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.1 y figura 5.1, pp. 180–181 · módulo 7.1</span></span><span class="num">6 / 45</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1288,11 +1421,10 @@
 <li>El experimento está mal diseñado: hacen falta réplicas.</li>
 <li>Hay que quitar la interacción para leer los efectos principales.</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>2</span><div class="caja-cuerpo"><p>Dentro de \(B\) bajo, \(A\) sube la respuesta 20; dentro de \(B\) alto, la baja 18. Lo que hay que reportar es la interacción, \(-19\): el efecto de \(A\) depende de \(B\).</p></div></div></div>
-<p><small>Fuente: autoevaluación del módulo 7.12, pregunta 1 · módulo 7.1</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>2</span><div class="caja-cuerpo"><p>Dentro de \(B\) bajo, \(A\) sube la respuesta 20; dentro de \(B\) alto, la baja 18. Lo que hay que reportar es la interacción, \(-19\): el efecto de \(A\) depende de \(B\).</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">6 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: autoevaluación del módulo 7.12, pregunta 1 · módulo 7.1</span></span><span class="num">7 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1306,21 +1438,19 @@
 <div class="col"><div class="caja ejemplo"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-flask"></i>Dato · construcción del capítulo</span><div class="caja-cuerpo"><p>La figura 5.1 de Montgomery con el 52 cambiado por 12.</p></div></div>
 <div class="paso"><p>\(A = \tfrac{40+12}{2} - \tfrac{20+30}{2} = 26 - 25 = 1\)</p>
 <p>\(AB = \tfrac{1}{2}\big[(12-30) - (40-20)\big] = -19\)</p>
-<div class="cita"><p><strong>Interpretación.</strong> El +1 es el promedio de +20 y −18: no describe nada que pase en el experimento.</p></div></div>
-<p><small>Fuente: módulo 7.1 (bloque «Efectos de un factorial de dos por dos»); Montgomery (2017), figura 5.1, p. 180</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> El +1 es el promedio de +20 y −18: no describe nada que pase en el experimento.</p></div></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">7 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.1 (bloque «Efectos de un factorial de dos por dos»); Montgomery (2017), figura 5.1, p. 180</span></span><span class="num">8 / 45</span></div>
 </section>
 <section class="diapo idea">
     <div class="marco">
         <div class="etq-idea"><span class="punto"><i aria-hidden="true" class="fas fa-compass"></i></span>Idea clave · Interpretación</div>
         <h2>La interacción se mira primero: decide si las medias marginales se pueden leer</h2>
-        <div class="cuerpo"><p>Cuando la interacción es grande, los efectos principales correspondientes casi no tienen significado práctico.</p>
-<p><small>Fuente: Montgomery (2017), §5.1, p. 182 · módulo 7.1</small></p></div>
+        <div class="cuerpo"><p>Cuando la interacción es grande, los efectos principales correspondientes casi no tienen significado práctico.</p></div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">8 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.1, p. 182 · módulo 7.1</span></span><span class="num">9 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1331,19 +1461,18 @@
         </div>
         <div class="cuerpo"><div class="columnas centradas" style="grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)">
 <div class="col"><p>$$\frac{(k+1)\,2^{k-1}}{2^k} = \frac{k+1}{2}$$</p>
-<p>OFAT (mover un factor cada vez) necesita \(k + 1\) combinaciones con \(2^{k-1}\) réplicas cada una para igualar la precisión del factorial. La razón es corridas de OFAT entre corridas del factorial.</p></div>
+<p>OFAT (mover cada factor por separado desde la línea base, como en Montgomery) necesita \(k + 1\) combinaciones con \(2^{k-1}\) réplicas cada una para igualar la precisión del factorial. La razón es corridas de OFAT entre corridas del factorial.</p></div>
 <div class="col"><table><thead><tr><th>\(k\)</th><th>Factorial</th><th>OFAT</th><th>Razón</th></tr></thead><tbody>
 <tr><td>2</td><td>4</td><td>6</td><td>1.5</td></tr>
 <tr><td>3</td><td>8</td><td>16</td><td>2.0</td></tr>
 <tr><td>5</td><td>32</td><td>96</td><td>3.0</td></tr>
 <tr><td>8</td><td>256</td><td>1152</td><td>4.5</td></tr>
 </tbody></table>
-<div class="cita"><p><strong>Dato.</strong> Con \(k = 8\), el factorial cuesta \(256/1152 = 2/9\) de lo que cuesta OFAT. Y eso, suponiendo que OFAT acierta.</p></div>
-<p><small>Fuente: Montgomery (2017), §5.2, p. 183 (la razón 6/4 = 1.5 y la figura 5.8); módulo 7.1 y precálculo</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Con \(k = 8\), el factorial cuesta \(256/1152 = 2/9\) de lo que cuesta OFAT. Y eso, suponiendo que OFAT acierta.</p></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">9 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.2, p. 183 (la razón 6/4 = 1.5 y la figura 5.8); módulo 7.1 y precálculo</span></span><span class="num">10 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1356,11 +1485,10 @@
 <div class="paso"><p>Esquinas: \(y_{--} = 25+c\), \(y_{+-} = 45-c\), \(y_{-+} = 35-c\), \(y_{++} = 55+c\)</p></div>
 <div class="paso"><p>OFAT corre tres y extrapola la cuarta: \(\hat y_{++} = y_{+-} + y_{-+} - y_{--} = 55 - 3c\)</p></div>
 <div class="paso"><p>Error: \((55+c) - (55-3c) = 4c\). Con \(c = 4\), OFAT predice 43 y el vértice vale 59.</p></div>
-<div class="cita"><p><strong>Dato.</strong> Y con \(c &lt; -5\) la mejor esquina ya no es \((+,+)\) sino \((+,-)\), porque \(45 - c &gt; 55 + c\): OFAT recomienda el punto equivocado.</p></div>
-<p><small>Fuente: módulo 7.1 (derivación, código R y simulador «Factorial contra un factor a la vez») y precálculo; la idea, Montgomery (2017), §5.2, p. 183</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Y con \(c &lt; -5\) la mejor esquina ya no es \((+,+)\) sino \((+,-)\), porque \(45 - c &gt; 55 + c\): OFAT recomienda el punto equivocado.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">10 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.1 (derivación, código R y simulador «Factorial contra un factor a la vez») y precálculo; la idea, Montgomery (2017), §5.2, p. 183</span></span><span class="num">11 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1372,11 +1500,12 @@
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 2 de 7</div>
             <div class="numero-grande">02</div>
             <h2>El experimento de la batería</h2>
-            <div class="gancho"><p>Tres materiales, tres temperaturas, cuatro baterías por combinación.</p></div>
+            <div class="gancho"><p>Tres materiales, tres temperaturas, cuatro baterías por combinación. ¿Cuál aguanta mejor el cambio de temperatura?</p></div>
             <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-2" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.2 El factorial de dos factores: el modelo y sus supuestos <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">11 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">12 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1395,11 +1524,10 @@
 <div class="flecha-flujo paso">→</div>
 <div class="paso-flujo paso"><span class="num">3</span><span class="t">Réplicas</span><span class="d">\(n = 4\) por celda: \(3 \times 3 \times 4 = 36\)</span></div>
 </div>
-<div class="cita"><p><strong>Interpretación.</strong> La pregunta no es solo cuál dura más, sino cuál aguanta mejor el cambio de temperatura.</p></div>
-<p><small>Fuente: Montgomery (2017), §5.3.1 y Tabla 5.1, pp. 183–184 · módulo 7.2</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> La pregunta no es solo cuál dura más, sino cuál aguanta mejor el cambio de temperatura.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">12 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.3.1 y Tabla 5.1, pp. 183–184 · módulo 7.2</span></span><span class="num">13 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1414,25 +1542,23 @@
 <tr><td><strong>Material 3</strong></td><td>576 · 144.00</td><td>583 · 145.75</td><td>342 · 85.50</td><td>1501 · 125.08</td></tr>
 <tr><td><strong>Total · media</strong></td><td>1738 · 144.83</td><td>1291 · 107.58</td><td>770 · 64.17</td><td>3799 · 105.53</td></tr>
 </tbody></table>
-<div class="cita"><p><strong>Dato.</strong> Los márgenes de la temperatura van de 64.17 a 144.83 (\(144.83 - 64.17 = 80.66\) h); los del material, de 83.17 a 125.08 (\(125.08 - 83.17 = 41.91\) h).</p></div>
-<p><small>Fuente: Montgomery (2017), Tabla 5.4, p. 189 (totales; las medias son cuentas del curso) · módulo 7.2</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Los márgenes de la temperatura van de 64.17 a 144.83 (\(144.83 - 64.17 = 80.66\) h); los del material, de 83.17 a 125.08 (\(125.08 - 83.17 = 41.91\) h).</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">13 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), Tabla 5.4, p. 189 (totales; las medias son cuentas del curso) · módulo 7.2</span></span><span class="num">14 / 45</span></div>
 </section>
-<section class="diapo ">
+<section class="diapo plena">
     
     <div class="marco">
         <div class="cabecera">
             <div class="ficha-icono"><i aria-hidden="true" class="fas fa-book-open"></i></div>
             <div><div class="antetitulo">El experimento de la batería</div><h2>Las rectas de los tres materiales no son paralelas: hasta se cruzan</h2></div>
         </div>
-        <div class="cuerpo"><figure class="figura ga" style="--alto:360px"><div class="lienzo"><svg class="ga-svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Gráfico de interacción de la batería: vida media por material y temperatura"><title>Gráfico de interacción de la batería: vida media por material y temperatura</title><g class="ga-ejes"><line class="ga-rejilla" x1="92" y1="356" x2="850" y2="356"/><text class="ga-marca-eje" x="82" y="356" text-anchor="end" dominant-baseline="middle">40</text><line class="ga-rejilla" x1="92" y1="299.67" x2="850" y2="299.67"/><text class="ga-marca-eje" x="82" y="299.67" text-anchor="end" dominant-baseline="middle">60</text><line class="ga-rejilla" x1="92" y1="243.33" x2="850" y2="243.33"/><text class="ga-marca-eje" x="82" y="243.33" text-anchor="end" dominant-baseline="middle">80</text><line class="ga-rejilla" x1="92" y1="187" x2="850" y2="187"/><text class="ga-marca-eje" x="82" y="187" text-anchor="end" dominant-baseline="middle">100</text><line class="ga-rejilla" x1="92" y1="130.67" x2="850" y2="130.67"/><text class="ga-marca-eje" x="82" y="130.67" text-anchor="end" dominant-baseline="middle">120</text><line class="ga-rejilla" x1="92" y1="74.33" x2="850" y2="74.33"/><text class="ga-marca-eje" x="82" y="74.33" text-anchor="end" dominant-baseline="middle">140</text><line class="ga-rejilla" x1="92" y1="18" x2="850" y2="18"/><text class="ga-marca-eje" x="82" y="18" text-anchor="end" dominant-baseline="middle">160</text><line class="ga-eje" x1="92" y1="356" x2="850" y2="356"/><line class="ga-eje" x1="92" y1="18" x2="92" y2="356"/><line class="ga-eje" x1="150.31" y1="356" x2="150.31" y2="363"/><text class="ga-marca-eje" x="150.31" y="386" text-anchor="middle">15</text><line class="ga-eje" x1="471" y1="356" x2="471" y2="363"/><text class="ga-marca-eje" x="471" y="386" text-anchor="middle">70</text><line class="ga-eje" x1="791.69" y1="356" x2="791.69" y2="363"/><text class="ga-marca-eje" x="791.69" y="386" text-anchor="middle">125</text><text class="ga-titulo-eje" x="471" y="418" text-anchor="middle">Temperatura (°F)</text><text class="ga-titulo-eje" x="30" y="187" text-anchor="middle" transform="rotate(-90 30 187)">Vida media (horas)</text></g><g class="ga-etapa paso" data-etapa="1"><g class="ga-el ga-linea s1"><path class="ga-trazo" d="M150.31 89.12 L471 307.41 L791.69 306.71" pathLength="1"/><circle class="ga-pto ga-retardo" cx="150.31" cy="89.12" r="8"/><circle class="ga-pto ga-retardo" cx="471" cy="307.41" r="8"/><circle class="ga-pto ga-retardo" cx="791.69" cy="306.71" r="8"/><text class="ga-rotulo ga-retardo" x="805.69" y="295.71" dominant-baseline="middle">Material 1</text></g></g><g class="ga-etapa paso" data-etapa="2"><g class="ga-el ga-linea s2"><path class="ga-trazo" d="M150.31 29.97 L471 131.37 L791.69 329.24" pathLength="1"/><circle class="ga-pto ga-retardo" cx="150.31" cy="29.97" r="8"/><circle class="ga-pto ga-retardo" cx="471" cy="131.37" r="8"/><circle class="ga-pto ga-retardo" cx="791.69" cy="329.24" r="8"/><text class="ga-rotulo ga-retardo" x="805.69" y="341.24" dominant-baseline="middle">Material 2</text></g></g><g class="ga-etapa paso" data-etapa="3"><g class="ga-el ga-linea s3"><path class="ga-trazo" d="M150.31 63.07 L471 58.14 L791.69 227.84" pathLength="1"/><circle class="ga-pto ga-retardo" cx="150.31" cy="63.07" r="8"/><circle class="ga-pto ga-retardo" cx="471" cy="58.14" r="8"/><circle class="ga-pto ga-retardo" cx="791.69" cy="227.84" r="8"/><text class="ga-rotulo ga-retardo" x="805.69" y="227.84" dominant-baseline="middle">Material 3</text></g></g><g class="ga-etapa paso" data-etapa="4"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="250.12" cy="61.53" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="284.12" y="34.53" text-anchor="start">2 y 3 se cruzan</text></g><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="755.3" cy="306.79" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="721.3" y="347.79" text-anchor="end">1 y 2 se cruzan</text></g></g></svg></div><figcaption>Vida media de la batería por material y temperatura</figcaption></figure>
-<div class="paso"><div class="cita"><p><strong>Interpretación.</strong> A 15 °F los tres duran parecido, de 134.75 a 155.75 h; a 70 °F el material 1 cae a 57.25 y el 3 se queda en 145.75.</p></div></div>
-<p><small>Fuente: Montgomery (2017), Tabla 5.4 y figura 5.9, pp. 189–190; medias del precálculo · módulo 7.2</small></p></div>
+        <div class="cuerpo"><figure class="figura ga" style="--alto:440px"><div class="lienzo"><svg class="ga-svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Gráfico de interacción de la batería: vida media por material y temperatura"><title>Gráfico de interacción de la batería: vida media por material y temperatura</title><g class="ga-ejes"><line class="ga-rejilla" x1="92" y1="356" x2="850" y2="356"/><text class="ga-marca-eje" x="82" y="356" text-anchor="end" dominant-baseline="middle">40</text><line class="ga-rejilla" x1="92" y1="299.67" x2="850" y2="299.67"/><text class="ga-marca-eje" x="82" y="299.67" text-anchor="end" dominant-baseline="middle">60</text><line class="ga-rejilla" x1="92" y1="243.33" x2="850" y2="243.33"/><text class="ga-marca-eje" x="82" y="243.33" text-anchor="end" dominant-baseline="middle">80</text><line class="ga-rejilla" x1="92" y1="187" x2="850" y2="187"/><text class="ga-marca-eje" x="82" y="187" text-anchor="end" dominant-baseline="middle">100</text><line class="ga-rejilla" x1="92" y1="130.67" x2="850" y2="130.67"/><text class="ga-marca-eje" x="82" y="130.67" text-anchor="end" dominant-baseline="middle">120</text><line class="ga-rejilla" x1="92" y1="74.33" x2="850" y2="74.33"/><text class="ga-marca-eje" x="82" y="74.33" text-anchor="end" dominant-baseline="middle">140</text><line class="ga-rejilla" x1="92" y1="18" x2="850" y2="18"/><text class="ga-marca-eje" x="82" y="18" text-anchor="end" dominant-baseline="middle">160</text><line class="ga-eje" x1="92" y1="356" x2="850" y2="356"/><line class="ga-eje" x1="92" y1="18" x2="92" y2="356"/><line class="ga-eje" x1="150.31" y1="356" x2="150.31" y2="363"/><text class="ga-marca-eje" x="150.31" y="386" text-anchor="middle">15</text><line class="ga-eje" x1="471" y1="356" x2="471" y2="363"/><text class="ga-marca-eje" x="471" y="386" text-anchor="middle">70</text><line class="ga-eje" x1="791.69" y1="356" x2="791.69" y2="363"/><text class="ga-marca-eje" x="791.69" y="386" text-anchor="middle">125</text><text class="ga-titulo-eje" x="471" y="418" text-anchor="middle">Temperatura (°F)</text><text class="ga-titulo-eje" x="30" y="187" text-anchor="middle" transform="rotate(-90 30 187)">Vida media (horas)</text></g><g class="ga-etapa paso" data-etapa="1"><g class="ga-el ga-linea s1"><path class="ga-trazo" d="M150.31 89.12 L471 307.41 L791.69 306.71" pathLength="1"/><circle class="ga-pto ga-retardo" cx="150.31" cy="89.12" r="8"/><circle class="ga-pto ga-retardo" cx="471" cy="307.41" r="8"/><circle class="ga-pto ga-retardo" cx="791.69" cy="306.71" r="8"/><text class="ga-rotulo ga-retardo" x="805.69" y="295.71" dominant-baseline="middle">Material 1</text></g></g><g class="ga-etapa paso" data-etapa="2"><g class="ga-el ga-linea s2"><path class="ga-trazo" d="M150.31 29.97 L471 131.37 L791.69 329.24" pathLength="1"/><circle class="ga-pto ga-retardo" cx="150.31" cy="29.97" r="8"/><circle class="ga-pto ga-retardo" cx="471" cy="131.37" r="8"/><circle class="ga-pto ga-retardo" cx="791.69" cy="329.24" r="8"/><text class="ga-rotulo ga-retardo" x="805.69" y="341.24" dominant-baseline="middle">Material 2</text></g></g><g class="ga-etapa paso" data-etapa="3"><g class="ga-el ga-linea s3"><path class="ga-trazo" d="M150.31 63.07 L471 58.14 L791.69 227.84" pathLength="1"/><circle class="ga-pto ga-retardo" cx="150.31" cy="63.07" r="8"/><circle class="ga-pto ga-retardo" cx="471" cy="58.14" r="8"/><circle class="ga-pto ga-retardo" cx="791.69" cy="227.84" r="8"/><text class="ga-rotulo ga-retardo" x="805.69" y="227.84" dominant-baseline="middle">Material 3</text></g></g><g class="ga-etapa paso" data-etapa="4"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="250.12" cy="61.53" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="284.12" y="34.53" text-anchor="start">2 y 3 se cruzan</text></g><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="755.3" cy="306.79" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="721.3" y="347.79" text-anchor="end">1 y 2 se cruzan</text></g></g></svg></div><figcaption>Vida media de la batería por material y temperatura</figcaption></figure>
+<div class="paso"><div class="cita"><p><strong>Interpretación.</strong> A 15 °F los tres duran parecido, de 134.75 a 155.75 h; a 70 °F el material 1 cae a 57.25 y el 3 se queda en 145.75.</p></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">14 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), Tabla 5.4 y figura 5.9, pp. 189–190; medias del precálculo · módulo 7.2</span></span><span class="num">15 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1447,11 +1573,10 @@
 <li>\((\tau\beta)_{ij}\): la interacción, <strong>un parámetro por celda</strong>, no el producto de nada</li>
 <li>\(\varepsilon_{ijk} \sim N(0, \sigma^2)\), independientes</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Si todas las \((\tau\beta)_{ij}\) valen cero, las rectas del gráfico son paralelas.</p></div>
-<p><small>Fuente: Montgomery (2017), ec. 5.1, p. 184 · módulo 7.2</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Si todas las \((\tau\beta)_{ij}\) valen cero, las rectas del gráfico son paralelas.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">15 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), ec. 5.1, p. 184 · módulo 7.2</span></span><span class="num">16 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1465,11 +1590,10 @@
 <li>\(ab\) medias de celda frente a \(1 + a + b + ab\) parámetros</li>
 <li>Las de la interacción son \(a + b - 1\) independientes: le dejan \((a-1)(b-1)\) gl</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Las restricciones fijan cuántos grados de libertad le quedan a cada término; con \(n = 1\) no queda nada para el error (sesión 2).</p></div>
-<p><small>Fuente: módulo 7.2</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Las restricciones fijan cuántos grados de libertad le quedan a cada término; con \(n = 1\) no queda nada para el error (sesión 2).</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">16 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.2</span></span><span class="num">17 / 45</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1479,11 +1603,10 @@
             <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>Pregunta para la clase</span></div><h2>Cuenta los grados de libertad de la batería antes de ver la tabla</h2></div>
         </div>
         <div class="cuerpo"><p>\(a = b = 3\) y \(n = 4\). ¿Cuántos grados de libertad tienen el material, la temperatura, la interacción, el error y el total?</p>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>2 · 2 · 4 · 27 · 35</span><div class="caja-cuerpo"><p>\(a-1 = 2\), \(b-1 = 2\), \((a-1)(b-1) = 4\), \(ab(n-1) = 27\), y \(2 + 2 + 4 + 27 = 35 = abn - 1\).</p></div></div></div>
-<p><small>Fuente: ejercicio «Cuenta los grados de libertad antes de seguir» · módulo 7.2</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>2 · 2 · 4 · 27 · 35</span><div class="caja-cuerpo"><p>\(a-1 = 2\), \(b-1 = 2\), \((a-1)(b-1) = 4\), \(ab(n-1) = 27\), y \(2 + 2 + 4 + 27 = 35 = abn - 1\).</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">17 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: ejercicio «Cuenta los grados de libertad antes de seguir» · módulo 7.2</span></span><span class="num">18 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1495,11 +1618,12 @@
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 3 de 7</div>
             <div class="numero-grande">03</div>
             <h2>La tabla ANOVA de dos factores</h2>
-            <div class="gancho"><p>Cuatro trozos que suman exactamente el total.</p></div>
+            <div class="gancho"><p>Cuatro trozos que suman exactamente el total. ¿Cuál de los cuatro manda?</p></div>
             <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-3" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.3 Descomposición de la suma de cuadrados y tabla ANOVA <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">18 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">19 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1516,11 +1640,10 @@
 <li>\(SS_{AB} = n\sum_i\sum_j (\bar y_{ij\cdot} - \bar y_{i\cdot\cdot} - \bar y_{\cdot j\cdot} + \bar y_{\cdots})^2\)</li>
 <li>\(SS_E = \sum_i\sum_j\sum_k (y_{ijk} - \bar y_{ij\cdot})^2\)</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Es la identidad del capítulo 2 con el tratamiento partido en tres piezas.</p></div>
-<p><small>Fuente: Montgomery (2017), ecs. 5.4 y 5.5, p. 186 · módulo 7.3</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Es la identidad del capítulo 2 con el tratamiento partido en tres piezas.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">19 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), ecs. 5.4 y 5.5, p. 186 · módulo 7.3</span></span><span class="num">20 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1532,11 +1655,10 @@
         <div class="cuerpo"><p>\(y_{ijk} - \bar y_{\cdots}\) = material + temperatura + interacción + residuo</p>
 <div class="paso"><p>Los tres productos con el residuo se anulan: \(\sum_k (y_{ijk} - \bar y_{ij\cdot}) = 0\) dentro de cada celda.</p></div>
 <div class="paso"><p>Los otros tres se anulan porque las desviaciones de las medias suman cero: \(\sum_i (\bar y_{i\cdot\cdot} - \bar y_{\cdots}) = 0\), y lo mismo en las filas y columnas de la interacción.</p></div>
-<div class="cita"><p><strong>Interpretación.</strong> Si cada pieza se calcula con su fórmula, que sumen el total es un buen control de la cuenta; no prueba que el reparto sea el correcto.</p></div>
-<p><small>Fuente: derivación del módulo 7.3</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Si cada pieza se calcula con su fórmula, que sumen el total es un buen control de la cuenta; no prueba que el reparto sea el correcto.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">20 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: derivación del módulo 7.3</span></span><span class="num">21 / 45</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1546,11 +1668,10 @@
             <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>Pregunta para la clase</span></div><h2>¿Cuánto vale el \(F_0\) de la interacción?</h2></div>
         </div>
         <div class="cuerpo"><p>Factorial \(3 \times 3\) con \(n = 4\): \(SS_T = 77\,646.9722\), \(SS_A = 10\,683.7222\), \(SS_B = 39\,118.7222\) y \(SS_E = 18\,230.75\).</p>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>3.5595</span><div class="caja-cuerpo"><p>\(SS_{AB} = 77\,646.9722 - 10\,683.7222 - 39\,118.7222 - 18\,230.75 = 9613.7778\), con 4 gl: \(MS_{AB} = 2403.4444\). Error: \(18\,230.75/27 = 675.213\). \(F_0 = 2403.4444/675.213 = 3.5595\).</p></div></div></div>
-<p><small>Fuente: autoevaluación del módulo 7.12, pregunta 2 · módulo 7.3</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>3.5595</span><div class="caja-cuerpo"><p>\(SS_{AB} = 77\,646.9722 - 10\,683.7222 - 39\,118.7222 - 18\,230.75 = 9613.7778\), con 4 gl: \(MS_{AB} = 2403.4444\). Error: \(18\,230.75/27 = 675.213\). \(F_0 = 2403.4444/675.213 = 3.5595\).</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">21 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: autoevaluación del módulo 7.12, pregunta 2 · módulo 7.3</span></span><span class="num">22 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1565,11 +1686,10 @@
 <div class="tarjeta paso"><h3>Interacción · 4 gl</h3><p>\(SS_{AB} = 9613.78\)<br>\(MS_{AB} = 9613.7778/4 = 2403.44\)</p></div>
 <div class="tarjeta paso"><h3>Error · 27 gl</h3><p>\(SS_E = 18\,230.75\)<br>\(MS_E = 18\,230.75/27 = 675.21\)</p></div>
 </div>
-<div class="cita"><p><strong>Dato.</strong> Las cuatro filas suman el total de la Tabla 5.5, con \(2 + 2 + 4 + 27 = 35\) gl.</p></div>
-<p><small>Fuente: Montgomery (2017), Tabla 5.5, p. 189 · módulo 7.3</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Las cuatro filas suman el total de la Tabla 5.5, con \(2 + 2 + 4 + 27 = 35\) gl.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">22 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), Tabla 5.5, p. 189 · módulo 7.3</span></span><span class="num">23 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1584,11 +1704,10 @@
 <li>Bajo \(H_0\), numerador y denominador estiman \(\sigma^2\): el cociente es una \(F\)</li>
 <li>Si un factor fuera aleatorio, la esperanza cambiaría y el denominador también (capítulo 9)</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Aquí el denominador no es una decisión: lo fija que los dos factores sean fijos.</p></div>
-<p><small>Fuente: Montgomery (2017), §5.3.2, p. 187 · módulo 7.3</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Aquí el denominador no es una decisión: lo fija que los dos factores sean fijos.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">23 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.3.2, p. 187 · módulo 7.3</span></span><span class="num">24 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1611,12 +1730,11 @@ summary(mod)
 <li>Material: \(5341.86/675.21 = 7.91\)</li>
 <li>Temperatura: \(19\,559.36/675.21 = 28.97\)</li>
 </ul>
-<div class="cita"><p><strong>Dato.</strong> Los tres son significativos al 5 %, y la interacción, con \(p = 0.0186\).</p></div>
-<p><small>Fuente: Montgomery (2017), Tabla 5.5; código R del módulo 7.3</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Los tres son significativos al 5 %, y la interacción, con \(p = 0.0186\).</p></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">24 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), Tabla 5.5; código R del módulo 7.3</span></span><span class="num">25 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1630,38 +1748,32 @@ summary(mod)
 <li>Material 1, de 15 a 70 °F: \(134.75 - 57.25 = 77.5\) horas menos</li>
 <li>Material 3, de 15 a 70 °F: \(145.75 - 144.00 = 1.75\) horas más</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Se lee primero la interacción. Como es significativa, se compara a los materiales <strong>dentro</strong> de cada temperatura (sección 5).</p></div>
-<p><small>Fuente: Montgomery (2017), Tablas 5.4 y 5.5 · módulo 7.3</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Se lee primero la interacción. Como es significativa, se compara a los materiales <strong>dentro</strong> de cada temperatura (sección 5).</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">25 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), Tablas 5.4 y 5.5 · módulo 7.3</span></span><span class="num">26 / 45</span></div>
 </section>
-<section class="diapo ">
-    
+<section class="diapo dato">
     <div class="marco">
-        <div class="cabecera">
-            <div class="ficha-icono"><i aria-hidden="true" class="fas fa-book-open"></i></div>
-            <div><div class="antetitulo">La tabla ANOVA de dos factores</div><h2>La interacción es significativa y se lleva el 12.4 %; la temperatura, el 50.4 %</h2></div>
-        </div>
+        <div class="antetitulo">La tabla ANOVA de dos factores</div>
+        <div class="cifra" style="--cifra:170px">50.4 %</div>
+        <h2>La mitad de la variación es temperatura, el factor que el ingeniero <strong>no</strong> controla</h2>
         <div class="cuerpo"><ul>
-<li>Interacción: \(9613.78/77\,646.97 = 12.4\,\%\)</li>
-<li>Material: \(10\,683.72/77\,646.97 = 13.8\,\%\)</li>
 <li>Temperatura: \(39\,118.72/77\,646.97 = 50.4\,\%\)</li>
+<li>Material: \(10\,683.72/77\,646.97 = 13.8\,\%\)</li>
+<li>Interacción: \(9613.78/77\,646.97 = 12.4\,\%\), y es significativa</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> La mitad de la variación es temperatura, el factor que el ingeniero <strong>no</strong> controla. Decir solo «los tres son significativos» lo esconde.</p></div>
-<p><small>Fuente: módulo 7.3 (nota «Y sin embargo, mira quién manda») y precálculo</small></p></div>
-        
+<div class="cita"><p><strong>Interpretación.</strong> Decir solo «los tres son significativos» lo esconde.</p></div></div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">26 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.3 (nota «Y sin embargo, mira quién manda») y precálculo</span></span><span class="num">27 / 45</span></div>
 </section>
 <section class="diapo idea">
     <div class="marco">
         <div class="etq-idea"><span class="punto"><i aria-hidden="true" class="fas fa-compass"></i></span>Idea clave · Interpretación</div>
         <h2>Significativo no es lo mismo que grande</h2>
-        <div class="cuerpo"><p>La interacción de la batería es significativa y pesa la cuarta parte que la temperatura (\(12.4/50.4 \approx 0.25\)): hay que mirar las dos cosas.</p>
-<p><small>Fuente: módulo 7.3 (nota «Y sin embargo, mira quién manda»)</small></p></div>
+        <div class="cuerpo"><p>La interacción de la batería es significativa y pesa la cuarta parte que la temperatura (\(12.4/50.4 \approx 0.25\)): hay que mirar las dos cosas.</p></div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">27 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.3 (nota «Y sin embargo, mira quién manda»)</span></span><span class="num">28 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1673,11 +1785,12 @@ summary(mod)
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 4 de 7</div>
             <div class="numero-grande">04</div>
             <h2>Diagnóstico del modelo</h2>
-            <div class="gancho"><p>Las cuatro miradas del capítulo 4, aplicadas a un factorial.</p></div>
+            <div class="gancho"><p>Las cuatro miradas del capítulo 4, aplicadas a un factorial. ¿Se le puede creer a la tabla?</p></div>
             <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-4" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.4 Diagnóstico del modelo <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">28 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">29 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1698,12 +1811,11 @@ summary(mod)
 <li>Cada desviación típica tiene 3 gl: con \(n = 4\), una razón así cabe en el azar</li>
 <li>La mayor dispersión, material 1 a 15 °F: ahí están los dos residuos extremos, −60.75 y 45.25</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Montgomery la ve leve y no le preocupa: el modelo completo se puede usar.</p></div>
-<p><small>Fuente: módulo 7.4 (código R) y precálculo; Montgomery (2017), §5.3.3 y Tabla 5.6, pp. 191–194</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Montgomery la ve leve y no le preocupa: el modelo completo se puede usar.</p></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">29 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.4 (código R) y precálculo; Montgomery (2017), §5.3.3 y Tabla 5.6, pp. 191–194</span></span><span class="num">30 / 45</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1718,11 +1830,10 @@ summary(mod)
 <li>Que se ajustó el modelo sin interacción, y la curva es la interacción.</li>
 <li>Que los errores no son normales.</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>2</span><div class="caja-cuerpo"><p>El modelo completo ajusta cada media de celda: sus residuos suman cero dentro de cada celda y no pueden curvarse. Si se curvan, falta la interacción. Y para la deriva en el tiempo, el panel es el del orden de corrida: hay que anotarlo.</p></div></div></div>
-<p><small>Fuente: advertencia «Aquí tampoco puede haber curvatura» · módulo 7.4</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>2</span><div class="caja-cuerpo"><p>El modelo completo ajusta cada media de celda: sus residuos suman cero dentro de cada celda y no pueden curvarse. Si se curvan, falta la interacción. Y para la deriva en el tiempo, el panel es el del orden de corrida: hay que anotarlo.</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">30 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: advertencia «Aquí tampoco puede haber curvatura» · módulo 7.4</span></span><span class="num">31 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1734,11 +1845,12 @@ summary(mod)
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 5 de 7</div>
             <div class="numero-grande">05</div>
             <h2>Estimar y comparar fijando el otro factor</h2>
-            <div class="gancho"><p>Cada parámetro es una desviación entre medias.</p></div>
+            <div class="gancho"><p>La interacción es significativa. Entonces, ¿con qué material se queda el ingeniero?</p></div>
             <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-5" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.5 Estimación de parámetros y comparaciones múltiples <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">31 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">32 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1755,11 +1867,10 @@ summary(mod)
 <tr><td><strong>Material 2</strong></td><td>8.11</td><td>9.36</td><td>−17.47</td></tr>
 <tr><td><strong>Material 3</strong></td><td>−20.39</td><td>18.61</td><td>1.78</td></tr>
 </tbody></table>
-<div class="cita"><p><strong>Dato.</strong> Cada fila y cada columna suman cero: son las \(a + b - 1 = 5\) restricciones de la interacción.</p></div>
-<p><small>Fuente: Montgomery (2017), ec. 5.16, p. 196; módulo 7.5 (código R) y precálculo</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Cada fila y cada columna suman cero: son las \(a + b - 1 = 5\) restricciones de la interacción.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">32 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), ec. 5.16, p. 196; módulo 7.5 (código R) y precálculo</span></span><span class="num">33 / 45</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1775,11 +1886,10 @@ summary(mod)
 <li>La media marginal está sesgada y hay que corregirla.</li>
 <li>La prueba \(F\) de los efectos principales deja de ser válida.</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>1, 2 y 3</span><div class="caja-cuerpo"><p>La 4 no: el estimador es insesgado; el defecto es de interpretación. La 5 no: la prueba es válida, pero rechazarla ya no autoriza la lectura práctica.</p></div></div></div>
-<p><small>Fuente: autoevaluación del módulo 7.12, pregunta 3 · módulo 7.5</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>1, 2 y 3</span><div class="caja-cuerpo"><p>La 4 no: el estimador es insesgado; el defecto es de interpretación. La 5 no: la prueba es válida, pero rechazarla ya no autoriza la lectura práctica.</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">33 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: autoevaluación del módulo 7.12, pregunta 3 · módulo 7.5</span></span><span class="num">34 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1793,11 +1903,10 @@ summary(mod)
 <li>Promedio: \((21 + 62.5 - 8)/3 = 25.17 = 2.81 - (-22.36)\)</li>
 <li>El estimador no tiene sesgo: lo que falla es la pregunta que responde</li>
 </ul>
-<div class="cita"><p><strong>Interpretación.</strong> Con interacción, la diferencia marginal promedia diferencias de signo distinto.</p></div>
-<p><small>Fuente: módulo 7.5 (derivación) y medias de la Tabla 5.4 de Montgomery (2017)</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Con interacción, la diferencia marginal promedia diferencias de signo distinto.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">34 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.5 (derivación) y medias de la Tabla 5.4 de Montgomery (2017)</span></span><span class="num">35 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1822,12 +1931,11 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 <li>3 − 1: \(145.75 - 57.25 = 88.5\), sí</li>
 <li>3 − 2: \(145.75 - 119.75 = 26.0\), no</li>
 </ul>
-<div class="cita"><p><strong>Dato.</strong> A 70 °F los materiales 2 y 3 superan al 1 y no se distinguen entre sí.</p></div>
-<p><small>Fuente: Montgomery (2017), §5.3.2, pp. 190–191; código R del módulo 7.5</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> A 70 °F los materiales 2 y 3 superan al 1 y no se distinguen entre sí.</p></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">35 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.3.2, pp. 190–191; código R del módulo 7.5</span></span><span class="num">36 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1842,20 +1950,18 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 <tr><td>3 − 2</td><td>\(144.00 - 155.75 = -11.75\)</td><td>\(85.50 - 49.50 = 36.00\)</td></tr>
 </tbody></table>
 <div class="caja info"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-circle-info"></i>Interpretación · Montgomery (2017), p. 190</span><div class="caja-cuerpo"><p>El material 3 es el que parece dar los mejores resultados si se quiere perder menos vida al cambiar la temperatura.</p></div></div>
-<div class="cita"><p><strong>Interpretación.</strong> Fuera de 70 °F los materiales no se distinguen, que no es lo mismo que «dan lo mismo».</p></div>
-<p><small>Fuente: medias de la Tabla 5.4 y \(T_{0.05}\) del módulo 7.5; Montgomery (2017), p. 190</small></p></div>
+<div class="cita"><p><strong>Interpretación.</strong> Fuera de 70 °F los materiales no se distinguen, que no es lo mismo que «dan lo mismo».</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">36 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: medias de la Tabla 5.4 y \(T_{0.05}\) del módulo 7.5; Montgomery (2017), p. 190</span></span><span class="num">37 / 45</span></div>
 </section>
 <section class="diapo idea">
     <div class="marco">
         <div class="etq-idea"><span class="punto"><i aria-hidden="true" class="fas fa-compass"></i></span>Idea clave · Interpretación</div>
         <h2>Con interacción, se compara fijando el otro factor</h2>
-        <div class="cuerpo"><p>Cuesta \(b\) análisis en vez de uno, y responde la pregunta que de verdad tiene el ingeniero.</p>
-<p><small>Fuente: Montgomery (2017), §5.3.2, p. 190 · módulo 7.5</small></p></div>
+        <div class="cuerpo"><p>Cuesta \(b\) análisis en vez de uno, y responde la pregunta que de verdad tiene el ingeniero.</p></div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">37 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), §5.3.2, p. 190 · módulo 7.5</span></span><span class="num">38 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1867,11 +1973,12 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 6 de 7</div>
             <div class="numero-grande">06</div>
             <h2>Cuántas réplicas</h2>
-            <div class="gancho"><p>La potencia se lee efecto por efecto.</p></div>
-            <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-6" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.6 Tamaño de muestra: dos convenciones que no coinciden <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">38 / 44</span></div>
+            <div class="gancho"><p>La potencia se lee efecto por efecto. ¿Bastaban cuatro baterías por celda?</p></div>
+            <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-6" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.6 Tamaño de muestra: dos convenciones que suponen cosas distintas <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">39 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1884,11 +1991,10 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
         </div>
         <div class="cuerpo"><p>$$\Phi^2_A = \frac{bn\sum_i\tau_i^2}{a\,\sigma^2},\qquad \Phi^2_{AB} = \frac{n\sum_i\sum_j(\tau\beta)_{ij}^2}{[(a-1)(b-1)+1]\,\sigma^2}$$</p>
 <p>Batería, con los efectos observados y \(\sigma^2 = MS_E = 675.21\): \(SS_A = 10\,683.72\) y \(SS_{AB} = 9613.78\).</p>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Por el denominador y los grados de libertad</span><div class="caja-cuerpo"><p>\(\lambda = SS/MS_E\): \(\lambda_A = 15.82\) y \(\lambda_{AB} = 14.24\). Pero \(\Phi^2 = \lambda/(\nu_1 + 1)\): \(\Phi^2_A = 15.82/3 = 5.27\) y \(\Phi^2_{AB} = 14.24/5 = 2.85\), con 4 gl en el numerador en vez de 2. Potencias: 0.930 y 0.801.</p></div></div></div>
-<p><small>Fuente: módulo 7.6 (fórmulas y código R)</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Por el denominador y los grados de libertad</span><div class="caja-cuerpo"><p>\(\lambda = SS/MS_E\): \(\lambda_A = 15.82\) y \(\lambda_{AB} = 14.24\). Pero \(\Phi^2 = \lambda/(\nu_1 + 1)\): \(\Phi^2_A = 15.82/3 = 5.27\) y \(\Phi^2_{AB} = 14.24/5 = 2.85\), con 4 gl en el numerador en vez de 2. Potencias: 0.930 y 0.801.</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">39 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulo 7.6 (fórmulas y código R)</span></span><span class="num">40 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1903,11 +2009,10 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 <tr><td>Material × temperatura (dos)</td><td>0.814</td><td>0.917</td></tr>
 <tr><td>Temperatura²</td><td>0.645</td><td>0.78</td></tr>
 </tbody></table>
-<div class="cita"><p><strong>Dato.</strong> Otra pregunta que la anterior (coeficientes de una \(\sigma\), uno por uno): con cuatro réplicas todos superan 0.9 salvo el cuadrático, 0.78, y Montgomery da por razonables cuatro réplicas.</p></div>
-<p><small>Fuente: Montgomery (2017), Tabla 5.7 y §5.3.5, pp. 196–197 · módulo 7.6</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Otra pregunta que la anterior (coeficientes de una \(\sigma\), uno por uno): con cuatro réplicas todos superan 0.9 salvo el cuadrático, 0.78, y Montgomery da por razonables cuatro réplicas.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">40 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), Tabla 5.7 y §5.3.5, pp. 196–197 · módulo 7.6</span></span><span class="num">41 / 45</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1919,11 +2024,12 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Efecto principal e interacción</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El experimento de la batería</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>La tabla ANOVA de dos factores</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-vial"></i><span>Diagnóstico del modelo</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar y comparar fijando el otro factor</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuántas réplicas</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-award"></i><span>Cierre y práctica</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 7 de 7</div>
             <div class="numero-grande">07</div>
             <h2>Cierre y práctica</h2>
             
             <a class="enlace-material" href="../capitulo-7-factoriales.html#modulo-12" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7.12 Resumen, autoevaluación y lecturas <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">41 / 44</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">42 / 45</span></div>
         </div>
     </div>
 </section>
@@ -1940,11 +2046,10 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 <li>La batería se parte en cuatro trozos que suman 77 646.97; la interacción da \(p = 0.0186\)</li>
 <li>Con interacción, Tukey a temperatura fija: el material 3 es el que parece perder menos vida</li>
 <li>En la Tabla 5.7, con cuatro réplicas la interacción pasa de 0.9</li>
-</ul>
-<p><small>Fuente: módulos 7.1 a 7.6; Montgomery (2017), Tablas 5.5 y 5.7</small></p></div>
+</ul></div>
         <div class="firma-cierre">Javier Mauricio Sierra</div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">42 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: módulos 7.1 a 7.6; Montgomery (2017), Tablas 5.5 y 5.7</span></span><span class="num">43 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1962,11 +2067,10 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 <tr><td>160 °C</td><td>90.1 · 90.3</td><td>90.5 · 90.6</td><td>89.9 · 90.1</td></tr>
 <tr><td>170 °C</td><td>90.5 · 90.7</td><td>90.8 · 90.9</td><td>90.4 · 90.1</td></tr>
 </tbody></table>
-<div class="cita"><p><strong>Criterio del curso.</strong> Primero la interacción; después, las medias marginales.</p></div>
-<p><small>Fuente: Montgomery (2017), problemas 5.8 (p. 221) y 5.17 (p. 223) · módulo 7.12, EG-25</small></p></div>
+<div class="cita"><p><strong>Criterio del curso.</strong> Primero la interacción; después, las medias marginales.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">43 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), problemas 5.8 (p. 221) y 5.17 (p. 223) · módulo 7.12, EG-25</span></span><span class="num">44 / 45</span></div>
 </section>
 <section class="diapo ">
     
@@ -1980,11 +2084,10 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 <tr><td><strong>0.25 in/min</strong></td><td>92 · 86 · 88</td><td>98 · 104 · 88</td><td>99 · 108 · 95</td><td>104 · 110 · 99</td></tr>
 <tr><td><strong>0.30 in/min</strong></td><td>99 · 98 · 102</td><td>104 · 99 · 95</td><td>108 · 110 · 99</td><td>114 · 111 · 107</td></tr>
 </tbody></table>
-<div class="cita"><p><strong>Dato.</strong> Factorial \(3 \times 4\) con tres réplicas: 36 piezas. Para el (d), la primera de cada celda es el bloque 1.</p></div>
-<p><small>Fuente: Montgomery (2017), problema 5.9, pp. 221–222 · módulo 7.12, EG-26</small></p></div>
+<div class="cita"><p><strong>Dato.</strong> Factorial \(3 \times 4\) con tres réplicas: 36 piezas. Para el (d), la primera de cada celda es el bloque 1.</p></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 7 · Diseños factoriales</span><span>Diseño de Experimentos · UnBosque</span><span class="num">44 / 44</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Montgomery (2017), problema 5.9, pp. 221–222 · módulo 7.12, EG-26</span></span><span class="num">45 / 45</span></div>
 </section>
         </div>
     </main>
@@ -2019,7 +2122,7 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
 
     <div id="panel-presentador">
         <div class="barra">
-            <div><span id="p-contador"></span> · <span id="p-titulo"></span></div>
+            <div><span id="p-contador"></span> · <span id="p-titulo"></span> <span id="p-ritmo" class="ritmo"></span></div>
             <div class="reloj"><span id="p-cronometro">00:00</span><small id="p-hora"></small></div>
         </div>
         <div class="hueco" id="p-hueco"></div>
@@ -2033,7 +2136,7 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
         </div>
     </div>
 
-    <script id="datos-mazo" type="application/json">{"config": {"asignatura": "Diseño de Experimentos", "numero": "7", "titulo": "Diseños factoriales", "ra": "", "horas": "", "stack": [], "institucion": "Universidad El Bosque", "sigla": "UnBosque", "unidad": "Capítulo", "storageKey": "unbosque_diseño_de_experimentos_7"}, "diapos": [{"titulo": "Portada", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Hoja de ruta", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Efecto principal e interacción", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Salvo el ejemplo del módulo 1.2, los capítulos anteriores tenían un factor de tratamiento; los bloques de los capítulos 5 y 6 eran ruido con nombre, que se descuenta. Desde aquí, los dos factores interesan. Los simuladores de esta sección («Mueve los efectos y mira las rectas» y «Factorial contra un factor a la vez») se abren desde el enlace de este divisor.<\/p>"}, {"titulo": "Un factorial corre todas las combinaciones de niveles en cada réplica", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Definición del módulo 7.1 con las palabras de Montgomery («in each complete trial or replicate of the experiment, all possible combinations of the levels of the factors are investigated»). Transición: con dos factores a dos niveles y una observación en cada combinación, cuatro números bastan para definirlo todo.<\/p>"}, {"titulo": "El efecto principal de \\(A\\) es lo que sube la respuesta de bajo a alto: 21 unidades", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Montgomery calcula A = 21 y B = 11 en la p. 180. La interacción es la mitad de lo que difiere el efecto de un factor entre los dos niveles del otro: (22 − 20)/2 = 1. Pedir que la calculen antes de mostrarla. Transición: ¿qué pasa si cambio un solo número?<\/p>"}, {"titulo": "El efecto principal de \\(A\\) vale +1. ¿Cómo se interpreta?", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Pregunta 1 de la autoevaluación, con las opciones abreviadas y en otro orden; va antes del gráfico, que la responde. Distractores: la 1 es justo la lectura que el capítulo existe para evitar; la 3: el factorial es el que deja ver esto, y con más réplicas el fenómeno no cambiaría; la 4: quitar la interacción es suponer rectas paralelas cuando se cruzan (en la sesión 2 se mide lo que cuesta, con la batería).<\/p>"}, {"titulo": "Cambia un número, el 52 por un 12, y el efecto de \\(A\\) se derrumba de 21 a 1", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Es la respuesta a la pregunta anterior. Gráfico animado, cuatro pulsaciones y una quinta para la cuenta: (1) la recta de B bajo, de 20 a 40; (2) la de B alto con los datos de la figura 5.1, de 30 a 52, casi paralela; (3) la misma recta con el 12, discontinua, que cruza; (4) los efectos de A dentro de cada nivel de B: +20 y −18; (5) la cuenta de A y de AB. La matriz con el 12 no es una figura de Montgomery: la del libro con interacción es la 5.2 (20, 50, 40 y 12, con AB = −29); si alguien la busca, que no se confunda. El simulador «Mueve los efectos y mira las rectas» enseña lo mismo con tres materiales: con la interacción en cero, las rectas son paralelas exactamente.<\/p>"}, {"titulo": "La interacción se mira primero: decide si las medias marginales se pueden leer", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Es el lema del capítulo y la primera de «Lo que hay que llevarse» del módulo 7.12. Montgomery, p. 182: «when an interaction is large, the corresponding main effects have little practical meaning». Dejarla escrita en el tablero.<\/p>"}, {"titulo": "Aun sin interacción, OFAT cuesta \\((k+1)/2\\) veces lo que el factorial", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>OFAT es one-factor-at-a-time: mover un factor cada vez. La derivación está en el módulo 7.1: el efecto de un factor en el 2^k tiene varianza σ²/2^(k−2); OFAT necesita 2^(k−1) réplicas por condición para igualarla, y k + 1 condiciones. Montgomery da el caso k = 2 (6/4 = 1.5) y la curva en la figura 5.8. Con k = 8 el factorial cuesta dos novenas partes (1/4.5). Y el módulo 1.2 llama «eficiencia relativa» a otra cifra, 2^(k−1) (observaciones por efecto): si alguien compara, son dos cocientes distintos.<\/p>"}, {"titulo": "Con interacción, OFAT no solo cuesta más: responde a otra pregunta y se equivoca en \\(4c\\)", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Es el OFAT de Montgomery en la p. 183: si A−B+ y A+B− mejoran a A−B−, «lo lógico» sería concluir que A+B+ es aún mejor, y con interacción eso puede estar muy equivocado. Tres pulsaciones. La salida del código del módulo 7.1 imprime c = 4: extrapola 43.00, el vértice vale 59.00, error 16.00. OFAT solo acierta con −5 &lt; c &lt; 5, y el simulador del módulo lo dice («solo entre c = −5.0 y c = 5.0, sin incluirlos»). Abrir el simulador en la vista «la trampa» y mover c hasta −5. Para c &gt; 5 falla al revés: el paso en x₂ desde la base empeora (35 − c &lt; 25 + c), así que se queda en (+,−) cuando lo mejor es (+,+). El bloque de R calcula este OFAT: la base, un paso en cada factor y la extrapolación del cuarto vértice.<\/p>"}, {"titulo": "El experimento de la batería", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>El simulador de esta sección («Las 36 baterías sobre la mesa») agrupa los 36 datos por celda, por material y por temperatura: a ojo ya se ve que la temperatura separa más que el material.<\/p>"}, {"titulo": "Tres materiales por tres temperaturas, con cuatro baterías por celda: 36 corridas", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Es el experimento que conduce el capítulo: sostiene los módulos 7.2 a 7.7 y vuelve en el 7.9 como curvas de respuesta. Los 36 números son de Montgomery; el análisis es del curso. Tres pulsaciones para el flujo. Dejar planteada la pregunta del ingeniero: se responde en la sección 5.<\/p>"}, {"titulo": "La tabla de celdas: el material se lee a la derecha y la temperatura, abajo", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Es la tabla de celdas del módulo 7.2 con sus márgenes: cada celda, total y media de cuatro baterías (539/4 = 134.75); cada margen, de doce (998/12 = 83.17). La temperatura separa casi el doble que el material, lo que anuncia el 50.4 % de la sección 3. El efecto del material se lee en la columna de la derecha; el de la temperatura, en la fila de abajo; la interacción, en lo que las nueve celdas tienen de más que sus dos márgenes. Los márgenes no son unidades experimentales: son promedios de doce baterías. Transición: dibujemos las nueve medias.<\/p>"}, {"titulo": "Las rectas de los tres materiales no son paralelas: hasta se cruzan", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Gráfico animado, cuatro pulsaciones (material 1, material 2, material 3 y los dos cruces) y una quinta para la lectura. Antes de cada material, pedir que predigan por dónde irá. Es la figura 5.9 del libro. Los cruces se marcan donde se cortan los segmentos dibujados entre medias: son geometría del dibujo, no datos (por eso no llevan cifra). Para la interacción no hace falta que se crucen; basta con que no sean paralelas (módulo 7.1). Montgomery (pp. 189–190): a baja temperatura la vida es larga con cualquier material; de 15 a 70 °F el material 3 incluso podría mejorar, mientras el 1 y el 2 caen.<\/p>"}, {"titulo": "El modelo de efectos: la interacción es un parámetro por celda", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Modelo del módulo 7.2. La interacción no es τ_i·β_j: es un número propio para cada celda. Transición: tal como está escrito, al modelo le sobran parámetros.<\/p>"}, {"titulo": "Sin restricciones sobran \\(a + b + 1\\) parámetros: se imponen las de suma cero", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Las restricciones de suma cero son las del capítulo 2. Las de la interacción no son a + b sino a + b − 1, porque la suma de todas las filas y la de todas las columnas es la misma cantidad. Con las dos de τ y β, en total a + b + 1: justo las que sobran. A la interacción le quedan (a − 1)(b − 1) gl (es parte de la respuesta de la pregunta siguiente). Transición: antes de ver la tabla, que cuenten los grados de libertad.<\/p>"}, {"titulo": "Cuenta los grados de libertad de la batería antes de ver la tabla", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Es la caja de ejercicio del módulo 7.2. Si la suma no da 35 en una tabla propia, hay un error de especificación antes de que ningún número esté mal.<\/p>"}, {"titulo": "La tabla ANOVA de dos factores", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>El simulador de esta sección («A dónde va cada parte de la variación») reparte la suma de cuadrados en cuatro conjuntos del capítulo; su última opción, «Batería, con la temperatura partida», adelanta la partición polinómica del módulo 7.9.<\/p>"}, {"titulo": "La variación total se parte en material, temperatura, interacción y error", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Fórmula del módulo 7.3. La pieza de la interacción es la media de celda menos lo que explican sus dos márgenes. Transición: ¿por qué suman exactamente?<\/p>"}, {"titulo": "Es una identidad: los seis dobles productos se anulan", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Derivación del módulo 7.3, en dos pulsaciones (diapositiva opcional si falta tiempo). Que las cuatro sumas den el total es un control, no una prueba: con una pieza calculada por diferencia, como en la pregunta siguiente, la suma cuadra siempre (la sesión 2 lo dice de la partición polinómica). Al elevar al cuadrado y sumar aparecen cuatro cuadrados y seis dobles productos; los seis se anulan. Transición: con estas cuatro sumas ya se puede hacer la prueba de la interacción.<\/p>"}, {"titulo": "¿Cuánto vale el \\(F_0\\) de la interacción?", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Pregunta 2 de la autoevaluación (numérica). El error típico es dividir SS_AB entre ab − 1 = 8, que da 1.7798, o usar un solo grado de libertad, que da 14.238. Que la escriban antes de revelar.<\/p>"}, {"titulo": "Fila a fila: \\(10\\,683.72 + 39\\,118.72 + 9613.78 + 18\\,230.75 = 77\\,646.97\\)", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Una fila por pulsación, como en el capítulo 9. Las cifras son las de la Tabla 5.5. La Tabla 5.8 (el modelo sin interacción, sesión 2) imprime el total como 77 646.96 porque da su error como 27 844.52, cuando 18 230.75 + 9613.7778 = 27 844.5278. El índice del módulo 7.12 lo atribuye a sumar componentes ya redondeadas; el 7.3 no lo dice.<\/p>"}, {"titulo": "Con los dos factores fijos, los tres \\(F\\) se dividen entre \\(MS_E\\)", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Esperanzas del módulo 7.3; E(MS_B) es la de A con an y b − 1. Si H0 es falsa, el numerador crece y el denominador no. Son dos factores fijos y tres pruebas F, las tres contra MS_E. Transición: la tabla en R.<\/p>"}, {"titulo": "R da la tabla con una fórmula: material  temperatura", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es el bloque «La tabla ANOVA del factorial» del módulo 7.3; los datos (bateria) están en el bloque del módulo 7.2. Resaltada, la fila de la interacción, que es la primera que se lee. El valor p de la temperatura, 1.91e−07, es lo que el libro imprime como «&lt; 0.0001».<\/p>"}, {"titulo": "La interacción es significativa: las medias marginales no describen a ningún material", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es el apartado «Cómo se lee» del módulo 7.3. El material 1 pierde 77.5 horas entre 15 y 70 °F. La lectura es «primero la interacción», la de mayor orden, sin hablar de arriba ni abajo. Transición: significativa, pero ¿cuánto pesa?<\/p>"}, {"titulo": "La interacción es significativa y se lleva el 12.4 %; la temperatura, el 50.4 %", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es la nota del módulo 7.3. La significación depende del tamaño de muestra; la proporción de SS_T mide magnitud. El simulador «A dónde va cada parte de la variación» lo enseña con los otros conjuntos del capítulo (en la herramienta, la interacción es el trozo más grande).<\/p>"}, {"titulo": "Significativo no es lo mismo que grande", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es la primera mitad de la octava de «Lo que hay que llevarse» del módulo 7.12 (la segunda mitad es el resultado del EG-28, que va a clase en la sesión 2: no citarla).<\/p>"}, {"titulo": "Diagnóstico del modelo", "seccion": "Diagnóstico del modelo", "k": 3, "notas": "<p>El simulador de esta sección («Seis patologías, cuatro paneles») genera un conjunto sano y cinco con un problema declarado sobre la estructura 3×3×4 de la batería.<\/p>"}, {"titulo": "Los residuos de la batería: normalidad sin problemas y una desigualdad de varianza leve", "seccion": "Diagnóstico del modelo", "k": 3, "notas": "<p>Cifras del bloque «Diagnóstico del modelo factorial» del módulo 7.4 (cor = 0.9868209, Shapiro p = 0.6117). La mayor dispersión es la del material 1 a 15 °F (45.35) y la menor la del material 2 a 70 °F (12.66). Montgomery (p. 191) ve una tendencia leve de la varianza a crecer con la vida de la batería, concentrada en la celda del material 1 a 15 °F, y no la juzga grave; el residuo −60.75 estandarizado es −60.75/√675.21 = −2.34. Que una razón de 3.58 «cabe en el azar» lo afirma el capítulo sin medirlo; dos de los agentes de la auditoría lo midieron por simulación (P ≈ 0.57), dato que el capítulo no publica.<\/p>"}, {"titulo": "Con réplicas, el residuo contra el ajustado se curva. ¿Qué indica?", "seccion": "Diagnóstico del modelo", "k": 3, "notas": "<p>Pregunta hecha con la advertencia del módulo 7.4 (no es de la autoevaluación). La curvatura del modelo aditivo es la figura 5.15 de Montgomery, que sale en las notas de la sesión 2 (módulo 7.7). Abrir el simulador «Seis patologías, cuatro paneles» y elegir «deriva»: solo el panel del orden de corrida lo ve.<\/p>"}, {"titulo": "Estimar y comparar fijando el otro factor", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Este módulo no tiene simulador. Aquí se responde la pregunta del ingeniero de la sección 2.<\/p>"}, {"titulo": "Cada parámetro es la desviación de una media respecto de la de arriba", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Salida del bloque «Estimación de los parámetros» del módulo 7.5. También: μ̂ = 105.53; τ̂ = −22.36, 2.81 y 19.56; β̂ = 39.31, 2.06 y −41.36. Comprobar una fila en voz alta: 12.28 − 27.97 + 15.69 = 0. Con Στ = 0 y Σβ = 0 son a + b + 1 = 7 restricciones; las a + b − 1 = 5 independientes son las de la interacción.<\/p>"}, {"titulo": "Con interacción significativa, ¿qué es verdad de las medias marginales?", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Pregunta 3 de la autoevaluación (respuesta múltiple), con las opciones abreviadas. La opción 2 la desarrolla la diapositiva siguiente: son tres diferencias.<\/p>"}, {"titulo": "La diferencia marginal, 25.17, promedia +21, +62.5 y −8", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Las tres diferencias salen de la tabla de celdas: 155.75 − 134.75, 119.75 − 57.25 y 49.50 − 57.50. Su media, 25.17, es τ̂₂ − τ̂₁ = 2.8056 − (−22.3611). La salida es fijar la temperatura y comparar dentro: cuesta b análisis en vez de uno.<\/p>"}, {"titulo": "A 70 °F, Tukey con \\(T = 45.56\\) separa al material 1 de los otros dos", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Bloque «Comparaciones de Tukey fijando la temperatura» del módulo 7.5, recortado: falta el round de las medias a 70 °F. Usa el MS_E de la tabla completa, con 27 gl. Montgomery publica T = 45.47 porque toma q ≈ 3.50 interpolando en su Tabla V; R integra y da 3.506426. Las conclusiones son las mismas. En Python, statsmodels (qsturng) da un tercer número, 45.5485; para el cuantil exacto en Python está scipy.stats.studentized_range, que integra como R y es lo que usa el capítulo 3.<\/p>"}, {"titulo": "Fuera de 70 °F, ninguna diferencia llega al crítico de 45.56", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>El capítulo dice la de 15 °F en la prosa y no da código; la de 125 °F es aritmética de las mismas medias (no está en el capítulo: es la mejora 1 del informe). Esto responde la pregunta del ingeniero: con el equipo expuesto a temperaturas que no controla, el material 3 es el que parece perder menos vida (Tukey no lo separa del 2 a ninguna temperatura). «No se distinguen» es la lectura correcta de una diferencia no significativa; «dan lo mismo», como dice el capítulo, se pasa.<\/p>"}, {"titulo": "Con interacción, se compara fijando el otro factor", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Montgomery, p. 190: cuando la interacción es significativa, las comparaciones entre medias de un factor pueden quedar oscurecidas por ella; una forma de proceder es fijar el otro factor y aplicar Tukey.<\/p>"}, {"titulo": "Cuántas réplicas", "seccion": "Cuántas réplicas", "k": 5, "notas": "<p>El simulador de esta sección («Cuántas réplicas hacen falta») tiene dos vistas: la de «curva OC», el efecto completo, y la de «por coeficiente», que reproduce la Tabla 5.7 de la diapositiva que sigue.<\/p>"}, {"titulo": "¿Por qué la interacción tiene menos potencia que el material?", "seccion": "Cuántas réplicas", "k": 5, "notas": "<p>Pregunta hecha con las fórmulas y la salida del bloque «Potencia de la prueba F» del módulo 7.6 (0.930055 y 0.800929); no es de la autoevaluación. Φ² = λ/(ν₁ + 1), así que Φ²_A = λ_A/a; el parámetro de no centralidad es λ, y Φ es el de las curvas OC. Calcular con los efectos observados es potencia observada: describe el experimento hecho, no diseña el siguiente. Para dimensionar el siguiente se fija una diferencia mínima D y se prueban valores de n (paso 6 de la derivación del módulo).<\/p>"}, {"titulo": "En la Tabla 5.7, la interacción pasa de 0.814 a 0.917 con la cuarta réplica", "seccion": "Cuántas réplicas", "k": 5, "notas": "<p>Es la Tabla 5.7 de Montgomery tal como la imprime (p. 197): el panel de potencia de JMP, coeficiente por coeficiente, con coeficientes de una desviación típica. Que la interacción dé 0.801 en la pregunta anterior y 0.917 aquí con las mismas cuatro réplicas no es contradicción: allí, el efecto completo con su tamaño observado; aquí, cada coeficiente con un tamaño fijado de una σ. La diferencia la ponen sobre todo esos tamaños supuestos, no la convención: con los supuestos de JMP, la prueba conjunta de la interacción daría 0.935 con cuatro réplicas, casi lo mismo que su 0.917 por coeficiente (módulo 7.6). El bloque y la nota del módulo 7.6 la reproducen entera, las catorce cifras, con λ = 1/[(X'X)⁻¹]_jj sobre el modelo material + temperatura + material × temperatura + temperatura² (el cuadrático sin centrar, que es lo que hace cuadrar también el intercepto), y explican por qué el atajo Σx² falla: las columnas del material y de la interacción no son ortogonales, ni el intercepto ni el cuadrático sin centrar, y con él la interacción parecería pasar de 0.9 ya con tres réplicas (y el cuadrático, de 0.645 a 0.981).<\/p>"}, {"titulo": "Cierre y práctica", "seccion": "Cierre y práctica", "k": 6, "notas": ""}, {"titulo": "Lo que se llevan hoy", "seccion": "Cierre y práctica", "k": 6, "notas": "<p>En la sesión 2: qué pasa si se quita la interacción, una observación por celda y la prueba de Tukey, tres factores, curvas y superficies, bloqueo con el radar y ciencia de datos.<\/p>"}, {"titulo": "Práctica en R: el proceso químico en clase, el acabado superficial en casa", "seccion": "Cierre y práctica", "k": 6, "notas": "<p>EG-25 del módulo 7.12, con pista y solución en el material; nada de él se proyectó hoy. Factorial 3 × 3 con dos réplicas. El (c) pide ajustar una superficie: va después del módulo 7.9 (sesión 2). El (d) pide un número de réplicas a partir de una diferencia mínima: es el paso 6 de la derivación del 7.6. Unos 15 minutos; lo que no alcance, para casa. El EG-26 (c) es justo el intervalo de una diferencia marginal con interacción (la lección del 7.5); su (d), en bloques, va con la sesión 2.<\/p>"}, {"titulo": "Datos del EG-26: acabado superficial según el avance y la profundidad de corte", "seccion": "Cierre y práctica", "k": 6, "notas": "<p>Datos del problema 5.9, cotejados con el libro (pp. 221–222) y con la tabla que el EG-26 trae en el capítulo desde el 25 oct 2026. En el libro cada celda tiene sus tres valores en columna; aquí van en fila, en el orden de las réplicas.<\/p>"}], "secciones": [{"titulo": "Efecto principal e interacción", "icono": "fa-book-open", "primera": 2, "diapos": [2, 3, 4, 5, 6, 7, 8, 9]}, {"titulo": "El experimento de la batería", "icono": "fa-book-open", "primera": 10, "diapos": [10, 11, 12, 13, 14, 15, 16]}, {"titulo": "La tabla ANOVA de dos factores", "icono": "fa-book-open", "primera": 17, "diapos": [17, 18, 19, 20, 21, 22, 23, 24, 25, 26]}, {"titulo": "Diagnóstico del modelo", "icono": "fa-vial", "primera": 27, "diapos": [27, 28, 29]}, {"titulo": "Estimar y comparar fijando el otro factor", "icono": "fa-book-open", "primera": 30, "diapos": [30, 31, 32, 33, 34, 35, 36]}, {"titulo": "Cuántas réplicas", "icono": "fa-book-open", "primera": 37, "diapos": [37, 38, 39]}, {"titulo": "Cierre y práctica", "icono": "fa-award", "primera": 40, "diapos": [40, 41, 42, 43]}], "iconos": {}, "graficas": {}}</script>
+    <script id="datos-mazo" type="application/json">{"config": {"asignatura": "Diseño de Experimentos", "numero": "7", "titulo": "Diseños factoriales", "ra": "", "horas": "", "stack": [], "institucion": "Universidad El Bosque", "sigla": "UnBosque", "unidad": "Capítulo", "duracion": 90.0, "storageKey": "unbosque_diseño_de_experimentos_7"}, "diapos": [{"titulo": "Portada", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Hoja de ruta", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Tu equipo trabajará a temperaturas que no controlas. ¿Con qué material haces la batería?", "seccion": "", "k": -1, "notas": "<p>Abrir con la pregunta y dejarla sin responder: es la del ejemplo 5.1 de Montgomery, que conduce el capítulo (módulos 7.2 a 7.7), y se contesta en la sección 5. Pedir una respuesta a mano alzada: casi todos dirán «el que más dure». Guardar esa respuesta para contrastarla al final: el que más dura en promedio no es lo que el ingeniero necesita saber. Transición: antes de la batería, lo mismo con cuatro números.<\/p>"}, {"titulo": "Efecto principal e interacción", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Salvo el ejemplo del módulo 1.2, los capítulos anteriores tenían un factor de tratamiento; los bloques de los capítulos 5 y 6 eran ruido con nombre, que se descuenta. Desde aquí, los dos factores interesan. Los simuladores de esta sección («Mueve los efectos y mira las rectas» y «Factorial contra un factor a la vez») se abren desde el enlace de este divisor.<\/p>"}, {"titulo": "Un factorial corre todas las combinaciones de niveles en cada réplica", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Definición del módulo 7.1 con las palabras de Montgomery («in each complete trial or replicate of the experiment, all possible combinations of the levels of the factors are investigated»). Transición: con dos factores a dos niveles y una observación en cada combinación, cuatro números bastan para definirlo todo.<\/p>"}, {"titulo": "El efecto principal de \\(A\\) es lo que sube la respuesta de bajo a alto: 21 unidades", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Montgomery calcula A = 21 y B = 11 en la p. 180. La interacción es la mitad de lo que difiere el efecto de un factor entre los dos niveles del otro: (22 − 20)/2 = 1. Pedir que la calculen antes de mostrarla. Transición: ¿qué pasa si cambio un solo número?<\/p>"}, {"titulo": "El efecto principal de \\(A\\) vale +1. ¿Cómo se interpreta?", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Pregunta 1 de la autoevaluación, con las opciones abreviadas y en otro orden; va antes del gráfico, que la responde. Distractores: la 1 es justo la lectura que el capítulo existe para evitar; la 3: el factorial es el que deja ver esto, y con más réplicas el fenómeno no cambiaría; la 4: quitar la interacción es suponer rectas paralelas cuando se cruzan (en la sesión 2 se mide lo que cuesta, con la batería).<\/p>"}, {"titulo": "Cambia un número, el 52 por un 12, y el efecto de \\(A\\) se derrumba de 21 a 1", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Es la respuesta a la pregunta anterior. Gráfico animado, cuatro pulsaciones y una quinta para la cuenta: (1) la recta de B bajo, de 20 a 40; (2) la de B alto con los datos de la figura 5.1, de 30 a 52, casi paralela; (3) la misma recta con el 12, discontinua, que cruza; (4) los efectos de A dentro de cada nivel de B: +20 y −18; (5) la cuenta de A y de AB. La matriz con el 12 no es una figura de Montgomery: la del libro con interacción es la 5.2 (20, 50, 40 y 12, con AB = −29); si alguien la busca, que no se confunda. El simulador «Mueve los efectos y mira las rectas» enseña lo mismo con tres materiales: con la interacción en cero, las rectas son paralelas exactamente.<\/p>"}, {"titulo": "La interacción se mira primero: decide si las medias marginales se pueden leer", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Es el lema del capítulo y la primera de «Lo que hay que llevarse» del módulo 7.12. Montgomery, p. 182: «when an interaction is large, the corresponding main effects have little practical meaning». Dejarla escrita en el tablero.<\/p>"}, {"titulo": "Aun sin interacción, OFAT cuesta \\((k+1)/2\\) veces lo que el factorial", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>OFAT es one-factor-at-a-time; aquí, el de Montgomery: cada factor se mueve por separado desde la línea base, con los demás quietos en ella (la versión secuencial es la del módulo 1.2). La derivación está en el módulo 7.1: el efecto de un factor en el 2^k tiene varianza σ²/2^(k−2); OFAT necesita 2^(k−1) réplicas por condición para igualarla, y k + 1 condiciones. Montgomery da el caso k = 2 (6/4 = 1.5) y la curva en la figura 5.8. Con k = 8 el factorial cuesta dos novenas partes (1/4.5). La tabla del módulo 1.2 da la misma razón, para k de 2 a 6. Todo con las mismas réplicas en cada combinación: si OFAT replica más la línea base (√k veces las de cada paso), la razón baja a (1+√k)²/4, 3.66 con k = 8, y el factorial sigue ganando (último paso de la derivación del 7.1).<\/p>"}, {"titulo": "Con interacción, OFAT no solo cuesta más: responde a otra pregunta y se equivoca en \\(4c\\)", "seccion": "Efecto principal e interacción", "k": 0, "notas": "<p>Es el OFAT de Montgomery en la p. 183: si A−B+ y A+B− mejoran a A−B−, «lo lógico» sería concluir que A+B+ es aún mejor, y con interacción eso puede estar muy equivocado. Tres pulsaciones. La salida del código del módulo 7.1 imprime c = 4: extrapola 43.00, el vértice vale 59.00, error 16.00. OFAT solo acierta con −5 &lt; c &lt; 5, y el simulador del módulo lo dice («solo entre c = −5.0 y c = 5.0, sin incluirlos»). Abrir el simulador en la vista «la trampa» y mover c hasta −5. Para 5 &lt; c &lt; 10 falla al revés: el paso en x₂ desde la base empeora (35 − c &lt; 25 + c), así que se queda en (+,−) cuando lo mejor es (+,+); desde c = 10 tampoco mejora el paso en x₁ y se queda en la base. El bloque de R calcula este OFAT: la base, un paso en cada factor y la extrapolación del cuarto vértice.<\/p>"}, {"titulo": "El experimento de la batería", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>El simulador de esta sección («Las 36 baterías sobre la mesa») agrupa los 36 datos por celda, por material y por temperatura: a ojo ya se ve que la temperatura separa más que el material.<\/p>"}, {"titulo": "Tres materiales por tres temperaturas, con cuatro baterías por celda: 36 corridas", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Es el experimento que conduce el capítulo: sostiene los módulos 7.2 a 7.7 y vuelve en el 7.9 como curvas de respuesta. Los 36 números son de Montgomery; el análisis es del curso. Tres pulsaciones para el flujo. Dejar planteada la pregunta del ingeniero: se responde en la sección 5.<\/p>"}, {"titulo": "La tabla de celdas: el material se lee a la derecha y la temperatura, abajo", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Es la tabla de celdas del módulo 7.2 con sus márgenes: cada celda, total y media de cuatro baterías (539/4 = 134.75); cada margen, de doce (998/12 = 83.17). La temperatura separa casi el doble que el material, lo que anuncia el 50.4 % de la sección 3. El efecto del material se lee en la columna de la derecha; el de la temperatura, en la fila de abajo; la interacción, en lo que las nueve celdas tienen de más que sus dos márgenes. Los márgenes no son unidades experimentales: son promedios de doce baterías. Transición: dibujemos las nueve medias.<\/p>"}, {"titulo": "Las rectas de los tres materiales no son paralelas: hasta se cruzan", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Gráfico animado, cuatro pulsaciones (material 1, material 2, material 3 y los dos cruces) y una quinta para la lectura. Antes de cada material, pedir que predigan por dónde irá. Es la figura 5.9 del libro. Los cruces se marcan donde se cortan los segmentos dibujados entre medias: son geometría del dibujo, no datos (por eso no llevan cifra). Para la interacción no hace falta que se crucen; basta con que no sean paralelas (módulo 7.1). Montgomery (pp. 189–190): a baja temperatura la vida es larga con cualquier material; de 15 a 70 °F el material 3 incluso podría mejorar, mientras el 1 y el 2 caen.<\/p>"}, {"titulo": "El modelo de efectos: la interacción es un parámetro por celda", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Modelo del módulo 7.2. La interacción no es τ_i·β_j: es un número propio para cada celda. Transición: tal como está escrito, al modelo le sobran parámetros.<\/p>"}, {"titulo": "Sin restricciones sobran \\(a + b + 1\\) parámetros: se imponen las de suma cero", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Las restricciones de suma cero son las del capítulo 2. Las de la interacción no son a + b sino a + b − 1, porque la suma de todas las filas y la de todas las columnas es la misma cantidad. Con las dos de τ y β, en total a + b + 1: justo las que sobran. A la interacción le quedan (a − 1)(b − 1) gl (es parte de la respuesta de la pregunta siguiente). Transición: antes de ver la tabla, que cuenten los grados de libertad.<\/p>"}, {"titulo": "Cuenta los grados de libertad de la batería antes de ver la tabla", "seccion": "El experimento de la batería", "k": 1, "notas": "<p>Es la caja de ejercicio del módulo 7.2. Si la suma no da 35 en una tabla propia, hay un error de especificación antes de que ningún número esté mal.<\/p>"}, {"titulo": "La tabla ANOVA de dos factores", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>El simulador de esta sección («A dónde va cada parte de la variación») reparte la suma de cuadrados en cuatro conjuntos del capítulo; su última opción, «Batería, con la temperatura partida», adelanta la partición polinómica del módulo 7.9.<\/p>"}, {"titulo": "La variación total se parte en material, temperatura, interacción y error", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Fórmula del módulo 7.3. La pieza de la interacción es la media de celda menos lo que explican sus dos márgenes. Transición: ¿por qué suman exactamente?<\/p>"}, {"titulo": "Es una identidad: los seis dobles productos se anulan", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Derivación del módulo 7.3, en dos pulsaciones (diapositiva opcional si falta tiempo). Que las cuatro sumas den el total es un control, no una prueba: con una pieza calculada por diferencia, como en la pregunta siguiente, la suma cuadra siempre (la sesión 2 lo dice de la partición polinómica). Al elevar al cuadrado y sumar aparecen cuatro cuadrados y seis dobles productos; los seis se anulan. Transición: con estas cuatro sumas ya se puede hacer la prueba de la interacción.<\/p>"}, {"titulo": "¿Cuánto vale el \\(F_0\\) de la interacción?", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Pregunta 2 de la autoevaluación (numérica). El error típico es dividir SS_AB entre ab − 1 = 8, que da 1.7798, o usar un solo grado de libertad, que da 14.238. Que la escriban antes de revelar.<\/p>"}, {"titulo": "Fila a fila: \\(10\\,683.72 + 39\\,118.72 + 9613.78 + 18\\,230.75 = 77\\,646.97\\)", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Una fila por pulsación, como en el capítulo 9. Las cifras son las de la Tabla 5.5. La Tabla 5.8 (el modelo sin interacción, sesión 2) imprime el total como 77 646.96 porque da su error como 27 844.52, cuando 18 230.75 + 9613.7778 = 27 844.5278. El 7.3 lo explica: la tabla suma sus tres componentes impresas con la del error truncada.<\/p>"}, {"titulo": "Con los dos factores fijos, los tres \\(F\\) se dividen entre \\(MS_E\\)", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Esperanzas del módulo 7.3; E(MS_B) es la de A con an y b − 1. Si H0 es falsa, el numerador crece y el denominador no. Son dos factores fijos y tres pruebas F, las tres contra MS_E. Transición: la tabla en R.<\/p>"}, {"titulo": "R da la tabla con una fórmula: material  temperatura", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es el bloque «La tabla ANOVA del factorial» del módulo 7.3; los datos (bateria) están en el bloque del módulo 7.2. Resaltada, la fila de la interacción, que es la primera que se lee. El valor p de la temperatura, 1.91e−07, es lo que el libro imprime como «&lt; 0.0001».<\/p>"}, {"titulo": "La interacción es significativa: las medias marginales no describen a ningún material", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es el apartado «Cómo se lee» del módulo 7.3. El material 1 pierde 77.5 horas entre 15 y 70 °F. La lectura es «primero la interacción», la de mayor orden, sin hablar de arriba ni abajo. Transición: significativa, pero ¿cuánto pesa?<\/p>"}, {"titulo": "La mitad de la variación es temperatura, el factor que el ingeniero no controla", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es la nota del módulo 7.3. La significación depende del tamaño de muestra; la proporción de SS_T mide magnitud. El simulador «A dónde va cada parte de la variación» lo enseña con los otros conjuntos del capítulo (en la herramienta, la interacción es el trozo más grande).<\/p>"}, {"titulo": "Significativo no es lo mismo que grande", "seccion": "La tabla ANOVA de dos factores", "k": 2, "notas": "<p>Es la primera mitad de la octava de «Lo que hay que llevarse» del módulo 7.12 (la segunda mitad es el resultado del EG-28, que va a clase en la sesión 2: no citarla).<\/p>"}, {"titulo": "Diagnóstico del modelo", "seccion": "Diagnóstico del modelo", "k": 3, "notas": "<p>El simulador de esta sección («Seis patologías, cuatro paneles») genera un conjunto sano y cinco con un problema declarado sobre la estructura 3×3×4 de la batería.<\/p>"}, {"titulo": "Los residuos de la batería: normalidad sin problemas y una desigualdad de varianza leve", "seccion": "Diagnóstico del modelo", "k": 3, "notas": "<p>Cifras del bloque «Diagnóstico del modelo factorial» del módulo 7.4 (cor = 0.9868209, Shapiro p = 0.6117). La mayor dispersión es la del material 1 a 15 °F (45.35) y la menor la del material 2 a 70 °F (12.66). Montgomery (p. 191) ve una tendencia leve de la varianza a crecer con la vida de la batería, concentrada en la celda del material 1 a 15 °F, y no la juzga grave; el residuo −60.75 estandarizado es −60.75/√675.21 = −2.34. Que una razón de 3.58 «cabe en el azar» lo afirma el capítulo sin medirlo; dos de los agentes de la auditoría lo midieron por simulación (P ≈ 0.57), dato que el capítulo no publica.<\/p>"}, {"titulo": "Con réplicas, el residuo contra el ajustado se curva. ¿Qué indica?", "seccion": "Diagnóstico del modelo", "k": 3, "notas": "<p>Pregunta hecha con la advertencia del módulo 7.4 (no es de la autoevaluación). La curvatura del modelo aditivo es la figura 5.15 de Montgomery, que sale en las notas de la sesión 2 (módulo 7.7). Abrir el simulador «Seis patologías, cuatro paneles» y elegir «deriva»: solo el panel del orden de corrida lo ve.<\/p>"}, {"titulo": "Estimar y comparar fijando el otro factor", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Este módulo no tiene simulador. Aquí se responde la pregunta del ingeniero de la sección 2.<\/p>"}, {"titulo": "Cada parámetro es la desviación de una media respecto de la de arriba", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Salida del bloque «Estimación de los parámetros» del módulo 7.5. También: μ̂ = 105.53; τ̂ = −22.36, 2.81 y 19.56; β̂ = 39.31, 2.06 y −41.36. Comprobar una fila en voz alta: 12.28 − 27.97 + 15.69 = 0. Con Στ = 0 y Σβ = 0 son a + b + 1 = 7 restricciones; las a + b − 1 = 5 independientes son las de la interacción.<\/p>"}, {"titulo": "Con interacción significativa, ¿qué es verdad de las medias marginales?", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Pregunta 3 de la autoevaluación (respuesta múltiple), con las opciones abreviadas. La opción 2 la desarrolla la diapositiva siguiente: son tres diferencias.<\/p>"}, {"titulo": "La diferencia marginal, 25.17, promedia +21, +62.5 y −8", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Las tres diferencias salen de la tabla de celdas: 155.75 − 134.75, 119.75 − 57.25 y 49.50 − 57.50. Su media, 25.17, es τ̂₂ − τ̂₁ = 2.8056 − (−22.3611). La salida es fijar la temperatura y comparar dentro: cuesta b análisis en vez de uno.<\/p>"}, {"titulo": "A 70 °F, Tukey con \\(T = 45.56\\) separa al material 1 de los otros dos", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Bloque «Comparaciones de Tukey fijando la temperatura» del módulo 7.5, recortado: falta el round de las medias a 70 °F. Usa el MS_E de la tabla completa, con 27 gl. Montgomery publica T = 45.47 porque toma q ≈ 3.50 interpolando en su Tabla V; R integra y da 3.506426. Las conclusiones son las mismas. En Python, statsmodels (qsturng) da un tercer número, 45.5485; para el cuantil exacto en Python está scipy.stats.studentized_range, que integra como R y es lo que usa el capítulo 3.<\/p>"}, {"titulo": "Fuera de 70 °F, ninguna diferencia llega al crítico de 45.56", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>El capítulo dice en la prosa que ni a 15 °F ni a 125 °F llega ninguna diferencia, sin código: es aritmética de las mismas medias. Esto responde la pregunta del ingeniero: con el equipo expuesto a temperaturas que no controla, el material 3 es el que parece perder menos vida (Tukey no lo separa del 2 a ninguna temperatura). «No se distinguen» es la lectura correcta de una diferencia no significativa; «dan lo mismo» se pasa, y el capítulo ya lo dice así.<\/p>"}, {"titulo": "Con interacción, se compara fijando el otro factor", "seccion": "Estimar y comparar fijando el otro factor", "k": 4, "notas": "<p>Montgomery, p. 190: cuando la interacción es significativa, las comparaciones entre medias de un factor pueden quedar oscurecidas por ella; una forma de proceder es fijar el otro factor y aplicar Tukey.<\/p>"}, {"titulo": "Cuántas réplicas", "seccion": "Cuántas réplicas", "k": 5, "notas": "<p>El simulador de esta sección («Cuántas réplicas hacen falta») tiene dos vistas: la del efecto completo (la prueba F conjunta) y la de «por coeficiente», que reproduce la Tabla 5.7 de la diapositiva que sigue.<\/p>"}, {"titulo": "¿Por qué la interacción tiene menos potencia que el material?", "seccion": "Cuántas réplicas", "k": 5, "notas": "<p>Pregunta hecha con las fórmulas y la salida del bloque «Potencia de la prueba F» del módulo 7.6 (0.930055 y 0.800929); no es de la autoevaluación. Φ² = λ/(ν₁ + 1), así que Φ²_A = λ_A/a; el parámetro de no centralidad es λ, y Φ es el de las curvas OC. Calcular con los efectos observados es potencia observada: describe el experimento hecho, no diseña el siguiente. Para dimensionar el siguiente se fija una diferencia mínima D y se prueban valores de n (paso 6 de la derivación del módulo).<\/p>"}, {"titulo": "En la Tabla 5.7, la interacción pasa de 0.814 a 0.917 con la cuarta réplica", "seccion": "Cuántas réplicas", "k": 5, "notas": "<p>Es la Tabla 5.7 de Montgomery tal como la imprime (p. 197): el panel de potencia de JMP, coeficiente por coeficiente, con coeficientes de una desviación típica. Que la interacción dé 0.801 en la pregunta anterior y 0.917 aquí con las mismas cuatro réplicas no es contradicción: allí, el efecto completo con su tamaño observado; aquí, cada coeficiente con un tamaño fijado de una σ. La diferencia la ponen sobre todo esos tamaños supuestos, no la convención: con los supuestos de JMP, la prueba conjunta de la interacción daría 0.935 con cuatro réplicas, casi lo mismo que su 0.917 por coeficiente (módulo 7.6). El bloque y la nota del módulo 7.6 la reproducen entera, las catorce cifras, con λ = 1/[(X'X)⁻¹]_jj sobre el modelo material + temperatura + material × temperatura + temperatura² (el cuadrático sin centrar, que es lo que hace cuadrar también el intercepto), y explican por qué el atajo Σx² falla: las columnas del material y de la interacción no son ortogonales, ni el intercepto ni el cuadrático sin centrar, y con él la interacción parecería pasar de 0.9 ya con tres réplicas (y el cuadrático, de 0.645 a 0.981).<\/p>"}, {"titulo": "Cierre y práctica", "seccion": "Cierre y práctica", "k": 6, "notas": ""}, {"titulo": "Lo que se llevan hoy", "seccion": "Cierre y práctica", "k": 6, "notas": "<p>Volver a la pregunta del principio y a la respuesta que dieron a mano alzada: con el equipo expuesto a temperaturas que no se controlan, la respuesta no salió de las medias marginales sino de comparar dentro de cada temperatura. En la sesión 2: qué pasa si se quita la interacción, una observación por celda y la prueba de Tukey, tres factores, curvas y superficies, bloqueo con el radar y ciencia de datos.<\/p>"}, {"titulo": "Práctica en R: el proceso químico en clase, el acabado superficial en casa", "seccion": "Cierre y práctica", "k": 6, "notas": "<p>EG-25 del módulo 7.12, con pista y solución en el material; nada de él se proyectó hoy. Factorial 3 × 3 con dos réplicas. El (c) pide ajustar una superficie: va después del módulo 7.9 (sesión 2). El (d) pide un número de réplicas a partir de una diferencia mínima: es el paso 6 de la derivación del 7.6. Unos 15 minutos; lo que no alcance, para casa. El EG-26 (c) es justo el intervalo de una diferencia marginal con interacción (la lección del 7.5); su (d), en bloques, va con la sesión 2.<\/p>"}, {"titulo": "Datos del EG-26: acabado superficial según el avance y la profundidad de corte", "seccion": "Cierre y práctica", "k": 6, "notas": "<p>Datos del problema 5.9, cotejados con el libro (pp. 221–222) y con la tabla que el EG-26 trae en el capítulo desde el 25 oct 2026. En el libro cada celda tiene sus tres valores en columna; aquí van en fila, en el orden de las réplicas.<\/p>"}], "secciones": [{"titulo": "Efecto principal e interacción", "icono": "fa-book-open", "primera": 3, "diapos": [3, 4, 5, 6, 7, 8, 9, 10]}, {"titulo": "El experimento de la batería", "icono": "fa-book-open", "primera": 11, "diapos": [11, 12, 13, 14, 15, 16, 17]}, {"titulo": "La tabla ANOVA de dos factores", "icono": "fa-book-open", "primera": 18, "diapos": [18, 19, 20, 21, 22, 23, 24, 25, 26, 27]}, {"titulo": "Diagnóstico del modelo", "icono": "fa-vial", "primera": 28, "diapos": [28, 29, 30]}, {"titulo": "Estimar y comparar fijando el otro factor", "icono": "fa-book-open", "primera": 31, "diapos": [31, 32, 33, 34, 35, 36, 37]}, {"titulo": "Cuántas réplicas", "icono": "fa-book-open", "primera": 38, "diapos": [38, 39, 40]}, {"titulo": "Cierre y práctica", "icono": "fa-award", "primera": 41, "diapos": [41, 42, 43, 44]}], "iconos": {}, "graficas": {}}</script>
 
     <script>
     (() => {
@@ -2172,6 +2275,28 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
             });
         };
 
+        /* Lo que queda corto crece. Tres viñetas a 23 px en una lámina de 720
+           dejan media pantalla vacía y un texto que no se lee desde el fondo:
+           si el cuerpo ocupa menos de `LLENO` (el 80 %) de su alto, se agranda de 4 en 4 %
+           hasta ocuparlo, hasta `K_MAX` o hasta que algo desborde (a lo ancho
+           también: un bloque de código no crece más allá de su columna). No
+           crecen las diapositivas con `escala=` o `.denso` (lo pidió la fuente),
+           ni las que no tienen cabecera corriente (idea, gancho, dato), ni
+           `.plena`, que ya reparte su alto. */
+        const K_MAX = 1.24;
+        const LLENO = 0.8;
+        const puedeCrecer = (d) => !d.dataset.k && !d.classList.contains('denso') && !d.classList.contains('plena')
+            && !!d.querySelector(':scope > .marco > .cabecera') && !!d.querySelector(':scope > .marco > .cuerpo');
+        const ocupacion = (d) => {
+            const c = d.querySelector(':scope > .marco > .cuerpo');
+            const hijos = Array.from(c.children).filter((el) => el.offsetHeight > 0);
+            if (!hijos.length) return 1;
+            const caja = c.getBoundingClientRect();
+            const arriba = Math.min(...hijos.map((el) => el.getBoundingClientRect().top));
+            const abajo = Math.max(...hijos.map((el) => el.getBoundingClientRect().bottom));
+            return caja.height > 0 ? (abajo - arriba) / caja.height : 1;
+        };
+
         const ajustar = () => {
             const informe = [];
             diapos.forEach((d, i) => {
@@ -2182,6 +2307,15 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
                     k = Math.max(K_MIN, +(k - 0.03).toFixed(3));
                     d.style.setProperty('--k', k);
                 }
+                if (k === 1 && puedeCrecer(d) && !desborda(d)) {
+                    while (k < K_MAX - 1e-6 && ocupacion(d) < LLENO) {
+                        const previo = k;
+                        k = Math.min(K_MAX, +(k + 0.04).toFixed(3));
+                        d.style.setProperty('--k', k);
+                        if (desborda(d)) { k = previo; d.style.setProperty('--k', k); break; }
+                    }
+                }
+                d.dataset.escala = k;
                 const sigue = desborda(d);
                 if (sigue || k < 0.88) informe.push({ n: i + 1, titulo: DATOS.diapos[i].titulo, escala: k, desborda: sigue });
                 if (MODO_REVISION && (sigue || k < 0.88)) {
@@ -2282,6 +2416,15 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
             });
             html += `</nav><div class="pie-indice"><p style="margin:0">${CFG.ra || ''}${CFG.horas ? ' · ' + CFG.horas + ' horas' : ''}</p><p style="margin:4px 0 0">${Array.isArray(CFG.stack) ? CFG.stack.join(' · ') : (CFG.stack || '')}</p></div>`;
             ind.innerHTML = html;
+            // Muescas de sección en la barra de progreso (no en la del presentador, que no la muestra)
+            const barra = $('progreso');
+            secciones.forEach((s) => {
+                if (s.primera <= 0 || N < 2) return;
+                const m = document.createElement('span');
+                m.className = 'muesca';
+                m.style.left = `calc(${(s.primera / N) * 100}% - 1px)`;
+                barra.appendChild(m);
+            });
             ind.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-ir]');
                 if (!b) return;
@@ -2332,12 +2475,29 @@ outer(medias_70, medias_70, "-")[lower.tri(diag(3))]
             escalarPresentador();
         };
 
+        /* Con `duracion:` en la fuente, el presentador ve si va al ritmo: la
+           lámina en la que debería ir a esta hora, repartiendo el tiempo por
+           igual, frente a la que tiene delante. Dos de margen no son retraso. */
+        const DURACION = parseFloat(CFG.duracion) || 0;
+        const pintarRitmo = () => {
+            const el = $('p-ritmo');
+            if (!el || !DURACION) return;
+            const min = (Date.now() - t0) / 60000;
+            const prevista = Math.min(N, Math.max(1, Math.round((min / DURACION) * N)));
+            const dif = (actual + 1) - prevista;
+            el.textContent = min > DURACION ? `tiempo cumplido (${DURACION} min)`
+                : Math.abs(dif) <= 2 ? `al ritmo · ${DURACION} min`
+                : dif > 0 ? `${dif} láminas por delante` : `${-dif} láminas por detrás`;
+            el.className = 'ritmo' + (min > DURACION || dif < -2 ? ' atras' : '');
+        };
+
         if (MODO_PRESENTADOR) {
             document.body.classList.add('presentador');
             setInterval(() => {
                 const s = Math.floor((Date.now() - t0) / 1000);
                 $('p-cronometro').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
                 $('p-hora').textContent = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+                pintarRitmo();
             }, 1000);
             mazo.style.boxShadow = 'none';
             mazo.style.borderRadius = '10px';
