@@ -5201,8 +5201,10 @@ print(pd.crosstab(letra_num.ravel(), alineada.ravel()).to_string())
               <p>Por eso el supuesto de aditividad no es un tecnicismo: <strong>es la condición bajo la cual ese trozo
                 de interacción vale como estimador de $\sigma^2$</strong>. Y el cuadro latino tiene algo de diseño
                 fraccionado: el texto guía escribe el fraccionado $3^{3-1}$ como un cuadro latino $3\times3$ (§9.3.1,
-                p. 420), aunque advierte que los dos diseños nacen de motivos distintos. Este material no desarrolla los fraccionados ni la <em>confusión</em> (<em>aliasing</em>);
-                quien quiera seguir el hilo lo encuentra en los capítulos 8 y 9 del libro.</p>
+                p. 420), aunque advierte que los dos diseños nacen de motivos distintos. La fracción más sencilla de un
+                factorial, la media fracción $2^{k-1}$, y su <em>confusión</em> (<em>aliasing</em>) están en el
+                <a href="capitulo-8-dos-k-superficie.html#modulo-13">módulo 8.13</a>; las demás fracciones y las de tres
+                niveles, en los capítulos 8 y 9 del libro.</p>
             </li>
           </ol>
         </div>
@@ -6990,8 +6992,10 @@ print("consigo mismo:", len({f"{a} {b}" for a, b in zip(L(1).ravel(), L(1).ravel
         <p style="margin-bottom:0;">Con seis factores de cinco niveles sobre 25 corridas se gastan $6 \times 4 = 24$
           grados de libertad, que son <strong>todos</strong> los que hay. La suma de cuadrados del error vale cero —y
           no por redondeo: el ajuste da $1.6\times10^{-26}$, que es cero a precisión de máquina—. Sin error no hay
-          denominador para ningún $F$. Es exactamente el mismo problema que reaparecerá en el capítulo 8 con el diseño
-          $2^k$ de una sola réplica, y la salida es la misma: replicar, o estimar $\sigma^2$ desde fuera.</p>
+          denominador para ningún $F$. Es el mismo problema de fondo que encuentra el capítulo 8 con el diseño
+          $2^k$ de una sola réplica: allí, además de replicar o estimar $\sigma^2$ desde fuera, el
+          <a href="capitulo-8-dos-k-superficie.html#modulo-4">módulo 8.4</a> usa una tercera salida, suponer que la mayoría de los efectos son nulos y leer los pocos
+          grandes con el gráfico de Daniel o el método de Lenth.</p>
       </div>
 
       <h3>El problema de los 36 oficiales</h3>
@@ -7723,7 +7727,9 @@ print("p del modelo sin bloquear:", round(float(dca.loc["C(modelo)", "PR(&gt;F)"
         <p style="margin-top:0.75rem; margin-bottom:0;">Y lo que viene: el <strong>capítulo 7</strong> quita la
           restricción de aditividad y estudia los <strong>diseños factoriales</strong>, donde las interacciones dejan de
           ser un problema y pasan a ser el objeto de estudio. El precio de la fracción que este capítulo pagó —la
-          aditividad— es el de todos los diseños fraccionados, que este material no desarrolla.</p>
+          aditividad— es el de todos los diseños fraccionados: el
+          <a href="capitulo-8-dos-k-superficie.html#modulo-13">módulo 8.13</a> lo cobra en la media fracción $2^{k-1}$, que cambia corridas por el supuesto de que ciertas
+          interacciones son nulas.</p>
       </div>
 
       <div class="note">
