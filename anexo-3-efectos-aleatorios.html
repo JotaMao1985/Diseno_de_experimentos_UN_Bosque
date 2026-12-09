@@ -4125,7 +4125,18 @@
           con ella, cuando no.
        4. La tabla ordenable no dejaba partir sus cabeceras y tenía un ancho
           mínimo de 34rem: a 375 px no enseñaba ninguna columna numérica, a
-          768 enseñaba una y a 1280 cortaba la última. */
+          768 enseñaba una y a 1280 cortaba la última.
+       5. El árbol de un diseño anidado (`.jerarquia-*`) va centrado con
+          `justify-content: center`, y cuando no cabía en su marco el exceso
+          se repartía a los dos lados: el de la izquierda caía en coordenadas
+          negativas, donde la barra de desplazamiento no llega. En escritorio
+          —no en móvil, donde la lista va a la izquierda— el árbol de tres
+          etapas del capítulo 9 escondía una colada entera con sus lingotes,
+          y el dibujo contradecía a su leyenda; en el capítulo 10, a 1280 px,
+          quedaban fuera de alcance 657 px del árbol del 10.1 y 1277 del
+          10.7 (auditoría del capítulo 9, dic 2026). Con la lista raíz tan ancha como su contenido, y nunca
+          menos que el marco, el árbol que cabe sigue centrado y el que no
+          empieza en el borde izquierdo y se recorre entero. */
     .katex {
       position: relative;
     }
@@ -4168,6 +4179,11 @@
 
     .tabla-ranking table {
       min-width: 0;
+    }
+
+    .jerarquia-marco > .jerarquia-lista {
+      width: max-content;
+      min-width: 100%;
     }
 
     .tabla-ranking thead th,
@@ -4348,7 +4364,8 @@
       <div class="rounded-lg border border-amber-300 bg-amber-50 p-4 mb-6 flex items-start gap-3">
         <i class="fas fa-bookmark mt-1 text-amber-600" aria-hidden="true"></i>
         <p class="text-sm text-amber-900" style="margin:0;"><strong>Material complementario — no evaluable en
-          2026-II.</strong> El capítulo 13 de Montgomery no está en el cronograma del curso. Este anexo existe
+          2026-II.</strong> Del capítulo 13 de Montgomery, el curso solo enseña la parte operativa que usa el
+          capítulo 9 (§13.4, §13.5 y §13.6.1); el resto queda aquí. Este anexo existe
           porque el <a href="capitulo-2-dca-anova.html">capítulo 2</a> aplazó §3.9 hasta aquí, porque el
           <a href="capitulo-9-anidados.html">capítulo 9</a> prometió por escrito que aquí estarían la estimación por
           máxima verosimilitud, el caso desequilibrado y las pruebas alternativas, y porque el tema estaba en el
@@ -4357,10 +4374,11 @@
 
       <h3>La pregunta que decide</h3>
 
-      <p>Hasta aquí, en diez capítulos, los niveles de un factor han sido siempre <strong>los que interesaban</strong>:
+      <p>Hasta aquí, en casi todo el curso, los niveles de un factor han sido <strong>los que interesaban</strong>:
         las cuatro dietas, los cinco catalizadores, las tres temperaturas. Se elegían a propósito y la conclusión se
         refería a ellos y a nadie más. Eso es un <strong>factor fijo</strong>, y la hipótesis que se contrasta es
-        $H_0\!:\tau_1=\tau_2=\cdots=\tau_a=0$.</p>
+        $H_0\!:\tau_1=\tau_2=\cdots=\tau_a=0$. Las excepciones ya asomaron —entre ellas el bloque aleatorio del
+        módulo 5.10, el operador del 7.10 y los lotes del capítulo 9— y este anexo les pone la teoría debajo.</p>
 
       <p>Hay experimentos donde eso no describe lo que pasó. Una fábrica textil teje sobre un gran número de telares
         y quiere saber si producen tela igual de resistente. Nadie puede medirlos todos, así que se eligen
@@ -5288,19 +5306,20 @@ print(f"con n0: {s2t_des:.6f}  | con n = 4 (mal): {(ms_tr_des - s2_des) / 4:.6f}
       <h3>Cuando el estimador sale negativo</h3>
 
       <p>La diferencia $MS_{Trat} - MS_E$ puede salir negativa, y entonces $\hat\sigma^2_\tau &lt; 0$. Una varianza no
-        puede serlo, así que el número no es una estimación: es una <strong>señal</strong>. Montgomery enumera cuatro
-        salidas (p. 593), y las cuatro se usan en algún punto de este anexo:</p>
+        puede serlo, así que el número no es una estimación: es una <strong>señal</strong>. Montgomery da tres
+        salidas en §3.9 (p. 114) y otras tres en §13.2 (p. 593); las dos primeras coinciden, así que entre las dos
+        páginas son cuatro, y las cuatro se usan en algún punto de este anexo:</p>
 
       <ol>
         <li><strong>Darlo por cero</strong> y seguir. Es lo más común, y tiene un precio: el estimador deja de ser
           insesgado, porque truncar por abajo sube la media.</li>
         <li><strong>Usar un método que no permita negativos</strong>, como la máxima verosimilitud acotada. El módulo
           A3.5 lo hace y el A3.6 muestra qué le pasa al ajuste cuando se le impone esa cota.</li>
-        <li><strong>Tomarlo como indicio de que el modelo lineal supuesto no es el correcto</strong>, y buscar otro.
-          Es la lectura más honesta y la que menos se practica.</li>
+        <li><strong>Tomarlo como indicio de que el modelo lineal supuesto no es el correcto</strong>, y buscar otro
+          (p. 114). Es la lectura más honesta y la que menos se practica.</li>
         <li><strong>Quitar el término y reajustar</strong> — en el balanceado eso es simplemente sumar sus sumas de
-          cuadrados y sus grados de libertad al error. Es la salida que Montgomery prefiere en §13.2 y la que el
-          módulo A3.6 desarrolla con el instrumento de medida.</li>
+          cuadrados y sus grados de libertad al error. Es la que Montgomery aplica al ejemplo 13.1 (pp. 593–594) y
+          la que el módulo A3.6 desarrolla con el instrumento de medida.</li>
       </ol>
 
       <div class="note">
@@ -6216,9 +6235,10 @@ print("lo que daria una funcion corriente para la pieza:",
 # LOS CUATRO COMPONENTES (ec. 13.7), y el que sale NEGATIVO.
 #
 # Una varianza no puede ser negativa, asi que un estimador negativo es una
-# senal. Montgomery enumera cuatro salidas (p. 593): darlo por cero, usar un
-# metodo que no lo permita, tomarlo como indicio de que el modelo no es ese, o
-# —la que el prefiere aqui— quitar la interaccion y reajustar.
+# senal. Montgomery da tres salidas en la p. 593: darlo por cero, usar un
+# metodo que no lo permita (la maxima verosimilitud) o —la que aplica aqui—
+# quitar la interaccion y reajustar. Es la cuarta de la lista del modulo
+# A3.3, que junta esta pagina con la p. 114.
 # ---------------------------------------------------------------------------
 s2_e_g  &lt;- ms_g[4]
 s2_ab_g &lt;- (ms_g[3] - ms_g[4]) / 2
@@ -6238,9 +6258,10 @@ cat("total =", round(sum(comp_g), 4),
 # LOS CUATRO COMPONENTES (ec. 13.7), y el que sale NEGATIVO.
 #
 # Una varianza no puede ser negativa, asi que un estimador negativo es una
-# senal. Montgomery enumera cuatro salidas (p. 593): darlo por cero, usar un
-# metodo que no lo permita, tomarlo como indicio de que el modelo no es ese, o
-# —la que el prefiere aqui— quitar la interaccion y reajustar.
+# senal. Montgomery da tres salidas en la p. 593: darlo por cero, usar un
+# metodo que no lo permita (la maxima verosimilitud) o —la que aplica aqui—
+# quitar la interaccion y reajustar. Es la cuarta de la lista del modulo
+# A3.3, que junta esta pagina con la p. 114.
 # ---------------------------------------------------------------------------
 s2_e_g = ms_g[3]
 s2_ab_g = (ms_g[2] - ms_g[3]) / 2
@@ -7974,6 +7995,12 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     // Chart.js no los lee, y los gráficos que los usaban salían sin títulos de
     // eje (capítulo 6) o con la escala equivocada (pregunta 8 del capítulo 5).
     // Lo demás de `opciones` se aplica encima, como siempre.
+    //
+    // Una serie con etiqueta vacía es una marca (dónde está el control, un
+    // punto destacado), no una serie que leer: no sale en la leyenda ni en el
+    // cuadro emergente. Hasta el 8 dic 2026 dejaba un rectángulo sin texto al
+    // final de la leyenda —lo filtraban los ayudantes de barras y de
+    // dispersión de los capítulos, pero no éste— (auditoría del capítulo 9).
     function crearGraficoLinea(canvas, etiquetas, datasets, opciones = {}) {
       const { tituloX, tituloY, ejeX, ejeY, leyenda, ...resto } = opciones;
       const tituloEje = texto => ({ display: !!texto, text: texto || '',
@@ -7986,9 +8013,11 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
           plugins: {
             legend: {
               display: leyenda !== false,
-              labels: { font: { family: 'Montserrat', size: 12 }, boxWidth: 24 }
+              labels: { font: { family: 'Montserrat', size: 12 }, boxWidth: 24,
+                        filter: item => item.text !== '' }
             },
             tooltip: {
+              filter: item => item.dataset.label !== '',
               backgroundColor: '#012820',
               titleFont: { family: 'Montserrat' },
               bodyFont: { family: 'Fira Code' }

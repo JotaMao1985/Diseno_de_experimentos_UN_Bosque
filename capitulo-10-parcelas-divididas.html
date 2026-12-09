@@ -4125,7 +4125,18 @@
           con ella, cuando no.
        4. La tabla ordenable no dejaba partir sus cabeceras y tenía un ancho
           mínimo de 34rem: a 375 px no enseñaba ninguna columna numérica, a
-          768 enseñaba una y a 1280 cortaba la última. */
+          768 enseñaba una y a 1280 cortaba la última.
+       5. El árbol de un diseño anidado (`.jerarquia-*`) va centrado con
+          `justify-content: center`, y cuando no cabía en su marco el exceso
+          se repartía a los dos lados: el de la izquierda caía en coordenadas
+          negativas, donde la barra de desplazamiento no llega. En escritorio
+          —no en móvil, donde la lista va a la izquierda— el árbol de tres
+          etapas del capítulo 9 escondía una colada entera con sus lingotes,
+          y el dibujo contradecía a su leyenda; en el capítulo 10, a 1280 px,
+          quedaban fuera de alcance 657 px del árbol del 10.1 y 1277 del
+          10.7 (auditoría del capítulo 9, dic 2026). Con la lista raíz tan ancha como su contenido, y nunca
+          menos que el marco, el árbol que cabe sigue centrado y el que no
+          empieza en el borde izquierdo y se recorre entero. */
     .katex {
       position: relative;
     }
@@ -4168,6 +4179,11 @@
 
     .tabla-ranking table {
       min-width: 0;
+    }
+
+    .jerarquia-marco > .jerarquia-lista {
+      width: max-content;
+      min-width: 100%;
     }
 
     .tabla-ranking thead th,
@@ -5719,8 +5735,8 @@ print("distancia maxima entre REML y el ANOVA:",
           versiones de la regla no son una curiosidad académica.</p>
         <p style="margin-bottom:0;">Y el bloque publica una distancia que conviene mirar: REML es un <strong>óptimo
           numérico</strong> y el estimador del ANOVA una <strong>fórmula cerrada</strong>, así que coinciden hasta
-          donde converge el optimizador y no más. Es la lección del capítulo 9 con <code>nlme</code>, y aquí se ve
-          además que la distancia depende del programa: <code>statsmodels</code> se queda un orden de magnitud más
+          donde converge el optimizador y no más. Es la lección del módulo 5.10 del capítulo 5, y aquí se ve
+          otra vez que la distancia depende del programa: <code>statsmodels</code> se queda un orden de magnitud más
           lejos que <code>nlme</code> sobre los mismos datos.</p>
       </div>
 
@@ -5973,10 +5989,11 @@ print("Con las mezclas aleatorias no hay ningun cuadrado medio con esa "
             <li>El resultado es
               $\nu' = \dfrac{\left(\sum_h w_h MS_h\right)^2}{\sum_h (w_h MS_h)^2 / \nu_h}$, que en general
               <strong>no es entero</strong>, y no pasa nada: la $F$ está definida para grados de libertad reales.</li>
-            <li>Dos avisos que el capítulo 9 ya dejó y siguen valiendo. Si alguno de los $w_h$ es negativo la
-              aproximación se degrada mucho, así que conviene escribir la combinación con pesos positivos siempre que
-              se pueda. Y si la combinación sale negativa —puede pasar— <strong>no hay intervalo ni prueba que
-              dar</strong>, y eso también hay que decirlo en vez de truncar a cero.</li>
+            <li>Dos avisos que siguen valiendo. Si alguno de los $w_h$ es negativo la aproximación se degrada mucho
+              —el módulo 9.7 da el criterio de Gaylor y Hopper, y el A3.8 lo aplica a un factorial cruzado—, así
+              que conviene escribir la combinación con pesos positivos siempre que se pueda. Y si la combinación
+              sale negativa —puede pasar— <strong>no hay intervalo ni prueba que dar</strong> (el 9.7 lo cuenta
+              para el intervalo), y eso también hay que decirlo en vez de truncar a cero.</li>
           </ol>
         </div>
       </div>
@@ -9507,6 +9524,12 @@ const SOLUCIONES_CAP10 = {"capitulo":10,"titulo":"Soluciones de los ejercicios g
     // Chart.js no los lee, y los gráficos que los usaban salían sin títulos de
     // eje (capítulo 6) o con la escala equivocada (pregunta 8 del capítulo 5).
     // Lo demás de `opciones` se aplica encima, como siempre.
+    //
+    // Una serie con etiqueta vacía es una marca (dónde está el control, un
+    // punto destacado), no una serie que leer: no sale en la leyenda ni en el
+    // cuadro emergente. Hasta el 8 dic 2026 dejaba un rectángulo sin texto al
+    // final de la leyenda —lo filtraban los ayudantes de barras y de
+    // dispersión de los capítulos, pero no éste— (auditoría del capítulo 9).
     function crearGraficoLinea(canvas, etiquetas, datasets, opciones = {}) {
       const { tituloX, tituloY, ejeX, ejeY, leyenda, ...resto } = opciones;
       const tituloEje = texto => ({ display: !!texto, text: texto || '',
@@ -9519,9 +9542,11 @@ const SOLUCIONES_CAP10 = {"capitulo":10,"titulo":"Soluciones de los ejercicios g
           plugins: {
             legend: {
               display: leyenda !== false,
-              labels: { font: { family: 'Montserrat', size: 12 }, boxWidth: 24 }
+              labels: { font: { family: 'Montserrat', size: 12 }, boxWidth: 24,
+                        filter: item => item.text !== '' }
             },
             tooltip: {
+              filter: item => item.dataset.label !== '',
               backgroundColor: '#012820',
               titleFont: { family: 'Montserrat' },
               bodyFont: { family: 'Fira Code' }
@@ -10904,11 +10929,14 @@ const SOLUCIONES_CAP10 = {"capitulo":10,"titulo":"Soluciones de los ejercicios g
             borderColor: 'rgba(148,163,184,0.9)', borderDash: [6, 4],
             borderWidth: 1.5, pointRadius: 0, fill: false
           },
-          {
-            label: '', data: D.eje_razon.map((v, j) => (j === i ? 1 : null)),
-            borderColor: 'rgba(1,40,32,0)', backgroundColor: '#FF6600',
-            pointRadius: 5, showLine: false
-          }
+          // La marca: un punto del color de cada serie, sobre su curva y sin
+          // recorte, como las del capítulo 9 (auditoría del cap. 9, tanda 5).
+          ...[D.potencia_A, D.potencia_B].map((s, k) => ({
+            label: '', data: s.map((v, j) => (j === i ? v : null)),
+            borderColor: COLOR_ESTRATO[k], backgroundColor: COLOR_ESTRATO[k],
+            pointBorderColor: '#ffffff', pointBorderWidth: 2,
+            pointRadius: 7, pointHoverRadius: 7, showLine: false, clip: false
+          }))
         ];
         g.options.scales.y.min = 0;
         g.options.scales.y.max = 1;

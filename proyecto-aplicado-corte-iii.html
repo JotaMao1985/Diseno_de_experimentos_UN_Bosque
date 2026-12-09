@@ -4125,7 +4125,18 @@
           con ella, cuando no.
        4. La tabla ordenable no dejaba partir sus cabeceras y tenía un ancho
           mínimo de 34rem: a 375 px no enseñaba ninguna columna numérica, a
-          768 enseñaba una y a 1280 cortaba la última. */
+          768 enseñaba una y a 1280 cortaba la última.
+       5. El árbol de un diseño anidado (`.jerarquia-*`) va centrado con
+          `justify-content: center`, y cuando no cabía en su marco el exceso
+          se repartía a los dos lados: el de la izquierda caía en coordenadas
+          negativas, donde la barra de desplazamiento no llega. En escritorio
+          —no en móvil, donde la lista va a la izquierda— el árbol de tres
+          etapas del capítulo 9 escondía una colada entera con sus lingotes,
+          y el dibujo contradecía a su leyenda; en el capítulo 10, a 1280 px,
+          quedaban fuera de alcance 657 px del árbol del 10.1 y 1277 del
+          10.7 (auditoría del capítulo 9, dic 2026). Con la lista raíz tan ancha como su contenido, y nunca
+          menos que el marco, el árbol que cabe sigue centrado y el que no
+          empieza en el borde izquierdo y se recorre entero. */
     .katex {
       position: relative;
     }
@@ -4168,6 +4179,11 @@
 
     .tabla-ranking table {
       min-width: 0;
+    }
+
+    .jerarquia-marco > .jerarquia-lista {
+      width: max-content;
+      min-width: 100%;
     }
 
     .tabla-ranking thead th,
@@ -5969,6 +5985,12 @@ dev.off()</code></pre>
     // Chart.js no los lee, y los gráficos que los usaban salían sin títulos de
     // eje (capítulo 6) o con la escala equivocada (pregunta 8 del capítulo 5).
     // Lo demás de `opciones` se aplica encima, como siempre.
+    //
+    // Una serie con etiqueta vacía es una marca (dónde está el control, un
+    // punto destacado), no una serie que leer: no sale en la leyenda ni en el
+    // cuadro emergente. Hasta el 8 dic 2026 dejaba un rectángulo sin texto al
+    // final de la leyenda —lo filtraban los ayudantes de barras y de
+    // dispersión de los capítulos, pero no éste— (auditoría del capítulo 9).
     function crearGraficoLinea(canvas, etiquetas, datasets, opciones = {}) {
       const { tituloX, tituloY, ejeX, ejeY, leyenda, ...resto } = opciones;
       const tituloEje = texto => ({ display: !!texto, text: texto || '',
@@ -5981,9 +6003,11 @@ dev.off()</code></pre>
           plugins: {
             legend: {
               display: leyenda !== false,
-              labels: { font: { family: 'Montserrat', size: 12 }, boxWidth: 24 }
+              labels: { font: { family: 'Montserrat', size: 12 }, boxWidth: 24,
+                        filter: item => item.text !== '' }
             },
             tooltip: {
+              filter: item => item.dataset.label !== '',
               backgroundColor: '#012820',
               titleFont: { family: 'Montserrat' },
               bodyFont: { family: 'Fira Code' }
