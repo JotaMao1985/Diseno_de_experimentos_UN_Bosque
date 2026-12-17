@@ -4645,7 +4645,8 @@ print(f"2026-I    : a = {gl['a']} telares, n = {gl['n']} medidas, N = {gl['N']}"
             <td><strong>A3.6</strong>, aquí</td></tr>
           <tr><td>El modelo mixto cruzado, restringido frente a no restringido</td>
             <td><strong>A3.7</strong>, aquí</td></tr>
-          <tr><td>Cuándo no existe denominador, y cómo se fabrica uno</td><td><strong>A3.8</strong>, aquí</td></tr>
+          <tr><td>Cuándo no existe denominador en un factorial <strong>cruzado</strong>, y cómo se fabrica uno</td>
+            <td><strong>A3.8</strong>, aquí</td></tr>
           <tr><td>Las reglas de las esperanzas aplicadas a un diseño <strong>anidado</strong></td>
             <td>Módulo <strong>9.4</strong> del <a href="capitulo-9-anidados.html">capítulo 9</a></td></tr>
           <tr><td>Elegir el denominador del $F$ en un anidado, y en parcelas divididas</td>
@@ -6956,11 +6957,12 @@ print(tab_t.round(2).to_string())
         los <strong>tres</strong> efectos principales a la vez.</p>
 
       <div class="note">
-        <h4><i class="fas fa-circle-info mr-2" aria-hidden="true"></i>La diferencia con el capítulo 9</h4>
-        <p style="margin-bottom:0;">Los capítulos 9 y 10 enseñan a <strong>elegir</strong> el denominador entre las
-          filas que existen, que es el problema habitual. Este módulo es el caso en que ninguna fila sirve, y la
-          salida no es elegir mejor: es <strong>construir</strong> una fila que no está. Es §13.5, y por eso vive
-          aquí y no allí.</p>
+        <h4><i class="fas fa-circle-info mr-2" aria-hidden="true"></i>La diferencia con los capítulos 9 y 10</h4>
+        <p style="margin-bottom:0;">Los capítulos 9 y 10 enseñan sobre todo a <strong>elegir</strong> el denominador
+          entre las filas que existen, y los dos llegan a un caso en que ninguna sirve: el módulo 9.10 en un diseño con
+          factores anidados y cruzados, y el 10.4 en unas parcelas divididas. Este módulo estudia ese caso donde lo
+          presenta §13.5, en el factorial cruzado. La salida es la misma en los tres: no elegir mejor, sino
+          <strong>construir</strong> una fila que no está.</p>
       </div>
 
       <h3>Satterthwaite: fabricar el denominador</h3>
@@ -7448,8 +7450,10 @@ print(resumen.to_string(index=False))
         <li><strong>Qué le hace a un modelo predictivo ignorar la agrupación</strong> — el ICC de este anexo es el
           número que gobierna ese problema. Está en el módulo 9.11 del capítulo 9.</li>
         <li><strong>Los modelos con más de un efecto aleatorio no anidado ni cruzado</strong> (coeficientes
-          aleatorios, medidas repetidas con estructuras de covarianza más ricas). Montgomery los nombra en el
-          capítulo 14 y quedan fuera del curso.</li>
+          aleatorios, medidas repetidas con estructuras de covarianza más ricas). Quedan fuera del curso. Para
+          las medidas repetidas, §15.4 supone que la covarianza entre dos medidas cualesquiera de un mismo sujeto es
+          la misma (p. 692), y el capítulo 10 enseña a comprobar
+          una condición más débil, la esfericidad, y a corregir el $F$ si falla.</li>
       </ul>
 
       <div class="note">
@@ -10057,7 +10061,7 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         pista: 'Distingue «elegir mal el denominador» de «que no exista ninguno», y fíjate en qué precio tiene fabricar uno.',
         opciones: [
           { texto: 'No es que sea difícil elegirlo: la esperanza de la temperatura lleva a la vez $\\sigma^2_{AB}$, $\\sigma^2_{AC}$ y $\\sigma^2_{ABC}$, y ningún cuadrado medio de la tabla tiene esa combinación.', correcta: true,
-            retro: 'Cierto, y es la diferencia con los capítulos 9 y 10, que enseñan a <em>elegir</em> entre las filas que existen. Aquí ninguna sirve, y la salida no es elegir mejor sino <strong>construir</strong> una fila que no está. Es §13.5, y por eso vive en este anexo.' },
+            retro: 'Cierto. Lo habitual en los capítulos 9 y 10 es <em>elegir</em> entre las filas que existen. Aquí ninguna sirve, como en los módulos 9.10 y 10.4, y la salida es <strong>construir</strong> una fila que no está (§13.5).' },
           { texto: 'Satterthwaite fabrica el denominador con $MS\' = MS_A + MS_{ABC}$ y $MS\'\' = MS_{AB} + MS_{AC}$, y sus grados de libertad no son enteros.', correcta: true,
             retro: 'Cierto: sale $MS\' = \\mathbf{525.5231}$, $MS\'\' = \\mathbf{236.4676}$ y $F = \\mathbf{2.22239}$, con $p = \\mathbf{2.10942}$ y $q = \\mathbf{7.87847}$ grados de libertad. La aproximación iguala los dos primeros momentos, y de ahí que los grados de libertad salgan fraccionarios. Contra el crítico $\\mathbf{4.45897}$ no se rechaza.' },
           { texto: 'Cuando no hay prueba exacta, lo correcto es agrupar el término de mayor orden con el error y seguir.', correcta: false,

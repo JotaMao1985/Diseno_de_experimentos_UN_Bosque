@@ -5008,6 +5008,7 @@ print("orbita del ciclico 4x4:", orbita(ciclico(4)), "| cuadros de orden 4:", 57
         </div>
         <div class="code-tab-panel" data-lang="r">
           <pre><code class="language-r">library(agricolae)
+if (!exists(".Random.seed")) set.seed(1)   # sesión recién abierta: aún no hay estado
 estado &lt;- .Random.seed
 plano &lt;- design.lsd(trt = LETTERS[1:5], seed = 2026, kinds = "Mersenne-Twister", serie = 1)
 plano$sketch
