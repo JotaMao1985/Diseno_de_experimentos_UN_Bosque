@@ -8581,7 +8581,7 @@ const SOLUCIONES_CAP8 = {"capitulo":8,"fecha_corte":"2026-12-07","semilla":2026,
                 <i class="fas fa-copy" aria-hidden="true"></i>
                 <span>Copiar</span>
               </button>
-              <button class="code-toggle-btn" onclick="toggleCode(this)">
+              <button class="code-toggle-btn" onclick="toggleCode(this)" aria-expanded="false">
                 <span>Mostrar/Ocultar</span>
                 <i class="fas fa-chevron-down" aria-hidden="true"></i>
               </button>
@@ -8606,10 +8606,12 @@ const SOLUCIONES_CAP8 = {"capitulo":8,"fecha_corte":"2026-12-07","semilla":2026,
         pre.classList.remove('collapsed');
         pre.classList.add('expanded');
         button.classList.add('expanded');
+        button.setAttribute('aria-expanded', 'true');
       } else {
         pre.classList.add('collapsed');
         pre.classList.remove('expanded');
         button.classList.remove('expanded');
+        button.setAttribute('aria-expanded', 'false');
       }
     }
 
@@ -9537,7 +9539,10 @@ const SOLUCIONES_CAP8 = {"capitulo":8,"fecha_corte":"2026-12-07","semilla":2026,
         pre.classList.remove('collapsed');
         pre.classList.add('expanded');
         const boton = pre.closest('.code-block-wrapper')?.querySelector('.code-toggle-btn');
-        if (boton) boton.classList.add('expanded');
+        if (boton) {
+          boton.classList.add('expanded');
+          boton.setAttribute('aria-expanded', 'true');
+        }
       });
 
       mainContent.querySelectorAll('.ejercicio-boton').forEach(boton => {
@@ -10983,7 +10988,15 @@ const SOLUCIONES_CAP8 = {"capitulo":8,"fecha_corte":"2026-12-07","semilla":2026,
       // El lienzo cambia de tamaño después de montarse (y al girar el
       // teléfono): la escala igual en los dos ejes se recalcula entonces.
       // (Chart.js redimensiona en su propio cuadro; se espera a que termine.)
-      new ResizeObserver(() => setTimeout(pintar, 60)).observe(canvas.parentNode);
+      // Al cambiar de módulo el motor destruye el gráfico y el lienzo se oculta,
+      // lo que vuelve a disparar el observador: sin la guarda, pintar() repintaba
+      // un Chart destruido (excepción de Chart.js en la consola) y cada visita al
+      // módulo dejaba un observador más vivo (barrido de T7.4, H1).
+      const vigia = new ResizeObserver(() => setTimeout(() => {
+        if (!g.canvas) { vigia.disconnect(); return; }
+        pintar();
+      }, 60));
+      vigia.observe(canvas.parentNode);
 
       function analiza(C, b12) {
         const b = C.b, b11 = C.b11, b22 = C.b22;

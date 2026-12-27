@@ -8636,7 +8636,7 @@ const SOLUCIONES_CAP9 = {"capitulo":9,"ejercicios":[{"id":"EG-33","capitulo":9,"
                 <i class="fas fa-copy" aria-hidden="true"></i>
                 <span>Copiar</span>
               </button>
-              <button class="code-toggle-btn" onclick="toggleCode(this)">
+              <button class="code-toggle-btn" onclick="toggleCode(this)" aria-expanded="false">
                 <span>Mostrar/Ocultar</span>
                 <i class="fas fa-chevron-down" aria-hidden="true"></i>
               </button>
@@ -8661,10 +8661,12 @@ const SOLUCIONES_CAP9 = {"capitulo":9,"ejercicios":[{"id":"EG-33","capitulo":9,"
         pre.classList.remove('collapsed');
         pre.classList.add('expanded');
         button.classList.add('expanded');
+        button.setAttribute('aria-expanded', 'true');
       } else {
         pre.classList.add('collapsed');
         pre.classList.remove('expanded');
         button.classList.remove('expanded');
+        button.setAttribute('aria-expanded', 'false');
       }
     }
 
@@ -9592,7 +9594,10 @@ const SOLUCIONES_CAP9 = {"capitulo":9,"ejercicios":[{"id":"EG-33","capitulo":9,"
         pre.classList.remove('collapsed');
         pre.classList.add('expanded');
         const boton = pre.closest('.code-block-wrapper')?.querySelector('.code-toggle-btn');
-        if (boton) boton.classList.add('expanded');
+        if (boton) {
+          boton.classList.add('expanded');
+          boton.setAttribute('aria-expanded', 'true');
+        }
       });
 
       mainContent.querySelectorAll('.ejercicio-boton').forEach(boton => {
