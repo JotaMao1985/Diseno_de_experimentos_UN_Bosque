@@ -9507,7 +9507,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         opciones: [
           { texto: 'Un cuadro latino incompleto que hay que completar estimando las cinco observaciones que faltan.', correcta: false,
             retro: 'No hace falta estimar nada. Estimar valores faltantes tiene sentido cuando se pierde <em>alguna</em> observación de un diseño que existió completo; aquí falta una columna entera, o sea una dirección de bloqueo con un nivel menos, y el diseño que queda se analiza tal cual con su propia tabla ANOVA. Estimar cinco valores sobre veinte observaciones sería inventarse una cuarta parte del experimento.' },
-          { texto: 'Un cuadrado de Youden: las filas son bloques incompletos de tamaño 4 y cada columna sigue conteniendo los cinco tratamientos.', correcta: true,
+          { texto: 'Un cuadrado de Youden: filas de cuatro corridas y columnas con los cinco tratamientos.', correcta: true,
             retro: 'Exacto. Cada lote pasa de cinco corridas a cuatro —y se salta una formulación distinta, que es lo que lo hace un BIBD— mientras que cada operador sigue probando las cinco formulaciones, una vez cada una. Las dos propiedades juntas son la definición del cuadrado de Youden, y salen con $a = b = \\mathbf{5}$, $k = r = \\mathbf{4}$ y $\\lambda = \\mathbf{3}$.' },
           { texto: 'Un DBCA con los lotes como bloques: al perder los operadores ya no hay segunda dirección.', correcta: false,
             retro: 'Los operadores no desaparecen: quedan cuatro, y siguen siendo una restricción de la aleatorización que conviene sacar del error. En el propelente eso vale $SS_{\\text{operadores}} = \\mathbf{137.75}$ sobre un total de $\\mathbf{496.95}$; tirarlo al error cambia el veredicto, como se mide en el módulo 4.' },
@@ -9522,7 +9522,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
           '¿Se puede ordenar como cuadrado de Youden?',
         pista: '¿Cuántas veces aparecería cada tratamiento si hubiera que ponerlo una vez en cada posición?',
         opciones: [
-          { texto: 'No: en un cuadrado de Youden cada tratamiento sale una vez por posición, así que $r$ tendría que ser $k = 3$, y aquí vale 5.', correcta: true,
+          { texto: 'No: cada tratamiento sale una vez por posición, así que $r$ tendría que valer 3, y vale 5.', correcta: true,
             retro: 'Correcto. Si cada tratamiento aparece una vez en cada una de las $k$ posiciones, entonces $r = k$ necesariamente; y con $bk = ar$ eso obliga a $b = a$. Este diseño tiene $b = 10 \\ne 6 = a$, así que no es simétrico y no hay ordenación posible. La simetría no es una comodidad: es la condición.' },
           { texto: 'Sí, siempre que $\\lambda$ sea entero, y aquí $\\lambda = 2$.', correcta: false,
             retro: 'Que $\\lambda$ sea entero es condición para que el BIBD exista, no para que se pueda ordenar. Este diseño existe —$\\lambda = r(k-1)/(a-1) = 5 \\times 2/5 = \\mathbf{2}$— y aun así no admite ordenación, porque con diez bloques y tres posiciones no hay forma de que cada tratamiento salga una vez en cada una.' },
@@ -9546,10 +9546,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
           '$\\mathbf{3}$. Es exactamente el caso del trigo, y con tres grados de libertad el $F$ ' +
           'crítico es enorme: por eso su $F = \\mathbf{3.56}$ da $p = \\mathbf{0.16238}$.',
         retroFallo: 'La fórmula es $N - a - b - k + 2$, que aquí da $12 - 4 - 4 - 3 + 2 = ' +
-          '\\mathbf{3}$. Si te dio $\\mathbf{4}$ probablemente usaste $N - 2a - k + 2$ con la ' +
-          'cuenta mal cerrada, que es exactamente el error que traía publicado el material del ' +
-          'semestre pasado — y con 4 en vez de 3 su valor p pasaba de $\\mathbf{0.158878}$ a ' +
-          'parecer significativo. Si te dio $\\mathbf{5}$, olvidaste restar los $k-1$ de la ' +
+          '\\mathbf{3}$. Si te dio $\\mathbf{4}$ te quedaste en $N - a - b$, ' + 'sin el $-k + 2$ del final. Si te dio $\\mathbf{5}$, olvidaste restar los $k-1$ de la ' +
           'posición: ésos son los del BIBD sin ordenar.',
         unidad: 'grados de libertad'
       },
@@ -9562,11 +9559,11 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         opciones: [
           { texto: 'Todo BIBD simétrico se puede ordenar como cuadrado de Youden.', correcta: true,
             retro: 'Cierto, y es el teorema del módulo 3. La demostración es un coloreado de aristas: el grafo bipartito de un diseño simétrico es $k$-regular y por el teorema de König se parte en $k$ emparejamientos perfectos, que son las $k$ posiciones. El anexo además lo ejecuta sobre los tres BIBD simétricos del anexo A1.' },
-          { texto: 'Que una búsqueda exhaustiva no encuentre un diseño no demuestra que no exista.', correcta: true,
-            retro: 'Cierto, y en este anexo pasa dos veces: con $(a,k) = (11,5)$ y con su complemento $(11,6)$, el buscador se planta en doscientos mil nodos y los dos diseños <strong>existen</strong>. Por eso toda búsqueda del material devuelve, junto al resultado, si agotó su espacio; y ninguna celda de la rejilla del módulo 3 dice «no existe».' },
-          { texto: 'Los residuos cuadráticos módulo un primo $p \\equiv 3 \\pmod 4$ dan un cuadrado de Youden que ya viene ordenado.', correcta: true,
+          { texto: 'Que una búsqueda se detenga en su límite sin encontrar un diseño no demuestra que no exista.', correcta: true,
+            retro: 'Cierto. Solo una búsqueda que recorre <em>todas</em> las posibilidades demuestra que no hay diseño; la que se corta en su límite no demuestra nada. En este anexo pasa dos veces: con $(a,k) = (11,5)$ y con su complemento $(11,6)$, el buscador se planta en doscientos mil nodos y los dos diseños <strong>existen</strong>. Por eso toda búsqueda del material devuelve, junto al resultado, si agotó su espacio; y ninguna celda de la rejilla del módulo 3 dice «no existe».' },
+          { texto: 'Los residuos cuadráticos módulo un primo $p \\equiv 3 \\pmod 4$ dan un cuadrado de Youden ya ordenado.', correcta: true,
             retro: 'Cierto, y es la propina del módulo 3. El desarrollo cíclico pone en la posición $q$ del bloque $j$ el tratamiento $d_q + j$; al recorrer $j$ se recorren los $p$ tratamientos, así que no hay que colorear nada. Con $p = 7$ sale el plano de Fano y con $p = 11$, el biplano que la búsqueda ciega no encontraba.' },
-          { texto: 'Si $\\lambda = k(k-1)/(a-1)$ es entero, el cuadrado de Youden existe.', correcta: false,
+          { texto: 'Si $\\lambda = k(k-1)/(a-1)$ es entero, el cuadrado de Youden existe, porque eso es todo lo que pide la aritmética.', correcta: false,
             retro: 'Falso: es una condición <strong>necesaria</strong>, no suficiente. Es la misma trampa del anexo A1 con las condiciones de la p. 163. Que la aritmética cuadre no construye nada; hay que exhibir el diseño, y por eso la rejilla del módulo 3 publica el diseño entero de cada celda que sí se construyó.' },
           { texto: 'Un cuadro latino de orden $p$ siempre produce un cuadrado de Youden al quitarle una columna.', correcta: true,
             retro: 'Cierto, y sin condiciones. Con $k = a-1$ sale $\\lambda = (a-1)(a-2)/(a-1) = a-2$, que es entero para todo $a$. Es la razón de que el propelente y el ensamblaje se puedan construir desde cuadros latinos de Montgomery, que es lo único que trae el libro guía.' }
@@ -9581,13 +9578,13 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         pista: '¿Cuáles de esas cuatro fuentes son ortogonales entre sí, y cuáles no?',
         opciones: [
           { texto: 'Hay un error de redondeo acumulado: con más decimales las cuatro sumarían el total.', correcta: false,
-            retro: 'No es redondeo. Sobre el propelente la diferencia vale $\\mathbf{21.9}$ sobre un total de $\\mathbf{496.95}$ —más del 4 %— y sale idéntica calculada por mínimos cuadrados con doble precisión. Es estructural: las dos particiones existen porque tratamientos y bloques comparten información, y esa parte compartida se cuenta en las dos.' },
+            retro: 'No es redondeo. Sobre el propelente la diferencia vale $\\mathbf{21.9}$ sobre un total de $\\mathbf{496.95}$ —más del 4 %— y sale idéntica calculada por mínimos cuadrados con doble precisión. Es estructural: tratamientos y bloques no son ortogonales, así que lo que se le atribuye a cada uno depende de si el otro ya está en el modelo.' },
           { texto: 'El diseño está mal construido: en un BIBD correcto las cuatro sumas de cuadrados siempre cierran.', correcta: false,
             retro: 'El diseño está bien: $\\lambda$ es constante, cada columna tiene los cinco tratamientos y el arreglo es un rectángulo lleno. Que las cuatro ajustadas no cierren es una propiedad de <em>todos</em> los diseños no ortogonales, no un síntoma de nada. Montgomery lo advierte para el BIBD en la p. 166.' },
           { texto: 'Falta la interacción bloque × posición, que es la que completa el total.', correcta: false,
-            retro: 'No hay grados de libertad para esa interacción —el arreglo tiene una sola observación por casilla— y el modelo del diseño es aditivo por construcción. Lo que sobra no es una fuente sin estimar sino una parte <strong>compartida</strong> entre dos fuentes, que es cosa distinta.' },
-          { texto: 'Nada: es lo esperado. Hay dos particiones válidas y en cada una uno de los dos factores va sin ajustar; mezclarlas cuenta dos veces la parte compartida.', correcta: true,
-            retro: 'Exacto. $SS_T$ se parte de dos maneras: con tratamientos ajustados y bloques crudos, o al revés. Sobre el propelente las cuatro ajustadas dan $\\mathbf{475.05}$ frente a un total de $\\mathbf{496.95}$, y esos $\\mathbf{21.9}$ de diferencia son la huella de la no ortogonalidad entre tratamientos y bloques. La posición, en cambio, vale lo mismo en las dos particiones: ella sí es ortogonal.' }
+            retro: 'No hay grados de libertad para esa interacción —el arreglo tiene una sola observación por casilla— y el modelo del diseño es aditivo por construcción. No falta ninguna fuente: las cuatro están, y lo que falla es sumar juntas las dos versiones <strong>ajustadas</strong>.' },
+          { texto: 'Nada malo: sin ortogonalidad, las dos sumas ajustadas no pertenecen a la misma partición.', correcta: true,
+            retro: 'Exacto. $SS_T$ se parte de dos maneras: con tratamientos ajustados y bloques crudos, o al revés. En las dos, uno de los dos factores va sin ajustar. Sobre el propelente las cuatro ajustadas dan $\\mathbf{475.05}$ frente a un total de $\\mathbf{496.95}$: faltan $\\mathbf{21.9}$, que es lo que baja la suma de cuadrados de tratamientos al ajustarla por bloques. No siempre faltan: con el catalizador el ajuste la sube, y las cuatro dan $\\mathbf{92.0833}$ sobre un total de $\\mathbf{81}$. La posición, en cambio, vale lo mismo en las dos particiones: ella sí es ortogonal.' }
         ]
       },
       {
@@ -9627,7 +9624,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
             retro: 'Eso es exactamente lo que no se puede hacer: elegir el análisis por su resultado. Sería la versión más pura de la maldición del ganador que cuenta el capítulo 3 — con veinticuatro intentos y ningún criterio previo, encontrar uno significativo no dice nada sobre el mundo.' },
           { texto: 'Que el diseño está mal construido, porque un cuadrado de Youden bien hecho daría el mismo resultado con cualquier orden.', correcta: false,
             retro: 'Los veinticuatro arreglos son cuadrados de Youden <em>correctos</em>: en todos, cada catalizador sale una vez en cada posición y $\\lambda$ vale 2. Lo que cambia entre ellos no es el diseño sino qué observaciones caen juntas en cada posición, y con ello qué parte del error se lleva la posición: entre $\\mathbf{0.5}$ y $\\mathbf{1.5}$ de los $\\mathbf{3.25}$ que había.' },
-          { texto: 'Que ajustar por una posición que nadie registró no añade información: reparte el error a capricho y encima gasta grados de libertad.', correcta: true,
+          { texto: 'Que ajustar por una posición que nadie registró no añade información: reparte el error a capricho.', correcta: true,
             retro: 'Exacto, y es el resultado que cierra el anexo. Ninguno de los veinticuatro órdenes es más legítimo que otro, porque ninguno pasó en el laboratorio; y sin embargo la conclusión al 5 % cambia en <strong>12 de los 24</strong>. El análisis que no ordena nada —el del anexo A1— da $p = \\mathbf{0.0107387}$ con cinco grados de libertad de error en vez de tres. La segunda dirección de bloqueo solo vale algo si fue una <strong>restricción real de la aleatorización</strong>.' },
           { texto: 'Que hay que promediar los veinticuatro valores p para obtener el correcto.', correcta: false,
             retro: 'Promediar valores p no produce un valor p, y aquí además tapa el problema en vez de resolverlo. La respuesta correcta no es un promedio: es <strong>no hacer el ajuste</strong>. Si la posición no se registró, el análisis que corresponde es el del BIBD, que usa sus cinco grados de libertad de error y no inventa una fuente de variación.' }
@@ -9658,16 +9655,16 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
           'jornada. ¿Cuáles de estas decisiones tienen sentido según este anexo?',
         pista: 'Separa lo que es una propiedad del diseño de lo que es una decisión del laboratorio.',
         opciones: [
-          { texto: 'Usar un BIBD con 7 bloques de 3 —el plano de Fano— y anotar en qué orden se corre cada jornada.', correcta: true,
-            retro: 'Sí, y es el diseño del problema 4.47 del anexo A1. Anotar el orden no cuesta nada y convierte el BIBD en un cuadrado de Youden si luego resulta que el orden importaba. Lo que no se puede hacer es anotarlo <em>después</em>, que es el tema del módulo 8.' },
+          { texto: 'Usar un BIBD con 7 bloques de 3 y planear el orden: cada tratamiento, una vez en cada turno.', correcta: true,
+            retro: 'Sí: es el plano de Fano, el diseño del problema 4.47 del anexo A1, y planear así el orden lo hace un cuadrado de Youden desde el principio. Anotar un orden cualquiera no basta: de las $(3!)^7 = 279\\,936$ maneras de ordenar los siete bloques por dentro, solo <strong>48</strong> ponen cada tratamiento una vez en cada turno. Y un orden que no se registró no se puede inventar después, que es el tema del módulo 8.' },
           { texto: 'Comparar los tratamientos sobre sus medias ajustadas, no sobre las crudas.', correcta: true,
             retro: 'Siempre, en cualquier diseño incompleto. La media cruda de un tratamiento lleva dentro el aporte de las jornadas que le tocaron, y con siete jornadas distintas eso puede reordenar los tratamientos. El error estándar de una diferencia también cambia: lleva el factor $k/(\\lambda a)$, que con este diseño vale $3/7$.' },
           { texto: 'Meter la posición en el modelo aunque no se haya registrado, porque el diseño la admite y así el error baja.', correcta: false,
-            retro: 'Es justo lo que el módulo 8 desaconseja. Que el diseño la admita es un teorema y siempre se cumple; que baje el error es aritmética garantizada, porque la posición se lleva parte de la suma de cuadrados haga lo que haga. Lo que no está garantizado es que signifique algo — y con el catalizador, la mitad de los órdenes posibles cruzan el umbral y la otra mitad no.' },
+            retro: 'Es justo lo que el módulo 8 desaconseja. Que el diseño la admita es un teorema: es simétrico. Y que la posición se lleve parte de $SS_E$ es pura aritmética, pero también se lleva grados de libertad, así que $MS_E$ puede subir: con el catalizador pasa de $\\mathbf{0.65}$ a $\\mathbf{0.916667}$ en unos órdenes y a $\\mathbf{0.583333}$ en otros. Tampoco está garantizado que signifique algo: con esos mismos datos, la mitad de los órdenes posibles cruzan el umbral y la otra mitad no.' },
           { texto: 'Descartar el experimento porque con bloques de 3 y 7 tratamientos no hay diseño balanceado posible.', correcta: false,
             retro: 'Sí lo hay: $\\lambda = r(k-1)/(a-1) = 3 \\times 2/6 = \\mathbf{1}$ con $b = 7$ y $r = 3$, y el diseño existe —es el plano de Fano—. El anexo lo construye por búsqueda y también por los residuos cuadráticos módulo 7. Descartar un experimento porque el bloque es pequeño es la decisión que estos dos anexos existen para evitar.' },
-          { texto: 'Contar con que el factor de eficiencia será $E = \\lambda a/(rk) = 7/9 \\approx 0.78$, y planificar el tamaño del experimento sabiéndolo.', correcta: true,
-            retro: 'Correcto, y es una cuenta que se hace en la mesa de diseño, antes de correr nada: solo depende de $(a, k, \\lambda)$. Con $E = \\mathbf{0.777778}$ cada observación aporta un 78 % de lo que aportaría en un diseño completo, así que si la precisión objetivo es la misma hará falta más réplicas. Es el mismo número del problema 4.47 en el anexo A1.' }
+          { texto: 'Contar con una eficiencia de $7/9 \\approx 0.78$ y planificar el tamaño del experimento sabiéndolo.', correcta: true,
+            retro: 'Correcto, y es una cuenta que se hace en la mesa de diseño, antes de correr nada: $E = \\lambda a/(rk)$ solo depende de los parámetros del diseño. Con $E = \\mathbf{0.777778}$ cada observación aporta un 78 % de lo que aportaría en un diseño completo, así que si la precisión objetivo es la misma harán falta más réplicas. Es el mismo número del problema 4.47 en el anexo A1.' }
         ]
       }
     ];

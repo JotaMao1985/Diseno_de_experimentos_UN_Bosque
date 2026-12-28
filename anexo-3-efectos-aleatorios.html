@@ -10020,7 +10020,7 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
             retro: 'Que los niveles existan y se midan no los hace fijos. Lo que decide es <strong>cómo se eligieron y a quién se refiere la conclusión</strong>: aquí se sortearon, y la pregunta del gerente es sobre la fábrica entera, no sobre esos cuatro. Vuelve al módulo <strong>A3.1</strong>, donde está la pregunta que decide.' },
           { texto: 'Aleatorio, pero se contrasta lo mismo que en el modelo fijo, porque el $F$ es el mismo número.', correcta: false,
             retro: 'El $F$ <em>sí</em> es el mismo número —eso es lo que hace el tema resbaladizo— pero no se contrasta lo mismo. Un programa que solo imprima la tabla ANOVA no puede distinguir los dos modelos; la diferencia vive fuera de la tabla, en qué hipótesis se rechaza y a quién se le extiende. Está en el módulo <strong>A3.1</strong> y se deduce en el <strong>A3.2</strong>.' },
-          { texto: 'Aleatorio, y se contrasta $H_0\\!:\\sigma^2_\\tau = 0$: si hay variación de telar a telar en toda la fábrica.', correcta: true,
+          { texto: 'Aleatorio, y se contrasta $H_0\\!:\\sigma^2_\\tau = 0$, que habla de toda la fábrica.', correcta: true,
             retro: 'Exacto. Nadie va a volver a esos cuatro telares, así que no interesan ellos sino la población de la que salieron. La hipótesis deja de ser sobre cuatro efectos y pasa a ser sobre <strong>una varianza</strong>, y la conclusión se extiende a toda la fábrica. Sobre estos datos $F_0 = \\mathbf{15.6813}$ con $p = \\mathbf{0.000187792}$, y el reparto es $\\mathbf{78.5882}$ % entre telares.' },
           { texto: 'Depende del valor p: si sale significativo el factor es aleatorio, y si no, fijo.', correcta: false,
             retro: 'La distinción es una decisión de <strong>diseño</strong>, y se toma antes de mirar un solo dato: la fijan quién eligió los niveles y cómo. Ningún valor p puede informarla, y dejar que la informe es elegir el análisis por su resultado. Módulo <strong>A3.1</strong>.' }
@@ -10039,8 +10039,8 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
             retro: 'La prueba $F$ vale, con la región crítica en la cola derecha como en el modelo fijo. Lo que cambia es la hipótesis, que ahora es sobre una varianza: $H_0\\!:\\sigma^2_\\tau = 0$ frente a $H_1\\!:\\sigma^2_\\tau > 0$. Y lo que justifica el cociente son las esperanzas de los cuadrados medios. Módulo <strong>A3.2</strong>.' },
           { texto: 'Que ya no se puede estimar $\\mu$, porque la media global deja de tener sentido.', correcta: false,
             retro: '$\\mu$ se sigue estimando, y de hecho el módulo A3.4 le pone un intervalo — con la particularidad de que lleva $MS_{Trat}$ y sus $a-1$ grados de libertad, no $MS_E$, porque la media global hereda la incertidumbre de qué niveles tocaron. Sobre el telar sale $(\\mathbf{91.0995},\\ \\mathbf{99.7755})$. Módulos <strong>A3.2</strong> y <strong>A3.4</strong>.' },
-          { texto: 'Que las observaciones del mismo nivel dejan de ser independientes: $\\mathrm{Cov}(y_{ij}, y_{ij\'}) = \\sigma^2_\\tau$, y la matriz de covarianzas pasa a ser diagonal por bloques.', correcta: true,
-            retro: 'Exacto, y es la primera vez en todo el curso que la matriz de covarianzas no es $\\sigma^2\\mathbf{I}$. Dos determinaciones del mismo telar comparten el mismo $\\tau_i$, y esa covarianza <em>es</em> el componente. De ahí sale todo lo demás: el ICC como correlación, y la forma diagonal por bloques que permite evaluar la verosimilitud del módulo A3.5 sin invertir nada.' }
+          { texto: 'Que las observaciones de un mismo nivel dejan de ser independientes entre sí.', correcta: true,
+            retro: 'Exacto. Dos determinaciones del mismo telar comparten el mismo $\\tau_i$, así que $\\mathrm{Cov}(y_{ij}, y_{ij\'}) = \\sigma^2_\\tau$: esa covarianza <em>es</em> el componente, y la matriz de covarianzas deja de ser $\\sigma^2\\mathbf{I}$. De ahí sale todo lo demás: el ICC como correlación, y la forma diagonal por bloques que permite evaluar la verosimilitud del módulo A3.5 sin invertir nada.' }
         ]
       },
       {
@@ -10079,7 +10079,7 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
           'subir</strong>. ¿Por qué?',
         pista: 'Con $N = an$ fijo, cada nivel que añades se lo quitas a las réplicas. ¿De dónde salen los grados de libertad del error?',
         opciones: [
-          { texto: 'Porque con $N$ fijo, subir $a$ baja $n$: el error pierde grados de libertad y cada nivel trae menos réplicas.', correcta: true,
+          { texto: 'Porque con $N$ fijo, subir $a$ baja $n$, y el error se queda con menos grados de libertad.', correcta: true,
             retro: 'Exacto, y es el resultado que da nombre al simulador. El intervalo exacto del ICC se construye con dos cuantiles $F$ de $a-1$ y $N-a$ grados de libertad: subir $a$ mejora el primero y empeora el segundo. De $a = 16$ a $a = 24$ el error pasa de $32$ a $24$ grados de libertad y quedan dos réplicas por nivel, y eso pesa más que los niveles ganados. Con $N = 48$ y $\\rho = 0.5$ el ancho baja de $\\mathbf{0.8668}$ en $a = 2$ hasta $\\mathbf{0.5586}$ en $a = 16$ y vuelve a $\\mathbf{0.6108}$ en $a = 24$. El óptimo está <strong>dentro</strong>, no en el extremo.' },
           { texto: 'Porque a partir de cierto punto el estimador deja de ser insesgado y el intervalo se descentra.', correcta: false,
             retro: 'El estimador del método de los momentos es insesgado para cualquier reparto de $a$ y $n$: no hay un punto a partir del cual deje de serlo. Lo que empeora no es el centro del intervalo sino su <strong>anchura</strong>, y la razón es de grados de libertad. Módulo <strong>A3.4</strong>.' },
@@ -10112,13 +10112,13 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
           'verosimilitud da $\\mathbf{5.10027}$. ¿Por qué la MV queda tan por debajo?',
         pista: '¿Cuántos parámetros de la media se han estimado de estos mismos datos, y los descuenta la MV?',
         opciones: [
-          { texto: 'Porque la MV no supone normalidad y por eso es más conservadora.', correcta: false,
+          { texto: 'Porque la MV no supone normalidad, y sin ese supuesto la estimación sale más conservadora.', correcta: false,
             retro: 'Al revés: la máxima verosimilitud <strong>necesita</strong> la distribución, porque escribe la densidad conjunta y la maximiza. El que no necesita normalidad es el método del ANOVA, que solo usa esperanzas — de ahí que sea un método de los momentos. Módulos <strong>A3.3</strong> y <strong>A3.5</strong>.' },
-          { texto: 'Porque la MV estima $\\mu$ y los componentes a la vez y no descuenta que $\\mu$ salió de los mismos datos: es el sesgo que REML corrige.', correcta: true,
-            retro: 'Exacto, y es el mismo motivo por el que la varianza muestral divide entre $n-1$ y no entre $n$. REML maximiza la verosimilitud de contrastes que no dependen de $\\mu$, y con solo $a = 4$ niveles descontar un parámetro de la media es descontar mucho: la MV se deja por el camino cerca de un 27 % del componente. Sus $-2\\log L$ son $\\mathbf{63.193}$ y $\\mathbf{65.4997}$.' },
-          { texto: 'Porque el optimizador no convergió: con más iteraciones daría 6.95833.', correcta: false,
+          { texto: 'Porque no descuenta que $\\mu$ se estimó con los mismos datos: el sesgo que REML corrige.', correcta: true,
+            retro: 'Exacto, y es el mismo motivo por el que la varianza muestral divide entre $n-1$ y no entre $n$. REML maximiza la verosimilitud de contrastes que no dependen de $\\mu$, y con solo $a = 4$ niveles descontar un parámetro de la media es descontar mucho: la MV pierde por el camino cerca de un 27 % del componente.' },
+          { texto: 'Porque el optimizador no convergió: con más iteraciones llegaría también a $6.95833$.', correcta: false,
             retro: 'Convergió: la diferencia entre REML y el estimador del ANOVA es de $1.25\\times10^{-5}$, que es el suelo del optimizador, mientras que la de la MV es de casi dos unidades. Una es ruido numérico y la otra es un estimador distinto. Módulo <strong>A3.5</strong>.' },
-          { texto: 'Porque la MV usa $n$ en vez de $n_0$, y el diseño está desequilibrado.', correcta: false,
+          { texto: 'Porque la MV usa $n$ donde debería ir $n_0$, que es lo que pide un diseño desequilibrado.', correcta: false,
             retro: 'Este diseño está <strong>balanceado</strong>: cuatro telares con cuatro determinaciones cada uno, así que $n_0 = n = 4$ exactamente. El coeficiente $n_0$ es cosa del método del ANOVA con $n_i$ desiguales, y aquí no interviene. Módulos <strong>A3.3</strong> y <strong>A3.5</strong>.' }
         ]
       },
@@ -10154,35 +10154,34 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
           '<strong>ciertas</strong>?',
         pista: 'Fíjate en qué cambia entre la formulación restringida y la no restringida, y en qué no cambia nunca.',
         opciones: [
-          { texto: 'El $F$ de las piezas vale $62.9151$ con la formulación restringida y $87.647$ con la no restringida, sobre los mismos datos.', correcta: true,
+          { texto: 'El $F$ de las piezas vale $62.9151$ en la formulación restringida y $87.647$ en la no restringida.', correcta: true,
             retro: 'Cierto, y es el resultado que sostiene el módulo. En la restringida la esperanza de $MS_{Pieza}$ no lleva el componente de interacción y el denominador es $MS_E$; en la no restringida sí lo lleva y el denominador es $MS_{P\\times O}$. No cambia ni un dato ni una suma de cuadrados: cambia qué modelo se supone.' },
           { texto: 'El componente de varianza de las piezas pasa de $10.2332$ a $10.2798$ según la formulación.', correcta: true,
             retro: 'Cierto, porque la ecuación de estimación es otra: la 13.11 en un caso y la 13.13 en el otro. Los dos números son correctos, cada uno bajo su modelo — y por eso publicar un componente de varianza de un modelo mixto sin decir qué formulación se usó es publicar una ambigüedad.' },
           { texto: 'El error estándar para comparar dos operarios se construye con $MS_E$, porque el operario es fijo.', correcta: false,
-            retro: 'Falso. La diferencia entre dos operarios lleva dentro su interacción con las veinte piezas muestreadas, así que el error estándar correcto es $\\sqrt{2\\,MS_{AB}/(an)}$, con $an = 40$ medidas por operario. Es la misma regla del denominador aplicada a una comparación en vez de a una prueba $F$: cuando hay interacción, usar $MS_E$ da intervalos demasiado estrechos; aquí, con $MS_{AB}$ menor que $MS_E$, los daría demasiado anchos. Vuelve al módulo <strong>A3.7</strong>.' },
+            retro: 'Falso. La diferencia entre dos operarios lleva dentro su interacción con las veinte piezas muestreadas, así que el error estándar correcto es $\\sqrt{2\\,MS_{P\\times O}/40}$: cada operario hizo $20 \\cdot 2 = 40$ medidas. Es la misma regla del denominador aplicada a una comparación en vez de a una prueba $F$: cuando hay interacción, usar $MS_E$ da intervalos demasiado estrechos; aquí, con $MS_{P\\times O}$ menor que $MS_E$, los daría demasiado anchos. Vuelve al módulo <strong>A3.7</strong>.' },
           { texto: 'En un diseño <strong>anidado puro</strong> las dos formulaciones dan siempre el mismo resultado.', correcta: true,
             retro: 'Cierto: lo explica el módulo 9.10 del capítulo 9, y la razón es que en un término anidado el subíndice del padre va «muerto»: no hay ningún subíndice vivo de un factor fijo sobre el que sumar, así que la restricción no restringe nada. Por eso esta distinción se enseña <strong>aquí</strong>, sobre el factorial cruzado, y no allí: en el anidado existe pero no se puede ver.' },
           { texto: 'La igualdad $\\sigma^2_\\gamma = \\sigma^2_\\beta + \\sigma^2_{\\alpha\\gamma}/a$ de la p. 600 relaciona correctamente los dos modelos.', correcta: false,
-            retro: 'Falso: va con signo <strong>menos</strong>. De la definición del propio libro, $\\beta_j = \\gamma_j + (\\alpha\\gamma)_{\\cdot j}$, sale $\\sigma^2_\\beta = \\sigma^2_\\gamma + \\sigma^2_{\\alpha\\gamma}/a$, o sea la impresa con $\\beta$ y $\\gamma$ intercambiadas. Lo zanjan sus propios estimadores: con la forma correcta sale $\\mathbf{10.279825}$, que es el $10.2798$ de su Tabla 13.6, y con la impresa $\\mathbf{10.186550}$, que no aparece en ninguna página. Es la errata <strong>E7</strong>, en el módulo <strong>A3.7</strong>.' }
+            retro: 'Falso: va con signo <strong>menos</strong>. De la definición del propio libro, $\\beta_j = \\gamma_j + (\\alpha\\gamma)_{\\cdot j}$, sale $\\sigma^2_\\beta = \\sigma^2_\\gamma + \\sigma^2_{\\alpha\\gamma}/a$, o sea la impresa con $\\beta$ y $\\gamma$ intercambiadas; ahí $a = 3$ son los operarios. Lo zanjan sus propios estimadores: con la forma correcta sale $\\mathbf{10.279825}$, que es el $10.2798$ de su Tabla 13.6, y con la impresa $\\mathbf{10.186550}$, que no aparece en ninguna página. Es la errata <strong>E7</strong>, en el módulo <strong>A3.7</strong>.' }
         ]
       },
       {
         tipo: 'multiple',
         modulo: 8,
-        pregunta: 'En la turbina —temperatura fija, operario y manómetro aleatorios— la ' +
-          'temperatura <strong>no tiene denominador</strong>. ¿Cuáles de estas afirmaciones son ' +
+        pregunta: 'En la turbina —temperatura fija, operario y manómetro aleatorios— la ' + 'temperatura <strong>no tiene prueba exacta</strong>. ¿Cuáles de estas afirmaciones son ' +
           '<strong>ciertas</strong>?',
         pista: 'Distingue «elegir mal el denominador» de «que no exista ninguno», y fíjate en qué precio tiene fabricar uno.',
         opciones: [
-          { texto: 'No es que sea difícil elegirlo: la esperanza de la temperatura lleva a la vez $\\sigma^2_{AB}$, $\\sigma^2_{AC}$ y $\\sigma^2_{ABC}$, y ningún cuadrado medio de la tabla tiene esa combinación.', correcta: true,
-            retro: 'Cierto. Lo habitual en los capítulos 9 y 10 es <em>elegir</em> entre las filas que existen. Aquí ninguna sirve, como en los módulos 9.10 y 10.4, y la salida es <strong>construir</strong> una fila que no está (§13.5).' },
-          { texto: 'Satterthwaite fabrica el denominador con $MS\' = MS_A + MS_{ABC}$ y $MS\'\' = MS_{AB} + MS_{AC}$, y sus grados de libertad no son enteros.', correcta: true,
-            retro: 'Cierto: sale $MS\' = \\mathbf{525.5231}$, $MS\'\' = \\mathbf{236.4676}$ y $F = \\mathbf{2.22239}$, con $p = \\mathbf{2.10942}$ y $q = \\mathbf{7.87847}$ grados de libertad. La aproximación iguala los dos primeros momentos, y de ahí que los grados de libertad salgan fraccionarios. Contra el crítico $\\mathbf{4.45897}$ no se rechaza.' },
+          { texto: 'Ningún cuadrado medio de la tabla tiene la esperanza que haría falta para el denominador.', correcta: true,
+            retro: 'Cierto. Lo habitual en los capítulos 9 y 10 es <em>elegir</em> entre las filas que existen. Aquí ninguna sirve, como en los módulos 9.10 y 10.4, y la salida es <strong>construir</strong> una fila que no está (§13.5). La esperanza de la temperatura lleva a la vez $\\sigma^2_{AB}$, $\\sigma^2_{AC}$ y $\\sigma^2_{ABC}$, y ninguna fila de la tabla las junta.' },
+          { texto: 'Se puede fabricar un cociente sumando cuadrados medios, con grados de libertad no enteros.', correcta: true,
+            retro: 'Cierto: $MS\' = MS_A + MS_{ABC} = \\mathbf{525.5231}$ y $MS\'\' = MS_{AB} + MS_{AC} = \\mathbf{236.4676}$ dan $F = \\mathbf{2.22239}$, con $\\mathbf{2.10942}$ grados de libertad en el numerador y $\\mathbf{7.87847}$ en el denominador. La aproximación de Satterthwaite iguala los dos primeros momentos, y de ahí que los grados de libertad salgan fraccionarios. Con esos grados redondeados a $2$ y $8$, el crítico es $\\mathbf{4.45897}$ y no se rechaza.' },
           { texto: 'Cuando no hay prueba exacta, lo correcto es agrupar el término de mayor orden con el error y seguir.', correcta: false,
             retro: 'Falso, y es la trampa. Agrupar tiene condiciones —el propio libro dice que no se agrupe si el error ya tiene seis o más grados de libertad—, cambia el modelo, y §13.5 lo menciona solo con esas advertencias (p. 606). Lo que se hace aquí es <strong>sintetizar</strong> un cuadrado medio con la esperanza que hace falta, sin tocar el modelo. Módulos <strong>A3.6</strong> y <strong>A3.8</strong>.' },
           { texto: 'Hay más de una forma de fabricarlo, y dan resultados distintos sobre los mismos datos.', correcta: true,
             retro: 'Cierto: Minitab usa $MS_{AB} + MS_{AC} - MS_{ABC} = \\mathbf{222.625}$ y obtiene $F = \\mathbf{2.2984}$ frente al $2.22239$ de Montgomery. Las dos síntesis son legítimas —la diferencia de esperanzas sale bien en las dos—, pero la que <strong>resta</strong> un cuadrado medio pide más cautela con la aproximación de Satterthwaite. Como orientación, la condición de Gaylor y Hopper queda holgada: $\\mathbf{17.0826}$ frente a un umbral de $\\mathbf{3.62095}$.' },
-          { texto: 'Es un problema raro, propio de este ejemplo con tres factores.', correcta: false,
+          { texto: 'Es un problema raro, propio de este ejemplo, que cruza tres factores y tiene uno fijo.', correcta: false,
             retro: 'Falso: de las dieciséis situaciones que recorre el simulador —las ocho combinaciones de fijo/aleatorio por las dos formulaciones— <strong>once</strong> se quedan con algún efecto sin prueba exacta. Es lo normal en cuanto hay dos o más factores aleatorios cruzados. Módulo <strong>A3.8</strong>.' }
         ]
       }

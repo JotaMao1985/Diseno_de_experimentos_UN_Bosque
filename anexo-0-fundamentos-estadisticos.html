@@ -10637,8 +10637,8 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
         pista: '¿Qué decisión pide el histograma que no pide el diagrama de puntos?',
         opciones: [
           { texto: 'Que los datos tienen dos modas, y con los anchos intermedios el histograma las esconde.', correcta: false,
-            retro: 'Eso da por buena una de las cuatro versiones y llama error a las otras tres, sin ninguna razón para elegir. Con $n = 10$ por grupo no hay evidencia de dos modas: hay cuatro dibujos del mismo conjunto. Vuelve al módulo <strong>A0.2</strong>.' },
-          { texto: 'Que el número de modas <em>aparentes</em> depende del ancho, que lo elige quien dibuja: por eso con pocos datos sirve el diagrama de puntos, que no pide esa decisión.', correcta: true,
+            retro: 'Eso da por buena una de las cuatro versiones y llama error a las otras tres, sin ninguna razón para elegir. Veinte datos, diez de cada mortero, no bastan para afirmar que hay dos modas: lo que hay son cuatro dibujos del mismo conjunto. Vuelve al módulo <strong>A0.2</strong>.' },
+          { texto: 'Que el número de modas <em>aparentes</em> depende del ancho, que lo elige quien hace el dibujo.', correcta: true,
             retro: 'Exacto. Por eso el primer dibujo de §2.2 de Montgomery es el diagrama de puntos (p. 25), y el libro reserva el histograma para cuando hay datos de sobra. El de puntos no tiene ninguna decisión dentro: dos personas con los mismos datos dibujan exactamente lo mismo. El histograma sí, y esa decisión cambia lo que parece haber.' },
           { texto: 'Que hay que probar varios anchos y quedarse con el que mejor se ajuste a una normal.', correcta: false,
             retro: 'Elegir el dibujo por la conclusión que produce es exactamente lo que un análisis honesto no hace. Además el objetivo del histograma no es parecerse a una normal: es describir. Módulo <strong>A0.2</strong>.' },
@@ -10649,7 +10649,7 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
       {
         tipo: 'numerica',
         modulo: 3,
-        pregunta: 'Las diez lecturas de dureza de la punta 1 se tratan como su <strong>propia ' +
+        pregunta: 'Las diez lecturas de dureza de la punta 1 —7, 3, 3, 4, 8, 3, 2, 9, 5 y 4— se tratan como su <strong>propia ' +
           'distribución</strong>, cada valor con su frecuencia relativa. Su media es $4.8$. ' +
           '¿Cuánto vale $V(y) = \\sum_y (y-\\mu)^2 p(y)$, con <strong>dos decimales</strong>?',
         pista: 'Es la varianza <em>de esa</em> distribución, no la estimación de la varianza de otra. Fíjate en el divisor.',
@@ -10681,12 +10681,12 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
           '$0.0242914$. ¿Por qué, si $30$ ya es «grande»?',
         pista: 'Compara la fila de la exponencial con la de la uniforme en la tabla del módulo. ¿Qué tienen distinto de partida?',
         opciones: [
-          { texto: 'Porque $30$ es grande para poblaciones simétricas pero no para las continuas con cola.', correcta: false,
-            retro: 'La distinción no es «simétrica contra continua». La uniforme y la bimodal son simétricas y llegan enseguida; la exponencial tarda porque tiene <strong>asimetría</strong>, no porque sea continua. Módulo <strong>A0.6</strong>.' },
+          { texto: 'Porque $30$ es grande para las poblaciones discretas, pero no para las continuas, que toman más valores.', correcta: false,
+            retro: 'La distinción no es «discreta contra continua». La uniforme y la bimodal son continuas y llegan enseguida; la exponencial tarda porque tiene <strong>asimetría</strong>, no porque sea continua. Módulo <strong>A0.6</strong>.' },
           { texto: 'Porque el teorema del límite central solo vale en el límite, y con cualquier $n$ finito la distancia es la misma.', correcta: false,
             retro: 'No es la misma: baja, y se puede leer cuánto. Para la exponencial va de $0.158655$ con $n=1$ a $0.0242914$ con $n=30$ y a $0.0133001$ con $n=100$. Lo que no hay es un punto donde se haga cero. Módulo <strong>A0.6</strong>.' },
-          { texto: 'Porque lo que gobierna la velocidad es la <strong>forma</strong> de la población: la asimetría de la media se va como $\\gamma_1/\\sqrt{n}$, y la exponencial parte de $\\gamma_1 = 2$.', correcta: true,
-            retro: 'Exacto. Con $\\gamma_1 = 2$ y $n = 30$ queda $2/\\sqrt{30} = \\mathbf{0.365148}$ de asimetría, que todavía se ve. La uniforme, que parte de $\\gamma_1 = 0$, ya está a $\\mathbf{0.0164308}$ de la normal con $n = 2$. El umbral $30$ no es una propiedad de la naturaleza: es un resumen de casos benignos, y por eso este anexo publica la tabla en vez del adjetivo.' },
+          { texto: 'Porque la asimetría de la media se va como $\\gamma_1/\\sqrt{n}$, y la exponencial parte de $\\gamma_1 = 2$.', correcta: true,
+            retro: 'Exacto: la velocidad la gobierna la <strong>forma</strong> de la población. Con $\\gamma_1 = 2$ y $n = 30$ queda $2/\\sqrt{30} = \\mathbf{0.365148}$ de asimetría, que todavía se ve. La uniforme, que parte de $\\gamma_1 = 0$, ya está a $\\mathbf{0.0164308}$ de la normal con $n = 2$. El umbral $30$ no es una propiedad de la naturaleza: es un resumen de casos benignos, y por eso este anexo publica la tabla en vez del adjetivo.' },
           { texto: 'Porque la distancia de Kolmogórov exagera las diferencias en las colas.', correcta: false,
             retro: 'Es el máximo de $|F(z) - \\Phi(z)|$ sobre toda la recta, sin ponderar colas ni centro: no exagera nada. Y en la Bernoulli el mismo criterio da $0.0594616$ con $n = 100$ por una razón <em>distinta</em> —es discreta y su acumulada salta—, que es justo lo que se distingue en el módulo <strong>A0.6</strong>.' }
         ],
@@ -10719,8 +10719,8 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
             retro: 'Solo cuando la covarianza es <strong>positiva</strong>. Con $\\rho &lt; 0$ el término $-2\\,\\mathrm{Cov}$ cambia de signo y la varianza de la diferencia <em>supera</em> la suma: el simulador del módulo <strong>A0.4</strong> lo enseña moviendo $\\rho$ por debajo de cero.' },
           { texto: 'Que al estar pareadas hay diez observaciones en vez de veinte, y con menos datos la varianza baja.', correcta: false,
             retro: 'El número de observaciones no entra en esta identidad: $V(y_1 - y_2)$ es una propiedad de las dos variables, no del tamaño de muestra. Y bajar la varianza <em>estimada</em> por tener menos datos sería un accidente, no un resultado. Módulo <strong>A0.4</strong>.' },
-          { texto: 'Que $V(y_1 - y_2) = V(y_1) + V(y_2) - 2\\,\\mathrm{Cov}(y_1,y_2)$, y aquí el término $2\\,\\mathrm{Cov}$ vale $9.28889$: se lleva el $86.6321\\ \\%$ de la suma.', correcta: true,
-            retro: 'Exacto: es la propiedad 9, la que el material del semestre pasado no enunciaba. $10.72222 - 9.28889 = \\mathbf{1.43333}$. Y ahí está el argumento entero del emparejamiento: el error estándar de la diferencia media vale $\\mathbf{0.378594}$ usando la covarianza y $\\mathbf{1.03548}$ tirándola, un factor de $\\mathbf{2.73507}$ de anchura sobre los mismos veinte números. Qué se hace con eso es el módulo 1.9 del capítulo 1.' }
+          { texto: 'Que a la suma de las varianzas se le resta $2\\,\\mathrm{Cov}(y_1,y_2)$, que aquí vale $9.28889$.', correcta: true,
+            retro: 'Exacto: es la propiedad 9, $V(y_1 - y_2) = V(y_1) + V(y_2) - 2\\,\\mathrm{Cov}(y_1,y_2)$. Aquí $10.72222 - 9.28889 = \\mathbf{1.43333}$: la covarianza se lleva el $86.6321\\ \\%$ de la suma. Y ahí está el argumento entero del emparejamiento: el error estándar de la diferencia media vale $\\mathbf{0.378594}$ usando la covarianza y $\\mathbf{1.03548}$ tirándola, un factor de $\\mathbf{2.73507}$ de anchura sobre los mismos veinte números. Qué se hace con eso es el módulo 1.9 del capítulo 1.' }
         ]
       },
       {
@@ -10732,14 +10732,14 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
         opciones: [
           { texto: 'La $\\chi^2$ con $k$ grados de libertad tiene media $k$ y varianza $2k$.', correcta: true,
             retro: 'Cierto, y sale sin integrar nada: cada $z^2$ tiene media $1$ y varianza $2$, y las propiedades 7 y 10 del módulo A0.4 reparten la suma sobre los $k$ sumandos independientes.' },
-          { texto: 'Las colas de la $t$ son más gordas que las de la normal porque su <strong>denominador</strong> es aleatorio y a veces sale pequeño.', correcta: true,
+          { texto: 'Las colas de la $t$ son más gordas que las de la normal porque su <strong>denominador</strong> es aleatorio.', correcta: true,
             retro: 'Cierto, y se puede medir: el denominador $W = \\sqrt{\\chi^2_\\nu/\\nu}$ vale $1$ en media al cuadrado con cualquier $\\nu$, pero se desvía un $\\mathbf{75.6\\ \\%}$ de su media con $\\nu = 1$ y un $\\mathbf{13.0\\ \\%}$ con $\\nu = 30$. Dividir por algo que a veces sale pequeño produce cocientes grandes.' },
-          { texto: 'La $F$ está centrada cerca de <strong>cero</strong>, como la $t$ y la normal.', correcta: false,
-            retro: 'Falso: cada ingrediente de la $F$ es una $\\chi^2$ dividida por sus grados de libertad, así que vale $1$ en media, y el cociente de dos cosas que valen $1$ está centrado cerca de <strong>uno</strong>. Por eso un $F$ observado de $15$ llama la atención. Vuelve al módulo <strong>A0.7</strong>.' },
+          { texto: 'La $F$ está centrada cerca de <strong>cero</strong>, como la $t$ y la normal, porque numerador y denominador se compensan.', correcta: false,
+            retro: 'Falso: cada ingrediente de la $F$ es una $\\chi^2$ dividida por sus grados de libertad, así que vale $1$ en media, y el cociente de dos cosas que valen $1$ está centrado cerca de <strong>uno</strong>: compensarse en una división es dar uno, no cero. Por eso un $F$ observado de $15$ llama la atención. Vuelve al módulo <strong>A0.7</strong>.' },
           { texto: 'Se cumple exactamente que $F_{1,\\nu} = t_\\nu^2$.', correcta: true,
             retro: 'Cierto: es el anclaje <strong>K3</strong>, comprobado en veinte puntos. Con $\\nu = 10$, el crítico de la $F(1,10)$ vale $\\mathbf{4.9646}$ y el de la $t_{10}$ al $97.5\\ \\%$ vale $\\mathbf{2.22814}$, cuyo cuadrado es ese mismo número.' },
-          { texto: 'La $t$ con un grado de libertad tiene media cero, como todas las demás $t$.', correcta: false,
-            retro: 'Falso, y es el caso extremo que amarra la construcción: la $t_1$ <strong>es</strong> la distribución de Cauchy, que <em>no tiene media</em> — su integral no converge —. Es el anclaje <strong>K2</strong>. Módulo <strong>A0.7</strong>.' }
+          { texto: 'La $t$ con un grado de libertad tiene media cero, como todas las demás $t$, porque también es simétrica alrededor del cero.', correcta: false,
+            retro: 'Falso, y es el caso extremo que amarra la construcción: la $t_1$ <strong>es</strong> la distribución de Cauchy, que <em>no tiene media</em>: su integral no converge. Simétrica sí es, y por eso su <em>mediana</em> es cero. Es el anclaje <strong>K2</strong>. Módulo <strong>A0.7</strong>.' }
         ]
       },
       {
@@ -10770,11 +10770,11 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
           'ese número?',
         pista: '¿Sobre qué es la probabilidad: sobre el estadístico o sobre la afirmación?',
         opciones: [
-          { texto: 'Que <em>si</em> la media verdadera fuera $16.5$, en menos de tres de cada cien muestras se vería un estadístico tan extremo o más.', correcta: true,
+          { texto: 'Que, <em>si</em> $\\mu = 16.5$, un estadístico así de extremo o más sale en el $2.7\\ \\%$ de las muestras.', correcta: true,
             retro: 'Exacto, y el orden de la frase importa: la probabilidad es <strong>sobre el estadístico</strong>, suponiendo cierta la afirmación. Nada más. No dice si la diferencia importa, ni cuánto vale la media verdadera, ni con qué probabilidad la afirmación es cierta.' },
-          { texto: 'Que la probabilidad de que la media verdadera sea $16.5$ es del $2.7\\ \\%$.', correcta: false,
+          { texto: 'Que la probabilidad de que la media verdadera sea $16.5$ es del $2.7\\ \\%$, así que casi seguro que no lo es.', correcta: false,
             retro: 'Es la confusión más repetida del oficio: da la vuelta al condicional. El área se calcula <em>suponiendo</em> que $\\mu = 16.5$, así que no puede ser a la vez una probabilidad sobre esa suposición. Vuelve al módulo <strong>A0.8</strong>, a la caja del valor $p$.' },
-          { texto: 'Que la diferencia entre $16.764$ y $16.5$ es importante en la práctica.', correcta: false,
+          { texto: 'Que la diferencia entre $16.764$ y $16.5$ es importante en la práctica, porque el área sale pequeña.', correcta: false,
             retro: 'El área no sabe nada de importancia práctica: con muchos datos, una diferencia diminuta produce áreas pequeñísimas, y con pocos, una diferencia grande puede no producirlas. Son dos preguntas distintas y esta cuenta solo responde una. Módulo <strong>A0.8</strong>.' },
           { texto: 'Que el $2.7\\ \\%$ de las observaciones de la muestra caen fuera del intervalo de confianza.', correcta: false,
             retro: 'El área no es una fracción de observaciones: se calcula sobre la distribución de un <strong>estadístico</strong>, no sobre los diez datos. Y el intervalo del $95\\ \\%$, $(16.5376,\\ 16.9904)$, es un rango de valores de $\\mu_0$ compatibles, no un rango donde deban caer los datos. Módulo <strong>A0.8</strong>.' }
@@ -10785,18 +10785,17 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
         modulo: 5,
         alto: 320,
         descripcionGrafico: 'Dos curvas de densidad del estimador de la varianza con cinco ' +
-          'observaciones, dibujadas sobre el mismo eje, y una línea vertical en el uno. Las dos ' +
-          'tienen la misma forma, pero una está desplazada hacia la izquierda de la otra.',
-        pregunta: 'Las dos curvas son la distribución del estimador de la varianza con $n = 5$, ' +
+          'observaciones, dibujadas sobre el mismo eje: la A en trazo continuo y la B a trazos. La B ' + 'es más alta y queda a la izquierda de la A. Una línea vertical marca el uno.',
+        pregunta: 'Las curvas A y B son la distribución del estimador de la varianza con $n = 5$, ' +
           'una dividiendo por $n-1$ y otra por $n$, con $\\sigma^2 = 1$ de verdad. ¿Cuál es la ' +
           'del divisor $n$, y qué las separa?',
         pista: 'El sesgo de dividir por $n$ vale exactamente $-1/n$. ¿Hacia qué lado mueve eso la curva?',
         opciones: [
-          { texto: 'La de la derecha, y las separa un cambio de forma: dividir por $n$ hace la distribución más asimétrica.', correcta: false,
+          { texto: 'La A, la de la derecha, y las separa un cambio de forma: dividir por $n$ hace la distribución más asimétrica.', correcta: false,
             retro: 'Ni la derecha ni un cambio de forma. Dividir por $n$ multiplica el estimador por $(n-1)/n &lt; 1$, así que lo <strong>encoge</strong> hacia el cero: la curva se desplaza a la <em>izquierda</em>. Y la forma no cambia, porque multiplicar por una constante no deforma. Módulo <strong>A0.5</strong>.' },
-          { texto: 'La de la izquierda, y las separa una <strong>escala</strong>: el factor $(n-1)/n$, que con $n = 5$ vale $0.8$. Es el mismo sesgo $-1/n$.', correcta: true,
-            retro: 'Exacto. Son la misma curva reescalada, no dos distribuciones distintas, y el hueco entre sus medias es todo el sesgo: con $n = 5$ se subestima la varianza un $\\mathbf{20\\ \\%}$, y con $n = 30$ un $\\mathbf{3.3\\ \\%}$. Por eso $S^2$ divide por $n-1$: repone exactamente lo que se gastó al centrar los datos en $\\bar y$ en vez de en $\\mu$.' },
-          { texto: 'La de la izquierda, y las separa que la del divisor $n$ tiene un grado de libertad más.', correcta: false,
+          { texto: 'La B, la de la izquierda, y las separa solo una <strong>escala</strong>: el factor $(n-1)/n$, que aquí vale $0.8$.', correcta: true,
+            retro: 'Exacto. La B es la A reescalada, y el hueco entre sus medias es todo el sesgo, $-1/n$: con $n = 5$ se subestima la varianza un $\\mathbf{20\\ \\%}$, y con $n = 30$ un $\\mathbf{3.3\\ \\%}$. Por eso $S^2$ divide por $n-1$: repone exactamente lo que se gastó al centrar los datos en $\\bar y$ en vez de en $\\mu$.' },
+          { texto: 'La B, la de la izquierda, y las separa que la del divisor $n$ tiene un grado de libertad más.', correcta: false,
             retro: 'El lado es el correcto, pero la razón no: las dos curvas tienen los <strong>mismos</strong> grados de libertad, $n-1 = 4$. Lo único que cambia entre ellas es por qué número se divide la misma suma de cuadrados. Módulo <strong>A0.5</strong>.' },
           { texto: 'No se puede saber cuál es sin ver el eje: las dos son válidas y la elección es una convención.', correcta: false,
             retro: 'Sí se puede: el factor $(n-1)/n$ es menor que uno, así que la del divisor $n$ está siempre a la izquierda. Y no es una convención — uno de los dos estimadores es <strong>insesgado</strong> y el otro no, y eso se demuestra enumerando todas las muestras posibles en el módulo <strong>A0.5</strong>.' }
@@ -10807,10 +10806,10 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
           const s = D.series.find(x => x.n === 5);
           const alto = Math.max.apply(null, [].concat(s.sesgado));
           return crearDispersion(canvas, [
-            { label: 'divisor n − 1',
+            { label: 'curva A',
               data: rejilla.map((x, i) => ({ x: x, y: s.insesgado[i] })),
               showLine: true, borderColor: '#012820', pointRadius: 0, borderWidth: 3 },
-            { label: 'divisor n',
+            { label: 'curva B',
               data: rejilla.map((x, i) => ({ x: x, y: s.sesgado[i] })),
               showLine: true, borderColor: '#FF6600', borderDash: [6, 4],
               pointRadius: 0, borderWidth: 3 },

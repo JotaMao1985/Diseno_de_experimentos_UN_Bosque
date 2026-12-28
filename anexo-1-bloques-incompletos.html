@@ -8973,7 +8973,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         opciones: [
           { texto: 'Porque no tienen el mismo número de observaciones, así que hay que dividir cada uno entre su número de corridas antes de compararlos.', correcta: false,
             retro: 'No: en un BIBD todos los tratamientos se corren el mismo número de veces, $r$. Aquí $r = \\mathbf{3}$ para los cuatro, y por eso los totales <em>sí</em> son comparables en tamaño. El problema no es cuántas observaciones tiene cada uno sino <strong>de qué bloques</strong> vienen.' },
-          { texto: 'Porque cada tratamiento se corrió en un conjunto distinto de bloques, así que su total lleva dentro el aporte de esos bloques y no el de los otros.', correcta: true,
+          { texto: 'Porque cada uno se corrió en un conjunto distinto de bloques, y su total lleva dentro el aporte de los suyos.', correcta: true,
             retro: 'Exacto. El tratamiento 4 no pasó por el bloque 2, que es el de total más alto ($\\mathbf{224}$), y el tratamiento 1 sí. Comparar los totales crudos es comparar tratamientos <em>y</em> bloques a la vez. La corrección es la ecuación 4.34: a cada total se le resta la parte que le pusieron sus bloques, y el resultado son los $Q_i$.' },
           { texto: 'Porque el diseño está desbalanceado y hay que usar sumas de cuadrados de tipo III.', correcta: false,
             retro: 'El diseño está perfectamente <strong>balanceado</strong>: cada pareja de tratamientos coincide en $\\lambda = \\mathbf{2}$ bloques, que es la definición de BIBD. Lo que se perdió no es el balance sino la <strong>ortogonalidad</strong> entre tratamientos y bloques, y de eso salen las dos particiones del módulo 5.' },
@@ -8989,13 +8989,13 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
           'unos valores que son $1$ en algunas posiciones y $2$ en otras. ¿Qué diseño es?',
         pista: '¿Qué cuenta exactamente un elemento fuera de la diagonal de $\\mathbf{N}\\mathbf{N}\'$?',
         opciones: [
-          { texto: 'Un BIBD con $r = 3$ y $\\lambda = 1.5$, promediando los dos valores.', correcta: false,
+          { texto: 'Un BIBD con $r = 3$ y $\\lambda = 1.5$, que es el promedio de los dos valores de fuera de la diagonal.', correcta: false,
             retro: '$\\lambda$ <strong>cuenta bloques</strong>: es el número de veces que dos tratamientos aparecen juntos. No se puede promediar, igual que no existe un diseño donde una pareja coincida vez y media. Ésa es exactamente la razón por la que el problema 4.54 no tiene solución, con $\\lambda = 24/7 = \\mathbf{3.42857}$.' },
-          { texto: 'Un DBCA del capítulo 5, porque la diagonal es constante.', correcta: false,
-            retro: 'En un DBCA cada tratamiento está en <em>todos</em> los bloques, así que toda pareja coincide en los $b$ bloques y $\\mathbf{N}\\mathbf{N}\'$ es la matriz llena de $b$: diagonal y fuera de ella, el mismo número. Aquí la diagonal vale 3 y lo de fuera vale 1 o 2, así que hay bloques donde no está todo el mundo.' },
-          { texto: 'Un cuadrado de Youden, porque bloquea en dos direcciones.', correcta: false,
+          { texto: 'Un DBCA del capítulo 5, porque la diagonal es constante y eso solo pasa con bloques completos.', correcta: false,
+            retro: 'Una diagonal constante solo dice que todos los tratamientos se repiten lo mismo, y eso también pasa con bloques incompletos. En un DBCA cada tratamiento está en <em>todos</em> los bloques, así que toda pareja coincide en los $b$ bloques y $\\mathbf{N}\\mathbf{N}\'$ es la matriz llena de $b$: diagonal y fuera de ella, el mismo número. Aquí la diagonal vale 3 y lo de fuera vale 1 o 2, así que hay bloques donde no está todo el mundo.' },
+          { texto: 'Un cuadrado de Youden, porque los dos valores distintos delatan dos direcciones de bloqueo.', correcta: false,
             retro: 'La matriz de incidencia solo registra <em>qué tratamiento está en qué bloque</em>; no sabe nada de una segunda dirección de bloqueo. Un cuadrado de Youden es un BIBD —con su $\\lambda$ constante— que además ordena las unidades dentro del bloque; ese segundo bloqueo no se ve en $\\mathbf{N}$. Es el tema del anexo A2.' },
-          { texto: 'Un diseño en bloques incompletos que NO es balanceado: hay parejas que coinciden más veces que otras.', correcta: true,
+          { texto: 'Un diseño en bloques incompletos no balanceado: unas parejas coinciden más veces que otras.', correcta: true,
             retro: 'Correcto. El elemento $(i, p)$ de $\\mathbf{N}\\mathbf{N}\'$ cuenta los bloques donde coinciden los tratamientos $i$ y $p$. Que ese número sea <strong>el mismo</strong> para todas las parejas <em>es</em> la definición de balanceado; aquí no lo es, así que las fórmulas cerradas de §4.4.1 no se pueden usar y hay que resolver $\\mathbf{C}\\hat{\\boldsymbol\\tau} = \\mathbf{Q}$ invirtiendo de verdad.' }
         ]
       },
@@ -9028,14 +9028,14 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         opciones: [
           { texto: 'Si $r(k-1)/(a-1)$ no es entero, el diseño no existe.', correcta: true,
             retro: 'Cierto, y es la demostración entera del problema 4.54: con $a = 8$, $r = 8$ y $k = 4$ saldría $\\lambda = 24/7 = \\mathbf{3.42857}$, y $\\lambda$ cuenta bloques.' },
-          { texto: 'Si los parámetros cumplen las tres condiciones necesarias, el diseño existe.', correcta: false,
+          { texto: 'Si los parámetros cumplen las tres condiciones necesarias, el diseño existe y solo falta encontrarlo.', correcta: false,
             retro: 'Falso, y es la trampa del módulo 3. El BIBD con $a = b = 22$, $k = r = 7$ y $\\lambda = 2$ cumple las tres —$\\lambda$ entero, $bk = ar$, $b \\ge a$— y <strong>no existe</strong> (Bruck–Ryser–Chowla, que para un simétrico con $a$ par exige que $r - \\lambda = 5$ sea un cuadrado perfecto). Necesario no es suficiente.' },
           { texto: 'Si el complemento de un conjunto de bloques es un BIBD, el conjunto original también lo es.', correcta: true,
             retro: 'Cierto, y en las dos direcciones: complementar lleva $(a, b, r, k, \\lambda)$ a $(a, b, b-r, a-k, b-2r+\\lambda)$, y volver a complementar devuelve el original. Es lo que permite construir los diseños de bloque grande buscando el pequeño, que es mucho más barato.' },
-          { texto: 'Si un buscador exhaustivo se detiene sin encontrar diseño, el diseño no existe.', correcta: false,
+          { texto: 'Si un buscador se detiene sin encontrar el diseño, da igual por qué haya parado: queda demostrado que no existe.', correcta: false,
             retro: 'Falso, y es el error que este anexo evita a propósito. Un buscador se detiene por dos razones distintas: porque agotó el espacio (entonces sí, no existe) o porque llegó a su límite. Sobre el BIBD $(9, 18, 8, 4, 3)$ el de este anexo recorre $\\mathbf{2000010}$ nodos y se planta — y ese diseño <strong>existe</strong>: el módulo 3 lo construye a partir de dos bloques. Por eso la rejilla del módulo 3 llega hasta $a = 8$ y ni una celda más.' },
           { texto: 'La desigualdad de Fisher dice que hacen falta al menos tantos bloques como tratamientos.', correcta: true,
-            retro: 'Cierto: $b \\ge a$. Dicho de otro modo, achicar el bloque nunca ahorra bloques — al contrario, el injerto vascular necesita <strong>seis</strong> bloques para cuatro tratamientos con $k = 2$.' }
+            retro: 'Cierto: $b \\ge a$. Por chico que sea el bloque, no se baja de un bloque por tratamiento; el injerto vascular, con $k = 2$, necesita <strong>seis</strong> para cuatro. Lo que no dice es que achicar el bloque pida siempre más: con $a = 9$, el BIBD más pequeño de $k = 3$ se hace con $12$ bloques y el de $k = 4$ pide $18$.' }
         ]
       },
       {
@@ -9045,14 +9045,14 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
           'caso particular de algo más general. ¿De qué?',
         pista: 'Piensa en qué sistema hay que resolver para estimar los efectos cuando los bloques ya están en el modelo.',
         opciones: [
-          { texto: 'De las ecuaciones normales reducidas $\\mathbf{C}\\hat{\\boldsymbol\\tau} = \\mathbf{Q}$, que valen para cualquier diseño en bloques; en un BIBD, $\\mathbf{C}$ resulta ser un múltiplo de $\\mathbf{I} - \\mathbf{J}/a$ y el sistema se resuelve a mano.', correcta: true,
+          { texto: 'De las ecuaciones normales reducidas $\\mathbf{C}\\hat{\\boldsymbol\\tau} = \\mathbf{Q}$, que valen para cualquier diseño en bloques.', correcta: true,
             retro: 'Exacto. $\\mathbf{C} = \\mathbf{R} - \\mathbf{N}\\mathbf{K}^{-1}\\mathbf{N}\'$ sale de eliminar los efectos de bloque de las ecuaciones normales, y no supone nada sobre el diseño. El balance hace que $\\mathbf{C} = (\\lambda a/k)(\\mathbf{I} - \\mathbf{J}/a)$, y como $\\sum\\hat\\tau_i = 0$ esa proyección deja $\\hat\\tau$ intacto: de ahí sale la fórmula cerrada. Sin balance habría que invertir de verdad.' },
           { texto: 'Del método de los momentos, igualando cada cuadrado medio a su esperanza como en el capítulo 9.', correcta: false,
             retro: 'No: eso estima <strong>componentes de varianza</strong>, no efectos fijos. El método aparece en este anexo, pero en el módulo 7 y para otra cosa — estimar $\\sigma^2_\\beta$ a partir de $MS_{\\text{bloques(aj)}}$, que es la ecuación 4.51.' },
-          { texto: 'De la corrección de continuidad, que compensa el hecho de que faltan casillas.', correcta: false,
+          { texto: 'De la corrección de continuidad, que compensa en cada total el hecho de que al diseño le faltan casillas.', correcta: false,
             retro: 'No existe tal corrección aquí, y la palabra «corrección» despista. $Q_i$ no corrige nada <em>a posteriori</em>: es la cantidad que aparece de forma natural al resolver el modelo con los bloques dentro. El ajuste no es un parche sobre un análisis ingenuo, es el análisis.' },
-          { texto: 'De la fórmula del dato faltante del capítulo 5, aplicada a cada casilla vacía.', correcta: false,
-            retro: 'Esa fórmula imputa un valor que minimiza $SS_E$ sobre un diseño <em>completo</em> al que se le cayó una observación, y funciona porque hay una sola. Aquí faltan doce casillas de veinticuatro por diseño, y no hay nada que imputar: nunca se corrieron. Imputarlas fabricaría datos.' }
+          { texto: 'De la fórmula del dato faltante del capítulo 5, aplicada una vez por cada casilla vacía.', correcta: false,
+            retro: 'Esa fórmula imputa un valor que minimiza $SS_E$ sobre un diseño <em>completo</em> al que se le cayó una observación, y funciona porque hay una sola. Aquí las casillas faltan por diseño —en el catalizador, cuatro de dieciséis; en el injerto, doce de veinticuatro—, y no hay nada que imputar: nunca se corrieron. Imputarlas fabricaría datos.' }
         ]
       },
       {
@@ -9089,11 +9089,11 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         pista: 'Pregúntate qué tendría que pasar con los bloques del catalizador 1 para que su media cruda esté inflada.',
         opciones: [
           { texto: 'Que el ajuste introduce sesgo, porque mueve las medias respecto de lo que dicen los datos.', correcta: false,
-            retro: 'Al revés. La media cruda es la que está sesgada: mezcla el efecto del tratamiento con el de los bloques que le tocaron. El estimador ajustado es el insesgado bajo el modelo — es la solución de mínimos cuadrados, y el precálculo lo comprueba por dos caminos distintos.' },
+            retro: 'Al revés. La media cruda es la que está sesgada: mezcla el efecto del tratamiento con el de los bloques que le tocaron. El estimador ajustado es el insesgado bajo el modelo — es la solución de mínimos cuadrados.' },
           { texto: 'Que hay que rechazar el diseño y repetir el experimento con bloques completos.', correcta: false,
             retro: 'No hay nada que rechazar: que las medias crudas y las ajustadas difieran es <em>lo normal</em> en un diseño no ortogonal, y para eso existe el ajuste. Repetir con bloques completos no era una opción — el lote solo daba para tres corridas, que es de donde salió el diseño.' },
-          { texto: 'Que al catalizador 1 le tocaron bloques generosos: su media cruda está inflada por ellos, y al descontarlos pasa de segundo a último.', correcta: true,
-            retro: 'Exacto. La media cruda del catalizador 1 vale $\\mathbf{72.6667}$ y la ajustada $\\mathbf{71.375}$: baja porque corrió en los bloques 1, 2 y 4, que incluyen el de total más alto ($\\mathbf{224}$). El catalizador 3 ni se mueve —$\\mathbf{72}$ en las dos— y aun así <em>adelanta</em> al 1, porque el que bajó fue el otro. El ajuste no es cosmético: cambia el orden en los cuatro conjuntos del anexo.' },
+          { texto: 'Que al catalizador 1 le tocaron bloques altos: al descontarlos pasa de segundo a último.', correcta: true,
+            retro: 'Exacto: sus bloques inflaban la media cruda. La del catalizador 1 vale $\\mathbf{72.6667}$ y la ajustada $\\mathbf{71.375}$: baja porque corrió en los bloques 1, 2 y 4, que incluyen el de total más alto ($\\mathbf{224}$). El catalizador 3 ni se mueve —$\\mathbf{72}$ en las dos— y aun así <em>adelanta</em> al 1, porque el que bajó fue el otro. El ajuste no es cosmético: cambia el orden en los cuatro conjuntos del anexo.' },
           { texto: 'Que los bloques no tienen efecto, porque si lo tuvieran las dos medias coincidirían.', correcta: false,
             retro: 'Justo lo contrario: si los bloques no tuvieran efecto, las dos medias coincidirían y el ajuste no movería nada. Que difieran es la señal de que los bloques importan — y en este experimento importan mucho: el $F$ de los bloques ajustados, que es informativo, vale $\\mathbf{33.8889}$.' }
         ],
@@ -9121,15 +9121,15 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
           '($p = \\mathbf{0.14247}$). ¿Qué lecturas son <strong>correctas</strong>?',
         pista: 'Cuenta cuántas observaciones quedan, cuántos grados de libertad le quedan al error, y qué se simuló exactamente.',
         opciones: [
-          { texto: 'La conclusión cambia porque quedan la mitad de las observaciones y solo $\\mathbf{3}$ grados de libertad para el error, lo que sube el valor crítico de $\\mathbf{3.28738}$ a $\\mathbf{9.27663}$.', correcta: true,
-            retro: 'Correcto, y es el punto del módulo 8. El precio del bloque incompleto no es un sesgo: es <strong>tamaño de experimento</strong>. Con doce observaciones, un tercio de la información y tres grados de libertad, el umbral se dispara y ya no hay con qué alcanzarlo.' },
+          { texto: 'La conclusión cambia sobre todo porque al error le quedan $3$ grados de libertad y el valor crítico casi se triplica.', correcta: true,
+            retro: 'Correcto, y es el punto del módulo 8. El precio del bloque incompleto no es un sesgo: es <strong>tamaño de experimento</strong>. Con doce observaciones, un tercio de la información y tres grados de libertad, el umbral sube de $\\mathbf{3.28738}$ a $\\mathbf{9.27663}$ y ya no hay con qué alcanzarlo.' },
           { texto: 'Los datos del BIBD se inventaron para el ejercicio.', correcta: false,
-            retro: 'No: las doce observaciones que quedan son literalmente doce de las veinticuatro de la Tabla 4.3, sin tocar. Lo que se simuló es la <strong>restricción</strong> —qué casillas se conservan—, no los números. El auditor comprueba casilla a casilla que cada dato del BIBD sale de la tabla completa del capítulo 5.' },
+            retro: 'No: las doce observaciones que quedan son literalmente doce de las veinticuatro de la Tabla 4.3, sin tocar. Lo que se simuló es la <strong>restricción</strong> —qué casillas se conservan—, no los números. Cada dato del BIBD es el de su casilla en la tabla completa del capítulo 5.' },
           { texto: 'El resultado demuestra que los bloques incompletos son un mal diseño y hay que evitarlos.', correcta: false,
             retro: 'No demuestra eso. Si el lote solo da para dos corridas, la alternativa al BIBD no es el DBCA: es no hacer el experimento. Lo que el ejercicio enseña es que la restricción <strong>se paga</strong>, y que el precio se puede calcular antes de correr nada — con $E = \\mathbf{0.666667}$ ya se sabía que harían falta más bloques.' },
           { texto: 'Con más bloques del mismo tamaño se podría recuperar la potencia perdida.', correcta: true,
             retro: 'Cierto, y es la salida práctica. La eficiencia $E = \\mathbf{0.666667}$ no cambia al añadir bloques —depende solo de $a$ y $k$—, pero el número de observaciones sí, y con él los grados de libertad del error y el parámetro de no centralidad. El simulador S3 del módulo A1.5 dibuja la curva de potencia de cada conjunto con los bloques que tiene; con más bloques, esa curva sube.' },
-          { texto: 'El $MS_E$ del BIBD ($\\mathbf{10.3817}$) es mayor que el del diseño completo ($\\mathbf{7.32575}$), y eso por sí solo explica el cambio.', correcta: false,
+          { texto: 'El $MS_E$ del BIBD ($\\mathbf{10.3817}$) es mayor que el del diseño completo ($\\mathbf{7.32575}$), y eso por sí solo explica que cambie la conclusión.', correcta: false,
             retro: 'Es cierto que subió, pero <strong>no</strong> es la explicación principal ni «por sí solo» basta. Lo decisivo son los grados de libertad: con 3 en vez de 15, el valor crítico casi se triplica. De hecho, aunque $MS_E$ hubiera salido idéntico, el $F$ habría seguido sin alcanzar el umbral.' }
         ]
       }
