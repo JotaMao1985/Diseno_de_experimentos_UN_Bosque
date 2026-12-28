@@ -6763,9 +6763,9 @@ print(f"{'factor de eficiencia':22s} {1.0:&gt;11.5f} {eficiencia(4, 2):&gt;11.5f
     // ================================================================
     // Datos del anexo. NO EDITAR A MANO: los genera
     // precalculo/genera_anexo1.R, y precalculo/audita_anexo1.py los
-    // verifica —469 comprobaciones— antes de que lleguen aquí. Además,
-    // precalculo/prueba_auditor_anexo1.py le inyecta al auditor
-    // veintidós defectos y exige que los cace: un auditor que sale
+    // verifica antes de que lleguen aquí. Además,
+    // precalculo/prueba_auditor_anexo1.py le inyecta defectos
+    // al auditor y exige que los cace: un auditor que sale
     // limpio no demuestra nada por sí solo.
     // ================================================================
     // Generado por precalculo/ el 2026-12-27. NO editar a mano.
@@ -8383,7 +8383,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
     // Ninguno calcula nada pesado: todo viene de DATOS_ANEXO1, generado
     // por precalculo/genera_anexo1.R y verificado por
     // precalculo/audita_anexo1.py más precalculo/prueba_auditor_anexo1.py,
-    // que le inyecta al auditor veintidós defectos y exige que los cace.
+    // que le inyecta defectos al auditor y exige que los cace.
     // Aquí solo se seleccionan filas de rejillas ya calculadas y se
     // dibuja. Toda función devuelve los Chart creados para que
     // destruirSimuladores() pueda liberarlos.
@@ -8393,7 +8393,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
     //   · Los cuatro conjuntos se eligen con un control DESLIZANTE de
     //     índice, no con botones: el motor de controles de la casa solo
     //     sabe hacer deslizadores, y añadir un tipo nuevo por cuatro
-    //     opciones no compensa. El rótulo imprime el nombre.
+    //     opciones no compensa. La casilla del control dice el nombre.
     //   · Las curvas del S1 no dependen de ningún conjunto: la eficiencia
     //     de un BIBD es una propiedad de (a, k) y de nada más. Por eso
     //     ese simulador marca los cuatro conjuntos SOBRE la curva en vez
@@ -8442,7 +8442,8 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
     function ejeCon(titulo, extra) {
       return Object.assign({
         title: { display: !!titulo, text: titulo, font: { family: 'Montserrat', size: 11 } },
-        ticks: { font: { family: 'Fira Code', size: 11 }, maxRotation: 0 },
+        // Sin `includeBounds`, un eje que acaba en 1.02 rotularía el 1.02.
+        ticks: { font: { family: 'Fira Code', size: 11 }, maxRotation: 0, includeBounds: false },
         grid: { color: 'rgba(148, 163, 184, 0.2)' }
       }, extra || {});
     }
@@ -8455,6 +8456,44 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
     function fmtP(p) {
       if (p === null || p === undefined || !isFinite(p)) return '—';
       return p < 0.001 ? p.toExponential(2) : p.toFixed(4);
+    }
+
+    // Los deslizadores que eligen de una LISTA llevan un `texto`. El motor
+    // escribe en la casilla el número del control, que ahí es un índice
+    // («correlación ρ: 93»); esto pone en su lugar el valor elegido, y también
+    // en `aria-valuetext`, que es lo que lee un lector de pantalla.
+    function controlesConValor(contenedor, defs, params, alCambiar) {
+      const inputs = crearControles(contenedor, defs, params, alCambiar);
+      const rotular = () => defs.filter(def => def.texto).forEach(def => {
+        const input = inputs[def.clave];
+        const texto = def.texto(params[def.clave]);
+        input.parentElement.querySelector('output').textContent = texto;
+        input.setAttribute('aria-valuetext', texto);
+      });
+      // Después del motor, que ya habrá redibujado: un control puede cambiar
+      // el recorrido de otro.
+      defs.forEach(def => inputs[def.clave].addEventListener('input', rotular));
+      rotular();
+      return inputs;
+    }
+
+    // El cuerpo del rótulo de una categoría: 11, o lo que deje el hueco de su
+    // barra cuando son muchas y van giradas en una pantalla estrecha.
+    const fuenteCategoria = c => ({
+      family: 'Fira Code',
+      size: Math.max(8, Math.min(11, Math.floor(c.scale.width / c.chart.data.labels.length)))
+    });
+
+    // Barras de una sola serie cuyo color depende de una condición. Va una
+    // serie por color, y así la leyenda dice qué significa cada uno: con una
+    // sola, la leyenda toma el color de la primera barra.
+    function barrasPorClase(valores, clases) {
+      return clases.map(c => ({
+        label: valores.some(c.si) ? c.label : '',
+        data: valores.map((v, k) => c.si(v, k) ? v : null),
+        backgroundColor: c.color, borderRadius: 6, borderWidth: 0,
+        grouped: false, order: 3
+      }));
     }
 
     function crearDispersion(canvas, datasets, opciones) {
@@ -8503,8 +8542,13 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
             }
           },
           scales: {
-            x: Object.assign(ejeCon(opciones.tituloX), { stacked: !!opciones.apiladas,
-                                                         grid: { display: false } }),
+            // Una categoría sin rótulo no se puede leer: si no caben, se
+            // giran, pero no se salta ninguno.
+            x: Object.assign(ejeCon(opciones.tituloX), {
+              stacked: !!opciones.apiladas, grid: { display: false },
+              ticks: { font: fuenteCategoria,
+                       autoSkip: false, maxRotation: 90 }
+            }),
             y: Object.assign(ejeCon(opciones.tituloY, opciones.ejeY),
                              { stacked: !!opciones.apiladas })
           }
@@ -8547,6 +8591,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
 
       const g = crearDispersion(canvas, [], {
         tituloX: 'tamaño del bloque k', tituloY: 'fracción de la información',
+        ejeX: { ticks: { font: { family: 'Fira Code', size: 11 }, stepSize: 1, autoSkip: false } },
         ejeY: { min: 0, max: 1.05 }
       });
 
@@ -8560,16 +8605,18 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         const ef = [].concat(curva.eficiencia);
         const rz = [].concat(curva.razon_informacion);
         const marcados = D.puntos.filter(p => p.a === params.a);
+        g.options.scales.x.min = ks[0];
+        g.options.scales.x.max = params.a;
 
         g.data.datasets = [
           { label: 'eficiencia E = λa/(rk)',
             data: ks.map((k, i) => ({ x: k, y: ef[i] })),
             showLine: true, borderColor: '#012820', backgroundColor: '#012820',
-            pointRadius: 3, tension: 0.2 },
-          { label: 'información frente a los mismos b bloques completos',
+            pointRadius: 3, tension: 0 },
+          { label: 'frente a b bloques completos',
             data: ks.map((k, i) => ({ x: k, y: rz[i] })),
             showLine: true, borderColor: '#0e7490', backgroundColor: '#0e7490',
-            borderDash: [6, 4], pointRadius: 3, tension: 0.2 },
+            borderDash: [6, 4], pointRadius: 3, tension: 0 },
           { label: marcados.length ? 'conjuntos del anexo con este a' : '',
             data: marcados.map(p => ({ x: p.k, y: p.eficiencia })),
             backgroundColor: '#FF6600', borderColor: '#FF6600',
@@ -8589,7 +8636,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
         { clave: 'a', etiqueta: 'tratamientos a: ', min: D.a[0],
           max: D.a[D.a.length - 1], paso: 1 }
       ], params, pintar);
@@ -8610,7 +8657,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
       const canvas = raiz.querySelector('canvas');
       const params = { i: 0 };
 
-      const g = crearBarras(canvas, [], [], { tituloY: 'media de la respuesta' });
+      const g = crearBarras(canvas, [], [], { tituloY: 'media (el eje no empieza en 0)' });
 
       function pintar() {
         const meta = CONJUNTOS_A1[params.i];
@@ -8643,9 +8690,9 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: 'conjunto (1 catalizador · 2 gasolina · 3 madera · 4 injerto): ',
-          min: 0, max: 3, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: CONJUNTOS_A1.length - 1, paso: 1,
+          texto: i => CONJUNTOS_A1[i].corto.split(' (')[0] }
       ], params, pintar);
 
       pintar();
@@ -8666,7 +8713,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
       const d = [].concat(D.d);
 
       const g = crearDispersion(canvas, [], {
-        tituloX: 'separación entre tratamientos  d = √(Στᵢ²/σ²)',
+        tituloX: ['separación entre tratamientos', 'd = √(Στᵢ²/σ²)'],
         tituloY: 'potencia', ejeY: { min: 0, max: 1.02 }
       });
 
@@ -8681,7 +8728,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
             data: d.map((x, i) => ({ x: x, y: pot[i] })),
             showLine: true, borderColor: '#012820', backgroundColor: '#012820',
             pointRadius: 0, tension: 0.25 },
-          { label: 'los mismos ' + c.b + ' bloques, completos (gl error ' + c.gl_e_completo + ')',
+          { label: c.b + ' bloques completos (gl error ' + c.gl_e_completo + ')',
             data: d.map((x, i) => ({ x: x, y: potC[i] })),
             showLine: true, borderColor: '#FF6600', backgroundColor: '#FF6600',
             borderDash: [6, 4], pointRadius: 0, tension: 0.25 }
@@ -8702,9 +8749,9 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: 'conjunto (1 catalizador · 2 gasolina · 3 madera · 4 injerto): ',
-          min: 0, max: 3, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: CONJUNTOS_A1.length - 1, paso: 1,
+          texto: i => CONJUNTOS_A1[i].corto.split(' (')[0] }
       ], params, pintar);
 
       pintar();
@@ -8724,7 +8771,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
       const alphas = [].concat(D.alpha);
       const params = { i: 0, ia: 1 };
 
-      const g = crearBarras(canvas, [], [], { tituloY: '|diferencia de efectos ajustados|' });
+      const g = crearBarras(canvas, [], [], { tituloY: '|diferencia ajustada|' });
 
       function pintar() {
         const meta = CONJUNTOS_A1[params.i];
@@ -8741,12 +8788,10 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         const abs = [].concat(c.abs_diferencia);
 
         g.data.labels = pi.map((x, k) => et[x - 1] + ' vs ' + et[pj[k] - 1]);
-        g.data.datasets = [{
-          label: '|diferencia|',
-          data: abs,
-          backgroundColor: abs.map(v => v > crit.tukey ? '#FF6600' : '#94a3b8'),
-          borderRadius: 6, borderWidth: 0
-        }].concat([
+        g.data.datasets = barrasPorClase(abs, [
+          { label: 'supera a Tukey', color: '#FF6600', si: v => v > crit.tukey },
+          { label: 'no lo supera', color: '#94a3b8', si: v => v <= crit.tukey }
+        ]).concat([
           ['LSD', crit.lsd, '#0e7490'], ['Tukey', crit.tukey, '#012820'],
           ['Bonferroni', crit.bonferroni, '#b45309'], ['Scheffé', crit.scheffe, '#6d28d9']
         ].map(([nombre, valor, color]) => ({
@@ -8770,11 +8815,11 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: 'conjunto (1 catalizador · 2 gasolina · 3 madera · 4 injerto): ',
-          min: 0, max: 3, paso: 1 },
-        { clave: 'ia', etiqueta: 'nivel α (0 → 0.01 · 1 → 0.05 · 2 → 0.10): ',
-          min: 0, max: 2, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: CONJUNTOS_A1.length - 1, paso: 1,
+          texto: i => CONJUNTOS_A1[i].corto.split(' (')[0] },
+        { clave: 'ia', etiqueta: 'nivel α: ', min: 0, max: alphas.length - 1, paso: 1,
+          texto: i => alphas[i].toFixed(2) }
       ], params, pintar);
 
       pintar();
@@ -8784,10 +8829,10 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
     // ----------------------------------------------------------------
     // A1.7 · S5 · Cuánto pesa cada estimador
     //
-    // El peso del intrabloque CRECE con σ²_β/σ², que es lo contrario de
+    // El peso del intrabloque CRECE con σ²ᵦ/σ², que es lo contrario de
     // lo que la intuición sugiere: cuanto más varían los bloques, menos
     // dice su total sobre los tratamientos. El punto naranja es dónde
-    // cae el conjunto con su σ̂²_β estimado.
+    // cae el conjunto con su σ̂²ᵦ estimado.
     // ----------------------------------------------------------------
     SIMULADORES['peso-del-combinado'] = function (raiz) {
       const D = DATOS_ANEXO1.simuladores['peso-del-combinado'];
@@ -8796,7 +8841,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
       const params = { i: 0 };
 
       const g = crearDispersion(canvas, [], {
-        tituloX: 'σ²_β / σ²', tituloY: 'peso del estimador intrabloque',
+        tituloX: 'σ²ᵦ / σ²', tituloY: 'peso del estimador intrabloque',
         ejeY: { min: 0, max: 1.02 }
       });
 
@@ -8811,7 +8856,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
             data: razon.map((x, i) => ({ x: x, y: peso[i] })),
             showLine: true, borderColor: '#012820', backgroundColor: '#012820',
             pointRadius: 0, tension: 0.25 },
-          { label: 'este conjunto, con su σ̂²_β estimado',
+          { label: 'este conjunto, con su σ̂²ᵦ estimado',
             data: [{ x: obs.razon, y: obs.peso }],
             backgroundColor: '#FF6600', borderColor: '#FF6600',
             pointRadius: 8, pointStyle: 'rectRot' }
@@ -8820,15 +8865,15 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
 
         actualizarLectura(raiz.querySelector('.simulador-lectura'), [
           { etiqueta: 'Conjunto', valor: meta.corto },
-          { etiqueta: 'σ̂²_β / σ̂² medido', valor: obs.razon.toFixed(4) },
+          { etiqueta: 'σ̂²ᵦ / σ̂² medido', valor: obs.razon.toFixed(4) },
           { etiqueta: 'Peso del intrabloque', valor: obs.peso.toFixed(6) },
           { etiqueta: 'Peso del interbloque', valor: (1 - obs.peso).toFixed(6) }
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: 'conjunto (1 catalizador · 2 gasolina · 3 madera · 4 injerto): ',
-          min: 0, max: 3, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: CONJUNTOS_A1.length - 1, paso: 1,
+          texto: i => CONJUNTOS_A1[i].corto.split(' (')[0] }
       ], params, pintar);
 
       pintar();
@@ -9036,8 +9081,8 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
         alto: 320,
         descripcionGrafico: 'Gráfico de barras con los cuatro catalizadores. Para cada uno hay ' +
           'dos barras: la media sin ajustar, en gris, y la media ajustada por bloques, en verde. ' +
-          'En el catalizador 1 la gris es más alta que la verde; en el 3 y el 4 pasa lo ' +
-          'contrario; en el 2 las dos son casi iguales.',
+          'En el catalizador 1 la gris es más alta que la verde; en el 2 y el 4 pasa lo ' +
+          'contrario; en el 3 las dos son iguales. El eje vertical no empieza en cero.',
         pregunta: 'El gráfico compara, para los cuatro catalizadores, la media <strong>sin ' +
           'ajustar</strong> con la media <strong>ajustada</strong> por bloques. Sin ajustar, el ' +
           'orden de mayor a menor es 4, 1, 3, 2; ajustado es 4, 3, 2, 1. ¿Qué se concluye?',
@@ -9064,7 +9109,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
               borderRadius: 6, borderWidth: 0 },
             { label: 'media ajustada', data: aj, backgroundColor: '#012820',
               borderRadius: 6, borderWidth: 0 }
-          ], { tituloY: 'tiempo de reacción (min)',
+          ], { tituloY: ['minutos', '(el eje no empieza en 0)'],
                ejeY: { min: min - 1, max: max + 1 } });
         }
       },

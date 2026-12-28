@@ -5944,7 +5944,7 @@ print(lecturas.to_string(index=False))
         <div class="simulador-controles"></div>
         <p class="grafico-etiqueta">Cuadrado medio del error y valor p en las cuatro lecturas</p>
         <div class="grafico-wrapper" style="height:340px;">
-          <canvas aria-label="Gráfico de barras del cuadrado medio del error y del valor p de las cuatro lecturas del mismo experimento: DCA, solo la posición, BIBD y cuadrado de Youden"
+          <canvas aria-label="Gráfico con el cuadrado medio del error, en barras, y el valor p, en puntos, de las cuatro lecturas del mismo experimento: DCA, solo la posición, BIBD y cuadrado de Youden"
             role="img"></canvas>
         </div>
         <p class="simulador-lectura"></p>
@@ -6494,8 +6494,7 @@ print("sin la posicion: MS_E = %.4f con %d gl; con ella: %.4f con %d gl"
           siempre ajustado</h4>
         <p class="simulador-intro">Elige el conjunto y el nivel de significación. Las barras son las diferencias
           entre pares de medias ajustadas; las líneas, los tres valores críticos. La lectura de abajo dice si el
-          ajuste <strong>reordenó</strong> los tratamientos y cuánto se estrecha el intervalo por haber anotado la
-          posición.</p>
+          ajuste <strong>reordenó</strong> los tratamientos y cómo cambian el error estándar y los grados de libertad del error por haber anotado la posición: en dos de los cinco conjuntos, el error estándar sube.</p>
         <div class="simulador-controles"></div>
         <p class="grafico-etiqueta">Diferencias entre medias ajustadas y valores críticos</p>
         <div class="grafico-wrapper" style="height:340px;">
@@ -7243,9 +7242,9 @@ print("compensa en", int(resumen["compensa"].sum()),
     // ================================================================
     // Datos del anexo. NO EDITAR A MANO: los genera
     // precalculo/genera_anexo2.R, y precalculo/audita_anexo2.py los
-    // verifica —804 comprobaciones— antes de que lleguen aquí. Además,
-    // precalculo/prueba_auditor_anexo2.py le inyecta al auditor
-    // veinticuatro defectos y exige que los cace: un auditor que sale
+    // verifica antes de que lleguen aquí. Además,
+    // precalculo/prueba_auditor_anexo2.py le inyecta defectos
+    // al auditor y exige que los cace: un auditor que sale
     // limpio no demuestra nada por sí solo.
     // ================================================================
     // Generado por precalculo/ el 2026-12-27. NO editar a mano.
@@ -8863,7 +8862,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
     // Ninguno calcula nada pesado: todo viene de DATOS_ANEXO2, generado
     // por precalculo/genera_anexo2.R y verificado por
     // precalculo/audita_anexo2.py más precalculo/prueba_auditor_anexo2.py,
-    // que le inyecta al auditor veinticuatro defectos y exige que los
+    // que le inyecta defectos al auditor y exige que los
     // cace. Aquí solo se seleccionan filas de rejillas ya calculadas y se
     // dibuja. Toda función devuelve los Chart creados para que
     // destruirSimuladores() pueda liberarlos.
@@ -8872,7 +8871,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
     //
     //   · Los conjuntos se eligen con un control DESLIZANTE de índice, no
     //     con botones: el motor de controles de la casa solo sabe hacer
-    //     deslizadores. El rótulo imprime el nombre.
+    //     deslizadores. La casilla del control dice el nombre.
     //   · S1 y S3 no tienen los cinco conjuntos, sino dos cada uno: S1
     //     solo vale para los que salen de un cuadro latino y S3 solo para
     //     los que NO registraron su posición. Cada simulador lleva su
@@ -8924,7 +8923,8 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
     function ejeCon(titulo, extra) {
       return Object.assign({
         title: { display: !!titulo, text: titulo, font: { family: 'Montserrat', size: 11 } },
-        ticks: { font: { family: 'Fira Code', size: 11 }, maxRotation: 0 },
+        // Sin `includeBounds`, un eje que acaba en 1.02 rotularía el 1.02.
+        ticks: { font: { family: 'Fira Code', size: 11 }, maxRotation: 0, includeBounds: false },
         grid: { color: 'rgba(148, 163, 184, 0.2)' }
       }, extra || {});
     }
@@ -8937,6 +8937,44 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
     function fmtP(p) {
       if (p === null || p === undefined || !isFinite(p)) return '—';
       return p < 0.001 ? p.toExponential(2) : p.toFixed(4);
+    }
+
+    // Los deslizadores que eligen de una LISTA llevan un `texto`. El motor
+    // escribe en la casilla el número del control, que ahí es un índice
+    // («correlación ρ: 93»); esto pone en su lugar el valor elegido, y también
+    // en `aria-valuetext`, que es lo que lee un lector de pantalla.
+    function controlesConValor(contenedor, defs, params, alCambiar) {
+      const inputs = crearControles(contenedor, defs, params, alCambiar);
+      const rotular = () => defs.filter(def => def.texto).forEach(def => {
+        const input = inputs[def.clave];
+        const texto = def.texto(params[def.clave]);
+        input.parentElement.querySelector('output').textContent = texto;
+        input.setAttribute('aria-valuetext', texto);
+      });
+      // Después del motor, que ya habrá redibujado: un control puede cambiar
+      // el recorrido de otro.
+      defs.forEach(def => inputs[def.clave].addEventListener('input', rotular));
+      rotular();
+      return inputs;
+    }
+
+    // El cuerpo del rótulo de una categoría: 11, o lo que deje el hueco de su
+    // barra cuando son muchas y van giradas en una pantalla estrecha.
+    const fuenteCategoria = c => ({
+      family: 'Fira Code',
+      size: Math.max(8, Math.min(11, Math.floor(c.scale.width / c.chart.data.labels.length)))
+    });
+
+    // Barras de una sola serie cuyo color depende de una condición. Va una
+    // serie por color, y así la leyenda dice qué significa cada uno: con una
+    // sola, la leyenda toma el color de la primera barra.
+    function barrasPorClase(valores, clases) {
+      return clases.map(c => ({
+        label: valores.some(c.si) ? c.label : '',
+        data: valores.map((v, k) => c.si(v, k) ? v : null),
+        backgroundColor: c.color, borderRadius: 6, borderWidth: 0,
+        grouped: false, order: 3
+      }));
     }
 
     function crearDispersion(canvas, datasets, opciones) {
@@ -8985,8 +9023,13 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
             }
           },
           scales: {
-            x: Object.assign(ejeCon(opciones.tituloX), { stacked: !!opciones.apiladas,
-                                                         grid: { display: false } }),
+            // Una categoría sin rótulo no se puede leer: si no caben, se
+            // giran, pero no se salta ninguno.
+            x: Object.assign(ejeCon(opciones.tituloX), {
+              stacked: !!opciones.apiladas, grid: { display: false },
+              ticks: { font: fuenteCategoria,
+                       autoSkip: false, maxRotation: 90 }
+            }),
             y: Object.assign(ejeCon(opciones.tituloY, opciones.ejeY),
                              { stacked: !!opciones.apiladas })
           }
@@ -9015,12 +9058,12 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
       return c;
     }
 
-    // Rótulo de un control de índice: «conjunto (1 propelente · 2 …)».
-    function rotuloConjuntos(claves) {
-      return 'conjunto (' + claves.map(function (k, i) {
-        const m = CONJUNTOS_A2.find(x => x.clave === k);
-        return (i + 1) + ' ' + (m ? m.corto.split(' (')[0].toLowerCase() : k);
-      }).join(' · ') + '): ';
+    // Del índice de un control al nombre del conjunto.
+    function nombreDe(claves) {
+      return function (i) {
+        const m = CONJUNTOS_A2.find(x => x.clave === claves[i]);
+        return m ? m.corto.split(' (')[0] : claves[i];
+      };
     }
 
     // ----------------------------------------------------------------
@@ -9036,6 +9079,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
       const canvas = raiz.querySelector('canvas');
       const claves = [].concat(D.conjuntos).map(c => c.clave);
       const params = { i: 0, q: 1 };
+      let controles = null;
 
       const g = crearBarras(canvas, [], [], { tituloY: 'suma de cuadrados' });
 
@@ -9043,11 +9087,17 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         const c = conjuntoA2(D.conjuntos, claves[params.i]);
         if (!c) return;
         const cada = [].concat(c.cada);
-        const q = Math.min(Math.max(params.q, 1), cada.length);
+        // El propelente tiene cinco operadores y el ensamblaje cuatro. La
+        // elección no se toca: al volver al propelente se recupera.
+        const q = Math.min(params.q, cada.length);
+        if (controles) {
+          controles.q.max = cada.length;
+          controles.q.value = q;
+        }
         const z = cada[q - 1];
         const comp = c.completo;
 
-        g.data.labels = ['tratamientos', 'bloques (filas)', 'posición (columnas)', 'error'];
+        g.data.labels = ['tratamientos', ['bloques', '(filas)'], ['posición', '(columnas)'], 'error'];
         g.data.datasets = [
           { label: 'cuadro latino completo',
             data: [comp.ss_trat, comp.ss_fila, comp.ss_col, comp.ss_e],
@@ -9071,9 +9121,15 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: rotuloConjuntos(claves), min: 0, max: claves.length - 1, paso: 1 },
-        { clave: 'q', etiqueta: 'columna que se cae: ', min: 1, max: 5, paso: 1 }
+      controles = controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: claves.length - 1, paso: 1,
+          texto: nombreDe(claves) },
+        { clave: 'q', etiqueta: 'columna que se cae: ', min: 1,
+          max: [].concat(D.conjuntos[0].cada).length, paso: 1,
+          texto: q => {
+            const cada = [].concat(conjuntoA2(D.conjuntos, claves[params.i]).cada);
+            return cada[Math.min(q, cada.length) - 1].etiqueta;
+          } }
       ], params, pintar);
 
       pintar();
@@ -9085,7 +9141,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
     //
     // Las mismas observaciones leídas como DCA, con la posición sola,
     // como BIBD y como cuadro de Youden. Dos ejes: el cuadrado medio del
-    // error en barras y el valor p en línea, porque son magnitudes de
+    // error en barras y el valor p en puntos, porque son magnitudes de
     // escalas distintas y superponerlas en un solo eje no diría nada.
     // ----------------------------------------------------------------
     SIMULADORES['las-cuatro-lecturas'] = function (raiz) {
@@ -9106,7 +9162,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         const c = conjuntoA2(D.conjuntos, claves[params.i]);
         if (!c) return;
         const orden = ['dca', 'posicion', 'bibd', 'youden'];
-        const nombres = ['DCA', 'solo la posición', 'BIBD', 'Youden'];
+        const nombres = ['DCA', ['solo la', 'posición'], 'BIBD', 'Youden'];
         const L = orden.map(k => c.lecturas[k]);
 
         g.data.labels = nombres;
@@ -9115,7 +9171,8 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
             backgroundColor: '#012820', borderRadius: 6, borderWidth: 0, order: 2 },
           { label: 'valor p', data: L.map(z => z.p_valor), type: 'line',
             yAxisID: 'y1', borderColor: '#FF6600', backgroundColor: '#FF6600',
-            pointRadius: 6, borderWidth: 2, order: 1 }
+            // Cuatro lecturas sin orden entre sí: puntos, no una línea.
+            showLine: false, pointRadius: 6, borderWidth: 2, order: 1 }
         ];
         g.update();
 
@@ -9131,8 +9188,9 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: rotuloConjuntos(claves), min: 0, max: claves.length - 1, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: claves.length - 1, paso: 1,
+          texto: nombreDe(claves) }
       ], params, pintar);
 
       pintar();
@@ -9153,8 +9211,8 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
       const params = { i: 0 };
 
       const g = crearDispersion(canvas, [], {
-        tituloX: 'suma de cuadrados de la posición', tituloY: 'valor p resultante'
-      });
+        tituloX: 'SS de la posición', tituloY: 'valor p resultante',
+        ejeY: { suggestedMax: 0.06 } });
 
       function pintar() {
         const c = conjuntoA2(D.conjuntos, claves[params.i]);
@@ -9179,17 +9237,17 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         const rango = [Math.min.apply(null, ss), Math.max.apply(null, ss)];
 
         g.data.datasets = [
-          { label: 'órdenes que declaran significación al 5 %', data: dentro,
+          { label: 'órdenes con p < 0.05', data: dentro,
             backgroundColor: '#012820', borderColor: '#012820',
             pointRadius: dentro.map(radio) },
-          { label: fuera.length ? 'órdenes que no' : '', data: fuera,
+          { label: fuera.length ? 'órdenes con p ≥ 0.05' : '', data: fuera,
             backgroundColor: '#be123c', borderColor: '#be123c',
             pointRadius: fuera.map(radio) },
           { label: 'umbral del 5 %',
             data: [{ x: rango[0], y: 0.05 }, { x: rango[1], y: 0.05 }],
             showLine: true, borderColor: '#FF6600', borderDash: [6, 4],
             pointRadius: 0, borderWidth: 2 },
-          { label: 'sin ordenar nada (el análisis del anexo A1)',
+          { label: 'sin ordenar nada (anexo A1)',
             data: [{ x: 0, y: c.bibd.p_valor }],
             backgroundColor: '#0e7490', borderColor: '#0e7490',
             pointRadius: 9, pointStyle: 'rectRot' }
@@ -9213,8 +9271,9 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: rotuloConjuntos(claves), min: 0, max: claves.length - 1, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: claves.length - 1, paso: 1,
+          texto: nombreDe(claves) }
       ], params, pintar);
 
       pintar();
@@ -9236,7 +9295,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
       const params = { i: 0, a: 1 };
 
       const g = crearBarras(canvas, [], [], {
-        tituloY: '|diferencia| entre medias ajustadas', horizontal: false
+        tituloY: '|diferencia ajustada|', horizontal: false
       });
 
       function pintar() {
@@ -9246,14 +9305,16 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         const crit = [].concat(c.criticos).find(z => z.alpha === al);
         const dif = [].concat(c.diferencia).map(Math.abs);
         const pi = [].concat(c.par_i), pj = [].concat(c.par_j);
-        const et = [].concat(c.etiquetas);
+        // «Catalizador 1−Catalizador 2» no cabe debajo de una barra: C1−C2.
+        const et = [].concat(c.etiquetas)
+          .map(e => e.replace('Catalizador ', 'C').replace(' %', ''));
         const linea = v => dif.map(() => v);
 
         g.data.labels = dif.map((_, i) => et[pi[i] - 1] + '−' + et[pj[i] - 1]);
-        g.data.datasets = [
-          { label: '|diferencia ajustada|', data: dif,
-            backgroundColor: dif.map(d => d > crit.tukey ? '#012820' : '#94a3b8'),
-            borderRadius: 6, borderWidth: 0, order: 3 },
+        g.data.datasets = barrasPorClase(dif, [
+          { label: 'supera a Tukey', color: '#012820', si: d => d > crit.tukey },
+          { label: 'no lo supera', color: '#94a3b8', si: d => d <= crit.tukey }
+        ]).concat([
           { label: 'LSD', data: linea(crit.lsd), type: 'line', borderColor: '#0e7490',
             borderDash: [4, 3], pointRadius: 0, borderWidth: 2, order: 2 },
           { label: 'Tukey', data: linea(crit.tukey), type: 'line', borderColor: '#FF6600',
@@ -9261,7 +9322,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
           { label: 'Bonferroni', data: linea(crit.bonferroni), type: 'line',
             borderColor: '#6d28d9', borderDash: [8, 4], pointRadius: 0,
             borderWidth: 2, order: 0 }
-        ];
+        ]);
         g.update();
 
         actualizarLectura(raiz.querySelector('.simulador-lectura'), [
@@ -9278,10 +9339,11 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: rotuloConjuntos(claves), min: 0, max: claves.length - 1, paso: 1 },
-        { clave: 'a', etiqueta: 'nivel α (0 → 0.01 · 1 → 0.05 · 2 → 0.10): ',
-          min: 0, max: alphas.length - 1, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: claves.length - 1, paso: 1,
+          texto: nombreDe(claves) },
+        { clave: 'a', etiqueta: 'nivel α: ', min: 0, max: alphas.length - 1, paso: 1,
+          texto: i => alphas[i].toFixed(2) }
       ], params, pintar);
 
       pintar();
@@ -9304,7 +9366,7 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
       const params = { i: 0 };
 
       const g = crearDispersion(canvas, [], {
-        tituloX: 'separación entre tratamientos  d = √(Στᵢ²/σ²)',
+        tituloX: ['separación entre tratamientos', 'd = √(Στᵢ²/σ²)'],
         tituloY: 'potencia', ejeY: { min: 0, max: 1.02 }
       });
 
@@ -9339,8 +9401,9 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'i', etiqueta: rotuloConjuntos(claves), min: 0, max: claves.length - 1, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'i', etiqueta: 'conjunto: ', min: 0, max: claves.length - 1, paso: 1,
+          texto: nombreDe(claves) }
       ], params, pintar);
 
       pintar();
@@ -9551,12 +9614,12 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
         tipo: 'grafico',
         modulo: 8,
         alto: 320,
-        descripcionGrafico: 'Gráfico de dispersión con veinticuatro puntos. El eje horizontal es ' +
-          'la suma de cuadrados de la posición y el vertical el valor p resultante. Los puntos ' +
-          'forman tres columnas verticales, y una línea horizontal punteada marca el umbral del ' +
-          '5 %: la mitad de los puntos queda por debajo y la otra mitad por encima.',
-        pregunta: 'Cada punto es <strong>uno de los veinticuatro órdenes posibles</strong> del ' +
-          'mismo experimento del catalizador, cuyo orden real nunca se registró. ¿Qué se ' +
+        descripcionGrafico: 'Gráfico de dispersión con dos puntos grandes, cada uno con doce ' +
+          'órdenes. El eje horizontal es la suma de cuadrados de la posición y el vertical, el ' +
+          'valor p resultante. Una línea horizontal punteada marca el umbral del 5 %: un punto ' +
+          'queda por debajo y el otro por encima.',
+        pregunta: 'El experimento del catalizador admite <strong>veinticuatro órdenes</strong>, y el ' +
+          'real nunca se registró. Cada punto reúne los doce que dan el mismo resultado. ¿Qué se ' +
           'concluye de que la mitad caiga a cada lado del umbral?',
         pista: 'Pregúntate cuál de esos veinticuatro órdenes es el «verdadero».',
         opciones: [
@@ -9575,15 +9638,17 @@ const DATOS_ANEXO2 = {"propelente":{"nombre":"Velocidad de combustión de un pro
           const ss = [].concat(c.ss_pos), ps = [].concat(c.p_valor);
           const puntos = ss.map((s, i) => ({ x: s, y: ps[i] }));
           return crearDispersion(canvas, [
-            { label: 'órdenes con p < 0.05', data: puntos.filter(p => p.y < 0.05),
-              backgroundColor: '#012820', borderColor: '#012820', pointRadius: 5 },
-            { label: 'órdenes con p ≥ 0.05', data: puntos.filter(p => p.y >= 0.05),
-              backgroundColor: '#be123c', borderColor: '#be123c', pointRadius: 5 },
+            { label: puntos.filter(p => p.y < 0.05).length + ' órdenes con p < 0.05',
+              data: puntos.filter(p => p.y < 0.05),
+              backgroundColor: '#012820', borderColor: '#012820', pointRadius: 12 },
+            { label: puntos.filter(p => p.y >= 0.05).length + ' órdenes con p ≥ 0.05',
+              data: puntos.filter(p => p.y >= 0.05),
+              backgroundColor: '#be123c', borderColor: '#be123c', pointRadius: 12 },
             { label: 'umbral del 5 %',
               data: [{ x: c.ss_pos_min, y: 0.05 }, { x: c.ss_pos_max, y: 0.05 }],
               showLine: true, borderColor: '#FF6600', borderDash: [6, 4],
               pointRadius: 0, borderWidth: 2 }
-          ], { tituloX: 'suma de cuadrados de la posición', tituloY: 'valor p' });
+          ], { tituloX: 'SS de la posición', tituloY: 'valor p' });
         }
       },
       {

@@ -5556,7 +5556,7 @@ print(f"la variabilidad entre telares explica entre {round(100 * lim['icc_inf'])
         <p class="grafico-etiqueta">Ancho de los intervalos del ICC y de la media global al repartir un presupuesto
           fijo entre niveles y réplicas</p>
         <div class="grafico-wrapper" style="height:340px;">
-          <canvas aria-label="Gráfico de líneas del ancho del intervalo de confianza del coeficiente de correlación intraclase y del de la media global, frente al número de niveles muestreados, con el número total de observaciones fijo"
+          <canvas aria-label="Gráfico con el ancho del intervalo de confianza del coeficiente de correlación intraclase, en barras, y el de la media global, en línea, frente al número de niveles muestreados, con el número total de observaciones fijo"
             role="img"></canvas>
         </div>
         <p class="simulador-lectura"></p>
@@ -5916,10 +5916,9 @@ print(f"desequilibrado ANOVA {s2t_des:.6f} | REML {r_des['sigma2_tau']:.6f}"
       <div class="simulador" data-simulador="reml-contra-anova">
         <h4 class="simulador-titulo"><i class="fas fa-code-compare mr-2" aria-hidden="true"></i>S3 · REML contra el
           método del ANOVA</h4>
-        <p class="simulador-intro">Parte del telar completo y borra observaciones, una a una. Con el conjunto
+        <p class="simulador-intro">Elige un conjunto: el telar completo, uno de los dieciséis que quedan al quitarle una sola observación, o el telar 4 con solo dos. Con el conjunto
           balanceado los dos estimadores están pegados; en cuanto falta un dato se separan, y la separación no tiene
-          un signo fijo: a veces REML queda por encima y a veces por debajo. Mira también qué pasa con el valor $p$
-          mientras tanto.</p>
+          un signo fijo: a veces REML queda por encima y a veces por debajo. La marca roja y la lectura son las del conjunto elegido.</p>
         <div class="simulador-controles"></div>
         <p class="grafico-etiqueta">Estimación de la varianza entre niveles por el método del ANOVA y por REML,
           sobre el conjunto completo y sobre cada borrado</p>
@@ -6521,10 +6520,9 @@ print("veredicto:", "apto" if (pct &lt; 30 and ndc &gt;= 5)
           umbral y el <strong>ndc</strong> todavía no. Al revés no lo vas a encontrar: quien llega a cinco categorías
           ya ha bajado del 30 %.</p>
         <div class="simulador-controles"></div>
-        <p class="grafico-etiqueta">Reparto de la varianza total entre piezas, repetibilidad y reproducibilidad, con
-          el veredicto de capacidad</p>
+        <p class="grafico-etiqueta">Reparto de la varianza total entre piezas, repetibilidad y reproducibilidad</p>
         <div class="grafico-wrapper" style="height:340px;">
-          <canvas aria-label="Gráfico de barras apiladas del reparto de la varianza total entre la variación de las piezas, la repetibilidad y la reproducibilidad, con el porcentaje de R y R y el número de categorías distinguibles"
+          <canvas aria-label="Gráfico de barras apiladas del reparto de la varianza total entre la variación de las piezas, la repetibilidad y la reproducibilidad, una barra por razón entre piezas e instrumento, con una marca sobre la razón elegida"
             role="img"></canvas>
         </div>
         <p class="simulador-lectura"></p>
@@ -7179,14 +7177,13 @@ print(f"Gaylor-Hopper: razon {razon:.4f} &gt; umbral {umbral:.4f} -&gt;",
       <div class="simulador" data-simulador="sin-prueba-exacta">
         <h4 class="simulador-titulo"><i class="fas fa-cubes mr-2" aria-hidden="true"></i>S5 · ¿Cuántos
           efectos se quedan sin denominador?</h4>
-        <p class="simulador-intro">Marca cuáles de los tres factores son aleatorios —las ocho combinaciones— y elige
-          la formulación restringida o la no restringida. Para cada caso, el simulador aplica las reglas de §13.4 y
+        <p class="simulador-intro">Las ocho barras son las ocho maneras de declarar fijos o aleatorios los tres factores; con el control eliges la formulación, restringida o no restringida. Para cada caso, el simulador aplica las reglas de §13.4 y
           cuenta cuántos efectos se quedan sin prueba exacta. Con los tres factores fijos no falla ninguno; con los
           tres aleatorios fallan los tres efectos principales a la vez.</p>
         <div class="simulador-controles"></div>
         <p class="grafico-etiqueta">Efectos sin prueba exacta en cada combinación de factores fijos y aleatorios</p>
         <div class="grafico-wrapper" style="height:340px;">
-          <canvas aria-label="Gráfico de barras del número de efectos que se quedan sin prueba exacta en cada una de las ocho combinaciones de factores fijos y aleatorios, bajo la formulación restringida y la no restringida"
+          <canvas aria-label="Gráfico de barras del número de efectos que se quedan sin prueba exacta en cada una de las ocho combinaciones de factores fijos y aleatorios, bajo la formulación elegida"
             role="img"></canvas>
         </div>
         <p class="simulador-lectura"></p>
@@ -7578,9 +7575,9 @@ print(resumen.to_string(index=False))
     // ================================================================
     // Datos del anexo. NO EDITAR A MANO: los genera
     // precalculo/genera_anexo3.R, y precalculo/audita_anexo3.py los
-    // verifica —707 comprobaciones— antes de que lleguen aquí. Además,
-    // precalculo/prueba_auditor_anexo3.py le inyecta al auditor
-    // treinta defectos y exige que los cace: un auditor que sale
+    // verifica antes de que lleguen aquí. Además,
+    // precalculo/prueba_auditor_anexo3.py le inyecta defectos
+    // al auditor y exige que los cace: un auditor que sale
     // limpio no demuestra nada por sí solo.
     //
     // Todo se calcula a mano en efectos_aleatorios.R; nlme y lme4 son
@@ -9203,9 +9200,9 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     //
     // Ninguno calcula nada pesado: todo viene de DATOS_ANEXO3, generado
     // por precalculo/genera_anexo3.R y verificado por
-    // precalculo/audita_anexo3.py —707 comprobaciones— más
-    // precalculo/prueba_auditor_anexo3.py, que le inyecta al auditor
-    // treinta defectos y exige que los cace. Aquí solo se seleccionan
+    // precalculo/audita_anexo3.py más
+    // precalculo/prueba_auditor_anexo3.py, que le inyecta defectos
+    // al auditor y exige que los cace. Aquí solo se seleccionan
     // filas de rejillas ya calculadas y se dibuja. Toda función devuelve
     // los Chart creados para que destruirSimuladores() pueda liberarlos.
     //
@@ -9224,7 +9221,7 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     //     rejilla, esto sigue dibujando lo mismo en vez de dibujar otra
     //     cosa en silencio.
     //   · El motor de controles solo sabe hacer DESLIZADORES, así que los
-    //     ejes discretos van como índice y el rótulo imprime la leyenda.
+    //     ejes discretos van como índice y la casilla dice el valor.
     //   · S4 es el único que compone algo: el reparto de la varianza en
     //     tres partes. No es un estadístico nuevo —es la definición de la
     //     razón y de la fracción de reproducibilidad, reescrita—, y aun
@@ -9273,7 +9270,8 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     function ejeCon(titulo, extra) {
       return Object.assign({
         title: { display: !!titulo, text: titulo, font: { family: 'Montserrat', size: 11 } },
-        ticks: { font: { family: 'Fira Code', size: 11 }, maxRotation: 0 },
+        // Sin `includeBounds`, un eje que acaba en 1.02 rotularía el 1.02.
+        ticks: { font: { family: 'Fira Code', size: 11 }, maxRotation: 0, includeBounds: false },
         grid: { color: 'rgba(148, 163, 184, 0.2)' }
       }, extra || {});
     }
@@ -9286,6 +9284,44 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     function fmtP(p) {
       if (p === null || p === undefined || !isFinite(p)) return '—';
       return p < 0.001 ? p.toExponential(2) : p.toFixed(4);
+    }
+
+    // Los deslizadores que eligen de una LISTA llevan un `texto`. El motor
+    // escribe en la casilla el número del control, que ahí es un índice
+    // («correlación ρ: 93»); esto pone en su lugar el valor elegido, y también
+    // en `aria-valuetext`, que es lo que lee un lector de pantalla.
+    function controlesConValor(contenedor, defs, params, alCambiar) {
+      const inputs = crearControles(contenedor, defs, params, alCambiar);
+      const rotular = () => defs.filter(def => def.texto).forEach(def => {
+        const input = inputs[def.clave];
+        const texto = def.texto(params[def.clave]);
+        input.parentElement.querySelector('output').textContent = texto;
+        input.setAttribute('aria-valuetext', texto);
+      });
+      // Después del motor, que ya habrá redibujado: un control puede cambiar
+      // el recorrido de otro.
+      defs.forEach(def => inputs[def.clave].addEventListener('input', rotular));
+      rotular();
+      return inputs;
+    }
+
+    // El cuerpo del rótulo de una categoría: 11, o lo que deje el hueco de su
+    // barra cuando son muchas y van giradas en una pantalla estrecha.
+    const fuenteCategoria = c => ({
+      family: 'Fira Code',
+      size: Math.max(8, Math.min(11, Math.floor(c.scale.width / c.chart.data.labels.length)))
+    });
+
+    // Barras de una sola serie cuyo color depende de una condición. Va una
+    // serie por color, y así la leyenda dice qué significa cada uno: con una
+    // sola, la leyenda toma el color de la primera barra.
+    function barrasPorClase(valores, clases) {
+      return clases.map(c => ({
+        label: valores.some(c.si) ? c.label : '',
+        data: valores.map((v, k) => c.si(v, k) ? v : null),
+        backgroundColor: c.color, borderRadius: 6, borderWidth: 0,
+        grouped: false, order: 3
+      }));
     }
 
     function crearDispersion(canvas, datasets, opciones) {
@@ -9334,8 +9370,13 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
             }
           },
           scales: {
-            x: Object.assign(ejeCon(opciones.tituloX), { stacked: !!opciones.apiladas,
-                                                         grid: { display: false } }),
+            // Una categoría sin rótulo no se puede leer: si no caben, se
+            // giran, pero no se salta ninguno.
+            x: Object.assign(ejeCon(opciones.tituloX), {
+              stacked: !!opciones.apiladas, grid: { display: false },
+              ticks: { font: fuenteCategoria,
+                       autoSkip: false, maxRotation: 90 }
+            }),
             y: Object.assign(ejeCon(opciones.tituloY, opciones.ejeY),
                              { stacked: !!opciones.apiladas })
           }
@@ -9450,11 +9491,11 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
         { clave: 'n', etiqueta: rotuloEje('réplicas por nivel n', ejeN),
-          min: 0, max: ejeN.length - 1, paso: 1 },
+          min: 0, max: ejeN.length - 1, paso: 1, texto: i => String(delEje(ejeN, i)) },
         { clave: 'r', etiqueta: rotuloEje('ICC verdadero ρ', ejeICC),
-          min: 0, max: ejeICC.length - 1, paso: 1 }
+          min: 0, max: ejeICC.length - 1, paso: 1, texto: i => String(delEje(ejeICC, i)) }
       ], params, pintar);
 
       pintar();
@@ -9505,15 +9546,15 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         const aes = idx.map(i => [].concat(D.a)[i]);
         const mejor = anchos.indexOf(Math.min.apply(null, anchos));
 
-        g.data.labels = aes.map((a, k) => 'a=' + a + '\nn=' + [].concat(D.n)[idx[k]]);
-        g.data.datasets = [
-          { label: 'ancho del IC exacto del ICC', data: anchos,
-            backgroundColor: anchos.map((_, k) => k === mejor ? '#FF6600' : '#012820'),
-            borderRadius: 6, borderWidth: 0, order: 2 },
+        g.data.labels = aes.map((a, k) => 'a=' + a + ', n=' + [].concat(D.n)[idx[k]]);
+        g.data.datasets = barrasPorClase(anchos, [
+          { label: 'ancho del IC exacto del ICC', color: '#012820', si: (_, k) => k !== mejor },
+          { label: 'el reparto que lo deja más estrecho', color: '#FF6600', si: (_, k) => k === mejor }
+        ]).concat([
           { label: 'ancho del IC de la media global', data: medias, type: 'line',
             yAxisID: 'y1', borderColor: '#0e7490', backgroundColor: '#0e7490',
             pointRadius: 5, borderWidth: 2, order: 1 }
-        ];
+        ]);
         g.update();
 
         const mejorMedia = medias.indexOf(Math.min.apply(null, medias));
@@ -9539,11 +9580,11 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
         { clave: 'N', etiqueta: rotuloEje('presupuesto N', ejeNtot),
-          min: 0, max: ejeNtot.length - 1, paso: 1 },
+          min: 0, max: ejeNtot.length - 1, paso: 1, texto: i => String(delEje(ejeNtot, i)) },
         { clave: 'r', etiqueta: rotuloEje('ICC verdadero ρ', ejeICC),
-          min: 0, max: ejeICC.length - 1, paso: 1 }
+          min: 0, max: ejeICC.length - 1, paso: 1, texto: i => String(delEje(ejeICC, i)) }
       ], params, pintar);
 
       pintar();
@@ -9584,16 +9625,18 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
 
       function pintar() {
         const k = Math.min(Math.max(Math.round(params.k), 0), casos.length - 1);
-        const resalta = (base, i) => i === k ? '#FF6600' : base;
-
+        // El elegido se señala con una marca: recolorear sus barras le cambiaría
+        // el color a la leyenda.
         g.data.labels = cortos;
         g.data.datasets = [
-          { label: 'método del ANOVA', data: anova,
-            backgroundColor: anova.map((_, i) => resalta('#012820', i)),
+          { label: 'método del ANOVA', data: anova, backgroundColor: '#012820',
             borderRadius: 4, borderWidth: 0 },
-          { label: 'REML', data: reml,
-            backgroundColor: reml.map((_, i) => resalta('#94a3b8', i)),
+          { label: 'REML', data: reml, backgroundColor: '#94a3b8',
             borderRadius: 4, borderWidth: 0 },
+          { label: 'el conjunto elegido', type: 'line', showLine: false,
+            data: anova.map((v, i) => i === k ? Math.max(v, reml[i]) + 0.4 : null),
+            pointStyle: 'triangle', pointRotation: 180, pointRadius: 7,
+            borderColor: '#be123c', backgroundColor: '#be123c' },
           { label: 'el valor del conjunto balanceado', data: anova.map(() => anova[0]),
             type: 'line', borderColor: '#0e7490', borderDash: [6, 4],
             pointRadius: 0, borderWidth: 2 }
@@ -9615,9 +9658,9 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'k', etiqueta: 'conjunto (0 balanceado · 1–16 sin esa observación · 17 el telar 4 con dos): ',
-          min: 0, max: casos.length - 1, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'k', etiqueta: 'conjunto: ', min: 0, max: casos.length - 1, paso: 1,
+          texto: i => casos[i] }
       ], params, pintar);
 
       pintar();
@@ -9654,7 +9697,8 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
       const g = crearBarras(canvas, [], [], {
         tituloX: 'razón  σ²(piezas) / σ²(R&R)',
         tituloY: '% de la varianza total', apiladas: true,
-        ejeY: { min: 0, max: 100 }
+        // Hasta 112: por encima del 100 va la marca de la razón elegida.
+        ejeY: { min: 0, max: 112 }
       });
 
       function pintar() {
@@ -9684,15 +9728,19 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         const sel = razones.indexOf(qSel);
         g.data.labels = razones.map(r => 'r = ' + r);
         g.data.datasets = [
-          { label: 'variación entre piezas (lo que se quiere medir)',
+          { label: 'entre piezas (lo que se mide)',
             data: parte.map(p => p.pieza),
             backgroundColor: '#012820', borderRadius: 4, borderWidth: 0 },
-          { label: 'repetibilidad (el mismo operario repite)',
+          { label: 'repetibilidad (mismo operario)',
             data: parte.map(p => p.repet),
             backgroundColor: '#FF6600', borderRadius: 4, borderWidth: 0 },
           { label: 'reproducibilidad (cambia quién mide)',
             data: parte.map(p => p.repro),
-            backgroundColor: '#0e7490', borderRadius: 4, borderWidth: 0 }
+            backgroundColor: '#0e7490', borderRadius: 4, borderWidth: 0 },
+          { label: 'la razón elegida', type: 'line', showLine: false,
+            data: razones.map((_, k) => k === sel ? 106 : null),
+            pointStyle: 'triangle', pointRotation: 180, pointRadius: 8,
+            borderColor: '#be123c', backgroundColor: '#be123c' }
         ];
         g.update();
 
@@ -9714,11 +9762,11 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
         { clave: 'q', etiqueta: rotuloEje('razón piezas / instrumento', ejeRazon),
-          min: 0, max: ejeRazon.length - 1, paso: 1 },
+          min: 0, max: ejeRazon.length - 1, paso: 1, texto: i => String(delEje(ejeRazon, i)) },
         { clave: 'f', etiqueta: rotuloEje('fracción de reproducibilidad', ejeRepro),
-          min: 0, max: ejeRepro.length - 1, paso: 1 }
+          min: 0, max: ejeRepro.length - 1, paso: 1, texto: i => String(delEje(ejeRepro, i)) }
       ], params, pintar);
 
       pintar();
@@ -9734,8 +9782,8 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     // algoritmo de §13.4 aplicado en el precálculo, no de aquí.
     //
     // Dos resultados que se leen de un vistazo: con los tres factores
-    // FIJOS no falla ninguno, y con dos o más aleatorios empieza a
-    // fallar; y la formulación NO restringida deja sin denominador más
+    // FIJOS no falla ninguno, y con los tres aleatorios fallan los tres
+    // efectos principales; y la formulación NO restringida deja sin denominador más
     // efectos que la restringida, que es una razón práctica —además de la
     // teórica— para la preferencia de Montgomery.
     // ----------------------------------------------------------------
@@ -9750,9 +9798,10 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         ejeY: { min: 0, max: 3, ticks: { stepSize: 1 } }
       });
 
-      const NOMBRE = { Temperatura: 'temp', Operario: 'oper', Manometro: 'manóm' };
+      const NOMBRE = { Temperatura: 'temperatura', Operario: 'operario', Manometro: 'manómetro' };
+      const CORTO = { Temperatura: 'temp', Operario: 'oper', Manometro: 'man' };
       const corto = s => s === '' ? 'ninguno'
-        : s.split(',').map(x => NOMBRE[x] || x).join('+');
+        : s.split(',').map(x => CORTO[x] || x).join('+');
 
       function pintar() {
         const restringido = Math.round(params.r) === 1;
@@ -9764,18 +9813,15 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         const aleat = idx.map(i => [].concat(D.aleatorios)[i]);
         const nAle = idx.map(i => [].concat(D.n_aleatorios)[i]);
 
-        // Ordenados por número de factores aleatorios: así se ve que el
-        // problema aparece con el segundo, no con el primero.
+        // Ordenados por número de factores aleatorios: el problema crece
+        // de izquierda a derecha.
         const orden = idx.map((_, k) => k).sort((x, y) => nAle[x] - nAle[y]);
 
         g.data.labels = orden.map(k => corto(aleat[k]));
-        g.data.datasets = [{
-          label: restringido ? 'modelo restringido' : 'modelo NO restringido',
-          data: orden.map(k => cuantos[k]),
-          backgroundColor: orden.map(k => cuantos[k] === 0 ? '#94a3b8'
-            : (cuantos[k] === 3 ? '#be123c' : '#FF6600')),
-          borderRadius: 6, borderWidth: 0
-        }];
+        g.data.datasets = barrasPorClase(orden.map(k => cuantos[k]), [
+          { label: 'se queda uno sin prueba', color: '#FF6600', si: v => v === 1 },
+          { label: 'se quedan los tres principales', color: '#be123c', si: v => v === 3 }
+        ]);
         g.update();
 
         const conProblema = orden.filter(k => cuantos[k] > 0);
@@ -9797,9 +9843,9 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
         ]);
       }
 
-      crearControles(raiz.querySelector('.simulador-controles'), [
-        { clave: 'r', etiqueta: 'formulación (0 no restringida · 1 restringida): ',
-          min: 0, max: 1, paso: 1 }
+      controlesConValor(raiz.querySelector('.simulador-controles'), [
+        { clave: 'r', etiqueta: 'formulación: ', min: 0, max: 1, paso: 1,
+          texto: r => r === 1 ? 'restringida' : 'no restringida' }
       ], params, pintar);
 
       pintar();
@@ -9812,7 +9858,7 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
     // ⚠️ A diferencia del anexo A2, el JSON de este anexo NO trae una
     // clave `tabla_ranking` con las filas ya armadas: el precálculo se
     // congeló antes de que existiera esta tabla y tocarlo habría obligado
-    // a repasar sus 707 comprobaciones por cinco filas. Así que las filas
+    // a repasarlo entero por cinco filas. Así que las filas
     // se COMPONEN aquí desde las claves que sí existen, y ninguna cifra
     // se escribe a mano: los porcentajes se leen del JSON tal cual, salvo
     // el del conjunto desequilibrado, que no los publica y se deriva de
@@ -10052,11 +10098,10 @@ const DATOS_ANEXO3 = {"telar_montgomery":{"fuente":"Montgomery (2017), Tabla 3.1
           }
           const y = sel.map(i => anchos[i]);
           const mejor = y.indexOf(Math.min.apply(null, y));
-          return crearBarras(canvas, sel.map(i => 'a = ' + aes[i]), [
-            { label: 'ancho del IC del ICC  (N = 48, ρ = 0.5)', data: y,
-              backgroundColor: y.map((_, k) => k === mejor ? '#FF6600' : '#012820'),
-              borderRadius: 6, borderWidth: 0 }
-          ], { tituloX: 'niveles muestreados', tituloY: 'ancho del intervalo' });
+          return crearBarras(canvas, sel.map(i => 'a = ' + aes[i]), barrasPorClase(y, [
+            { label: 'ancho (N = 48, ρ = 0.5)', color: '#012820', si: (_, k) => k !== mejor },
+            { label: 'el más estrecho', color: '#FF6600', si: (_, k) => k === mejor }
+          ]), { tituloX: 'niveles muestreados', tituloY: 'ancho del IC del ICC' });
         }
       },
       {
