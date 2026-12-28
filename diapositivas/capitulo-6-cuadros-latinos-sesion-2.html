@@ -485,7 +485,9 @@
             border-top: 4px solid var(--primary);
             padding: 0.8em 1em 0.7em;
             font-size: 0.86em;
-            transition: all 0.3s ease;
+            /* Solo lo que cambia al pasar el ratón: con `all` se animaba también el
+               tamaño de letra, y el ajuste medía la tarjeta antes de que creciera. */
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
 
         .tarjeta:nth-child(even) { border-top-color: var(--secondary); }
