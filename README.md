@@ -11,7 +11,7 @@ sin los que ya trae cada lenguaje.
 
 | Capítulo | Semanas | Montgomery | Paquetes de R | Paquetes de Python |
 |---|---|---|---|---|
-| [1. Introducción al diseño de experimentos y experimentos comparativos simples](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/capitulo-1-introduccion-comparativos.html) | 1 | 1.1–1.6 y 2.1–2.6 | R base | `numpy`, `pandas`, `scipy`, `statsmodels` |
+| [1. Introducción al diseño de experimentos y experimentos comparativos simples](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/capitulo-1-introduccion-comparativos.html) | 1 | 1.1–1.6, 2.1 y 2.4–2.6 | R base | `numpy`, `pandas`, `scipy`, `statsmodels` |
 | [2. Diseño completamente al azar y análisis de varianza](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/capitulo-2-dca-anova.html) | 2–3 | 3.1–3.3 y 3.6–3.8 | `agricolae` | `numpy`, `pandas`, `patsy`, `scipy`, `statsmodels` |
 | [3. Comparaciones múltiples y contrastes](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/capitulo-3-comparaciones-multiples.html) | 4 | 3.5 | `agricolae`, `emmeans`, `multcomp` | `numpy`, `pandas`, `scipy`, `statsmodels` |
 | [4. Verificación de supuestos y alternativas no paramétricas](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/capitulo-4-supuestos-no-parametrica.html) | 5 | 3.4, 3.11 y 15.1 | `car` | `numpy`, `pandas`, `scipy`, `statsmodels` |
