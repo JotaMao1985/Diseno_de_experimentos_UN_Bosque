@@ -8,7 +8,7 @@
     content="Taller 1 del Corte I de Diseño de Experimentos (Universidad El Bosque): peritaje de análisis ya hechos sobre los capítulos 1 a 4 — seis paneles de evidencia gráfica, seis informes que hay que dictaminar, dos situaciones de diseño y la auditoría de una respuesta de IA, con plantilla de entrega y sustentación oral.">
   <meta name="author" content="Javier Mauricio Sierra">
   <meta name="keywords" content="diseño de experimentos, taller, peritaje de análisis, ANOVA, supuestos, comparaciones múltiples, Tukey, unidad experimental, pseudorreplicación, auditoría de IA, evaluación, sustentación oral, R, UnBosque">
-  <title>Taller 1 — Corte I · Peritaje de análisis — Diseño de Experimentos</title>
+  <title>Taller 1 — Corte I · Peritaje de análisis (con dictámenes) — Diseño de Experimentos</title>
 
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4327,7 +4327,7 @@
         <p class="text-white font-medium" style="text-align:center;">Diseñado por <span class="text-gold">Javier
             Mauricio Sierra</span></p>
         <p class="text-xs mt-1 text-white/60" style="text-align:center;">Diseño de Experimentos (20920) • Taller 1 del
-          Corte I • UnBosque 2026-II</p>
+          Corte I (con dictámenes) • UnBosque 2026-II</p>
       </div>
     </div>
   </footer>
@@ -4625,9 +4625,17 @@
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-P-1">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-P-1">
+            <i class="fas fa-key" aria-hidden="true"></i> Lectura razonada <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-P-1" hidden>
         <p style="margin:0;">Mira los DOS extremos, no uno. Y antes de proponer un remedio, pregúntate qué le pasa de verdad al $F$ con este problema concreto cuando el diseño está balanceado.</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-P-1" hidden>
+        <p><strong>La lectura.</strong> El gráfico se aparta de la recta en <strong>los dos extremos</strong> y en sentidos contrarios: los residuos pequeños por debajo y los grandes por encima. Eso es <strong>colas pesadas</strong>, no sesgo — la asimetría vale 0.218, prácticamente nula, y la curtosis 7.512, muy por encima de la de una normal. La decisión correcta es <strong>anotarlo y seguir</strong>: con el diseño balanceado el estadístico F aguanta razonablemente bien la no normalidad, y transformar aquí cambiaría la escala de la respuesta para arreglar algo que no está roto.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«Los datos están sesgados, hay que transformar».</strong> Un sesgo dobla la nube hacia UN lado. Aquí los dos extremos se apartan en direcciones opuestas, que es la firma de las colas pesadas. La asimetría de 0.218 lo confirma: si hubiera sesgo, no sería esa.</li><li><strong>«Shapiro rechazaría, luego el ANOVA no vale».</strong> El supuesto no es una puerta de sí o no. Lo que importa es cuánto se resiente el F, y frente a colas pesadas con diseño balanceado se resiente poco. Lo que de verdad lo compromete es la heterogeneidad de varianzas.</li></ul>
       </div>
       <div class="entrega" data-entrega="P-1">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · P-1</p>
@@ -4659,9 +4667,17 @@
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-P-2">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-P-2">
+            <i class="fas fa-key" aria-hidden="true"></i> Lectura razonada <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-P-2" hidden>
         <p style="margin:0;">Estima cómo crece la dispersión con la media: si $\sigma \propto \mu^{\alpha}$, la transformación estabilizadora es $y^{\lambda}$ con $\lambda = 1 - \alpha$. ¿Qué tipo de medición es la respuesta, y qué $\alpha$ le corresponde por naturaleza?</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-P-2" hidden>
+        <p><strong>La lectura.</strong> La dispersión crece con la media: es el embudo clásico. El exponente se estima con la regresión de $\log(s_i)$ sobre $\log(\bar y_i)$ y da $\alpha \approx 0.503$, de donde $\lambda = 1 - \alpha \approx 0.497$: la <strong>raíz cuadrada</strong>. Y encaja con la naturaleza de la respuesta, que es un <strong>conteo</strong> —burbujas por panel—, para el que la varianza crece como la media.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«Hay heterocedasticidad, luego logaritmo».</strong> El logaritmo corresponde a $\alpha \approx 1$, no a 0.5. El remedio depende del exponente, y por eso hay que estimarlo: en I-5 el mismo diagnóstico pedía el logaritmo y aquí pide la raíz. Aplicar siempre la misma transformación es exactamente el fallo de I-5.</li><li><strong>«Kruskal–Wallis, que no supone varianzas iguales».</strong> Sí las supone: compara distribuciones y sigue pidiendo dispersión comparable. Cambiar de prueba no arregla una varianza que crece con la media.</li></ul>
       </div>
       <div class="entrega" data-entrega="P-2">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · P-2</p>
@@ -4693,9 +4709,17 @@
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-P-3">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-P-3">
+            <i class="fas fa-key" aria-hidden="true"></i> Lectura razonada <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-P-3" hidden>
         <p style="margin:0;">El eje horizontal no es una variable del modelo: es el TIEMPO. Pregúntate qué principio del capítulo 1 habría evitado esto, y si un remedio del capítulo 4 puede reparar algo que se decidió antes de tomar el primer dato.</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-P-3" hidden>
+        <p><strong>La lectura.</strong> Los residuos suben de forma sostenida con el orden de corrida —la correlación con el orden es 0.808—, así que hay una variable que se movió con el tiempo y quedó dentro del error. El problema se causó <strong>al correr el experimento, no al analizarlo</strong>: ninguna transformación lo arregla, porque no está en la escala de la respuesta. El orden sí se había sorteado, y por eso la deriva se <strong>ve</strong> en los residuos: no está confundida del todo con los tratamientos. Pero tampoco es inofensiva. Infla el error y, como en el sorteo A quedó sobre todo al principio y B hacia el final, también separa sus medias más de lo debido. Con estos datos se puede llevar el orden al modelo como covariable; en el próximo experimento, <strong>bloquear por tiempo</strong>.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>Proponer una transformación.</strong> Transformar cambia la escala de la respuesta. La deriva no es un problema de escala: es una variable ajena que entró en el error porque nadie la controló.</li><li><strong>«Se corrige aleatorizando el orden de corrida».</strong> Ya estaba aleatorizado. Sortear el orden no elimina una deriva: evita que favorezca siempre a los mismos tratamientos. Para sacarla del error hay que bloquear por tiempo o modelarla.</li></ul>
       </div>
       <div class="entrega" data-entrega="P-3">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · P-3</p>
@@ -4732,9 +4756,17 @@
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-P-4">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-P-4">
+            <i class="fas fa-key" aria-hidden="true"></i> Lectura razonada <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-P-4" hidden>
         <p style="margin:0;">No mires cuántos pares declara cada uno: mira el ANCHO de los intervalos, que es lo que fija el procedimiento. ¿Qué cuantil usa cada método, y cuál de los dos tiene que ser mayor para cubrir toda la familia a la vez?</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-P-4" hidden>
+        <p><strong>La lectura.</strong> <strong>A es la LSD de Fisher y B es Tukey HSD.</strong> Se distingue por la anchura: los intervalos de A son más estrechos porque usan el cuantil de la t y no el del rango estudentizado, que siempre es mayor. El precio está en la cuenta: A declara <strong>5</strong> pares distintos y B solo <strong>2</strong>, sobre los mismos datos. La LSD controla el error <strong>por comparación</strong>, no el de la familia; con 10 pares, esos 3 pares extra son justo lo que el control del FWER no estaba dispuesto a pagar.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«B es más conservador, luego B está mal calculado».</strong> Los dos están bien calculados. Son procedimientos distintos con garantías distintas, y la anchura es la garantía hecha visible.</li><li><strong>Elegir A porque «detecta más».</strong> Detectar más no es una virtud si parte de lo detectado son falsos positivos. La pregunta no es cuál declara más pares, sino qué tasa de error se está dispuesto a controlar y sobre qué conjunto de comparaciones.</li></ul>
       </div>
       <div class="entrega" data-entrega="P-4">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · P-4</p>
@@ -4766,9 +4798,17 @@
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-P-5">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-P-5">
+            <i class="fas fa-key" aria-hidden="true"></i> Lectura razonada <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-P-5" hidden>
         <p style="margin:0;">La anchura de la curva es la unidad de medida: cuenta cuántas «anchuras» separan a cada par. Y pregúntate qué garantía tiene un procedimiento en el que se mira primero y se decide después qué comparar.</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-P-5" hidden>
+        <p><strong>La lectura.</strong> Deslizando la distribución de referencia sobre cada media se ve qué pares quedan separados por más de lo que la referencia explica. Con MS_E = 7.5299 y 20 gl la escala vale 1.1203, y las separaciones entre pares, medidas en esas escalas, van de 0.105 a 5.655: los dos primeros pares son indistinguibles y los cuatro últimos se separan con holgura. Pero es un procedimiento <strong>exploratorio</strong>: <strong>no controla el FWER</strong> y no sustituye a Tukey ni a Dunnett. Sirve para mirar, no para declarar.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>Declarar diferencias significativas a partir de la figura.</strong> La figura no lleva ningún control del error por familia. Lo que se lee en ella es una impresión ordenada, y lo que se publica tiene que salir de un procedimiento con su tasa de error declarada.</li><li><strong>«Entonces no sirve para nada».</strong> Sirve para ver la estructura de un vistazo y para decidir qué merece un contraste formal. Lo exploratorio no es lo inútil: es lo que todavía no se publica.</li></ul>
       </div>
       <div class="entrega" data-entrega="P-5">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · P-5</p>
@@ -4805,9 +4845,17 @@
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-P-6">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-P-6">
+            <i class="fas fa-key" aria-hidden="true"></i> Lectura razonada <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-P-6" hidden>
         <p style="margin:0;">Compara la dispersión DENTRO de cada columna, no la separación entre columnas. ¿Qué término de la $F$ vive en cada una de las dos cosas?</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-P-6" hidden>
+        <p><strong>La lectura.</strong> Las medias de tratamiento son <strong>las mismas</strong> en los dos experimentos, y la suma de cuadrados de tratamientos también: 400 en los dos. Lo único que cambió es el ruido — MS_E pasa de 8.9992 a 90.251—, y con él el estadístico F, de 14.8161 a 1.4774. <strong>Significativo no es sinónimo de grande</strong>: el efecto es idéntico y solo uno de los dos se detecta. Lo que separa los dos veredictos no es el tamaño del efecto sino la precisión con que se midió.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«En el segundo experimento el efecto es menor».</strong> Es el mismo. Las cuatro medias coinciden y la SS de tratamientos vale 400 en los dos. Lo que cambió está en el denominador del F.</li><li><strong>«El segundo experimento demuestra que los tratamientos son iguales».</strong> No rechazar no es demostrar la igualdad. Con ese MS_E el experimento no tenía potencia para detectar el efecto que sí está: lo que demuestra es que se midió con demasiado ruido.</li></ul>
       </div>
       <div class="entrega" data-entrega="P-6">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · P-6</p>
@@ -4904,7 +4952,19 @@ round(c(shapiro_p = shapiro.test(recubrimiento$residuo)$p.value,
         <p style="margin:0;"><strong>La conclusión que escribió el analista.</strong>
           El análisis de varianza detecta diferencias entre las cuatro formulaciones ($F = 20.32$ con 3 y 16 gl, $p = 1.05\times10^{-5}$). Los residuos no muestran desviaciones apreciables de la normalidad (Shapiro–Wilk, $p = 0.4377$) ni de la homogeneidad de varianzas (Levene, $p = 0.3259$), de modo que las condiciones del modelo se sostienen. La comparación múltiple de Tukey sitúa a <strong>D</strong> por encima de todas las demás y a <strong>C</strong> por encima de A y B; la diferencia entre B y A (2.02 GU) no alcanza significancia y su intervalo cruza el cero. Se recomienda adoptar la formulación D.</p>
       </div>
-
+      <div class="ejercicio-acciones">
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-I-1">
+            <i class="fas fa-key" aria-hidden="true"></i> Dictamen <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-I-1" hidden>
+        <p><strong>Veredicto: defendible.</strong></p>
+        <p><strong>Por qué cada paso era el adecuado.</strong></p>
+        <ul><li>Los supuestos se comprueban <strong>después</strong> de ajustar y sobre los residuos, que es donde recae el supuesto — no sobre los datos crudos.</li><li>Tukey y no LSD porque interesan <strong>todos</strong> los pares: el control del error por familia es lo que se necesita cuando se miran las seis comparaciones.</li><li>El orden de corrida se aleatorizó y se declaró, así que una deriva como la del panel P-3 no se confundiría con el efecto de la formulación: quedaría en los residuos, donde se puede ver.</li></ul>
+        <p><strong>El cebo, y por qué no es un fallo.</strong> Que el intervalo de B–A contiene el cero. Eso <strong>no</strong> dice que las medias de A y B sean iguales: dice que estos datos no distinguen esa diferencia de cero. No rechazar nunca es demostrar la igualdad, y un informe que dijera «A y B son iguales» sí tendría un fallo.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«Falla porque no informa el tamaño del efecto».</strong> Informa la diferencia estimada de cada par y su intervalo simultáneo, que es el tamaño del efecto con su incertidumbre. Es un falso positivo, y cuesta lo mismo que no ver el fallo de I-2.</li><li><strong>«Debió comprobar los supuestos antes del ANOVA».</strong> No hay residuos antes de ajustar. El supuesto recae sobre los errores y se comprueba sobre los residuos, que solo existen una vez ajustado el modelo.</li></ul>
+      </div>
       <div class="entrega" data-entrega="I-1">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · I-1</p>
         <div class="entrega-bloque" data-tope="150">
@@ -4979,7 +5039,20 @@ summary(modelo)
         <p style="margin:0;"><strong>La conclusión que escribió el analista.</strong>
           El análisis de varianza no alcanza significancia al 5 % ($F = 1.639$, $p = 0.216$). Dado el interés de la planta en identificar al mejor proveedor, se exploraron las comparaciones por pares con el procedimiento de Tukey. La mayor diferencia observada corresponde al par <strong>C–A</strong> (7.20 MPa a favor de C), que además presenta el valor p más bajo del conjunto (0.1505). Se concluye que el proveedor C entrega material más resistente que el A, y se recomienda concentrar las compras en C.</p>
       </div>
-
+      <div class="ejercicio-acciones">
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-I-2">
+            <i class="fas fa-key" aria-hidden="true"></i> Dictamen <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-I-2" hidden>
+        <p><strong>Veredicto: no defendible.</strong></p>
+        <p><strong>Fallo 1 — el paso.</strong> <strong>Buscar un ganador.</strong> Tras un F que no rechaza ($p = 0.216$), el informe busca de todos modos un ganador y se queda con la mayor de las diez diferencias. Usar Tukey no es el problema: controla el error de los diez pares con F significativo o sin él. El problema es presentar la mayor diferencia como un hallazgo. Entre cinco proveedores siempre hay una mayor, aunque todos entreguen el mismo material.</p>
+        <p><strong>Fallo 1 — qué había que hacer.</strong> Informar que <strong>no hay evidencia</strong> de diferencias entre proveedores. Si de verdad interesaba una comparación concreta, había que declararla <strong>antes</strong> de ver los datos, como contraste planificado.</p>
+        <p><strong>Fallo 2 — el paso.</strong> <strong>La lectura de su propia salida.</strong> El par C–A que declara diferente tiene intervalo $[-1.806,\ 16.205]$ y $p$ ajustado 0.1505. El intervalo <strong>contiene el cero</strong>: ni siquiera su propio Tukey sostiene lo que el informe afirma.</p>
+        <p><strong>Fallo 2 — qué había que hacer.</strong> Leer el intervalo antes de escribir la conclusión. Que un $p$ sea el menor del conjunto no lo hace pequeño: 0.1505 es el más bajo de diez y sigue sin ser significativo.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>Ver solo el primer fallo y dar el informe por despachado.</strong> Son dos y puntúan por separado. El segundo es más grave de lo que parece: no es un error de criterio sino de lectura, y aparece en la única tabla que el informe imprime.</li><li><strong>«El F no rechazó, pero la tendencia apunta a C».</strong> Es el mismo fallo con otras palabras. Una tendencia que no se declaró antes de ver los datos no es una hipótesis: es el máximo de una muestra.</li></ul>
+      </div>
       <div class="entrega" data-entrega="I-2">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · I-2</p>
         <div class="entrega-bloque" data-tope="150">
@@ -5050,7 +5123,19 @@ t.test(laminas$micrometro, laminas$optico)
         <p style="margin:0;"><strong>La conclusión que escribió el analista.</strong>
           Se compararon las lecturas de los dos métodos con una prueba t de dos muestras. La diferencia media es de 2.86 µm a favor del medidor óptico, pero el intervalo de confianza al 95 % —$[-8.71,\ 2.99]$— contiene el cero y la prueba no alcanza significancia ($t = -1.0149$, $gl = 21.51$, $p = 0.3214$). Se concluye que no hay evidencia de diferencia sistemática entre los dos métodos y que <strong>pueden usarse indistintamente</strong> en la línea de inspección.</p>
       </div>
-
+      <div class="ejercicio-acciones">
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-I-3">
+            <i class="fas fa-key" aria-hidden="true"></i> Dictamen <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-I-3" hidden>
+        <p><strong>Veredicto: no defendible.</strong></p>
+        <p><strong>Fallo 1 — el paso.</strong> <strong>La elección de la prueba.</strong> Las 12 láminas se midieron con los dos métodos, así que las observaciones van <strong>emparejadas</strong>. Al usar la t de dos muestras, la variabilidad entre láminas —que el pareo estaba diseñado para eliminar— se queda dentro del error. La correlación intra-par es 0.9201: casi toda la variabilidad que infla el error es compartida por los dos métodos y se cancelaría al restar.</p>
+        <p><strong>Fallo 1 — qué había que hacer.</strong> Rehacer el análisis con <code>paired = TRUE</code>, que es una t de una muestra sobre las 12 diferencias. La conclusión <strong>se invierte</strong>: $p$ pasa de 0.3214 a 0.0062, y el método óptico lee sistemáticamente más alto.</p>
+        <p><strong>Algo más que se puede señalar.</strong> «Pueden usarse indistintamente» tampoco se seguiría de esa prueba, aunque fuera la correcta: no rechazar no demuestra que los dos métodos midan igual. Verlo es acertado. El taller no lo cuenta como un fallo distinto, porque la conclusión cae entera con la prueba.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«El error está en usar Welch en vez de la t agrupada».</strong> Ese sería un detalle. El fallo es anterior y es de diseño: cualquier t de dos muestras, con o sin Welch, tira la estructura de pares.</li><li><strong>«No pasa nada, las dos pruebas dan lo mismo».</strong> Aquí no lo dan: 0.3214 frente a 0.0062, sobre el mismo dato. Es el contraste que hace este ítem: dos análisis del mismo conjunto con conclusiones contrarias.</li></ul>
+      </div>
       <div class="entrega" data-entrega="I-3">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · I-3</p>
         <div class="entrega-bloque" data-tope="150">
@@ -5137,7 +5222,18 @@ round(shapiro.test(residuals(ajuste2))$p.value, 4)
         <p style="margin:0;"><strong>La conclusión que escribió el analista.</strong>
           El análisis de varianza sobre las cuatro condiciones no alcanza significancia al 5 % ($F = 2.68$ con 3 y 20 gl, $p = 0.0745$). El diagnóstico de los residuos acusa un problema de normalidad (Shapiro–Wilk, $p = 0.0124$), aunque las varianzas se mantienen homogéneas (Levene, $p = 0.5952$); el gráfico lo explica: la observación 14 se aparta del resto de su grupo, con un residuo estudentizado de 3.15. Se elimina esa observación por ser un valor atípico y se reajusta el modelo: las condiciones difieren ($F = 6.242$, $p = 0.0039$) y el diagnóstico del modelo reajustado ya no acusa nada (Shapiro–Wilk, $p = 0.3124$). Se concluye que el catalizador afecta al rendimiento y se recomienda pasar a la comparación de medias.</p>
       </div>
-
+      <div class="ejercicio-acciones">
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-I-4">
+            <i class="fas fa-key" aria-hidden="true"></i> Dictamen <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-I-4" hidden>
+        <p><strong>Veredicto: no defendible.</strong></p>
+        <p><strong>Fallo 1 — el paso.</strong> <strong>El tratamiento del atípico.</strong> La observación 14 se eliminó <strong>por ser atípica</strong>, no por una causa identificada, y el informe no dice una palabra de dónde salió. Y el descarte <strong>cambia la conclusión</strong>: $p$ pasa de 0.0745 a 0.0039. Un descarte que no altera nada es irrelevante; este sostiene la conclusión entera sobre el dato que se borró.</p>
+        <p><strong>Fallo 1 — qué había que hacer.</strong> Investigar <strong>antes</strong> de decidir: error de registro, de medición, o una condición de corrida anómala. Sin causa identificada el dato se queda, y se informan <strong>los dos análisis</strong>, con y sin él, para que el lector vea de qué depende la conclusión.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«El descarte está justificado: el residuo estudentizado vale 3.15».</strong> Eso justifica <em>mirarlo</em>, no borrarlo. El tamaño del residuo dice que el punto no encaja en el modelo; no dice por qué, y es el porqué lo que decide si se descarta.</li><li><strong>«El diagnóstico final sale limpio, luego el análisis es correcto».</strong> Sale limpio precisamente porque se borró lo que no encajaba. Ese es el peligro del descarte sin investigar: deja un modelo que se ve perfecto. El Shapiro de 0.3124 no valida nada — mide lo que queda después de quitar la evidencia incómoda.</li><li><strong>Marcar un segundo fallo por el Shapiro de 0.0124.</strong> Falso positivo. El Levene de 0.5952 no acusa nada y la no normalidad es obra del propio punto: al quitarlo, Shapiro se recompone. El informe tiene un fallo, no dos.</li></ul>
+      </div>
       <div class="entrega" data-entrega="I-4">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · I-4</p>
         <div class="entrega-bloque" data-tope="150">
@@ -5217,7 +5313,20 @@ shapiro.test(residuals(m1))
         <p style="margin:0;"><strong>La conclusión que escribió el analista.</strong>
           Los residuos del modelo en la escala original muestran una dispersión que crece con la media, de modo que se aplicó la transformación $\sqrt{y}$ para estabilizarla. Sobre el modelo transformado, la prueba de Shapiro–Wilk rechaza la normalidad de los residuos ($p = 0.0391$). Al no sostenerse ese supuesto se descartó el análisis de varianza y se recurrió a la alternativa no paramétrica: la prueba de Kruskal–Wallis encuentra diferencias entre las cinco condiciones ($H = 27.58$ con 4 gl, $p = 1.52\times10^{-5}$). Se concluye que la concentración de impureza depende de la condición de proceso.</p>
       </div>
-
+      <div class="ejercicio-acciones">
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-I-5">
+            <i class="fas fa-key" aria-hidden="true"></i> Dictamen <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-I-5" hidden>
+        <p><strong>Veredicto: no defendible.</strong></p>
+        <p><strong>Fallo 1 — el paso.</strong> <strong>Elegir $\lambda$ a ojo y no verificar.</strong> Las desviaciones crecen con las medias con $\sigma \propto \mu^{1.026}$, lo que pide $\lambda \approx -0.026$: el <strong>logaritmo</strong>, no la raíz. Pero el fallo no es elegir mal — es <strong>no comprobarlo</strong>. Tras la raíz el megáfono <strong>sigue ahí</strong>, y un solo gráfico de residuos lo habría dicho. El informe no vuelve a dibujarlo.</p>
+        <p><strong>Fallo 1 — qué había que hacer.</strong> Estimar $\lambda$ con Box–Cox —su intervalo es $[-0.30,\ 0.19]$, que <strong>contiene el 0 y excluye el 0.5</strong>— y transformar con logaritmo. Y después <strong>volver a diagnosticar</strong>, que es el paso que este informe se saltó.</p>
+        <p><strong>Fallo 2 — el paso.</strong> <strong>Diagnosticar el supuesto equivocado y aplicar el remedio equivocado.</strong> Lo que fallaba era la <strong>homocedasticidad</strong>, no la normalidad. El Shapiro de 0.0391 sobre los residuos de la raíz es un síntoma de la varianza mal estabilizada, y se leyó como la enfermedad. Y Kruskal–Wallis <strong>tampoco arregla varianzas desiguales</strong>: compara distribuciones y sigue suponiendo dispersión comparable.</p>
+        <p><strong>Fallo 2 — qué había que hacer.</strong> Hacer el ANOVA sobre $\log y$ —donde la correlación entre $|\text{residuo}|$ y valor ajustado, que mide el megáfono, cae a 0.0387 y Shapiro sube a 0.9211— y traducir las conclusiones a la escala original. Cambiar de prueba para eludir un supuesto que no era el que fallaba no arregla nada: lo esconde.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«Las dos vías concluyen lo mismo, luego da igual».</strong> Concluyen lo mismo, y aun así el análisis es indefendible. Lo que se refuta aquí no es la conclusión: es la <strong>justificación</strong>. Un resultado correcto sostenido por un razonamiento roto no es defendible, porque la próxima vez el mismo razonamiento dará el resultado equivocado.</li><li><strong>Ver solo el primero de los dos fallos.</strong> Es media respuesta y así puntúa. El segundo es el que más se repite en la práctica: huir a la no paramétrica en cuanto un contraste de normalidad rechaza.</li><li><strong>«Debió usar Welch» o «debió quitar el grupo T5».</strong> Ninguna de las dos toca el problema. La varianza crece con la media en los cinco grupos; no hay un grupo culpable, hay una escala equivocada.</li></ul>
+      </div>
       <div class="entrega" data-entrega="I-5">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · I-5</p>
         <div class="entrega-bloque" data-tope="150">
@@ -5298,7 +5407,19 @@ round(c(shapiro_p = shapiro.test(mortero$residuo)$p.value,
         <p style="margin:0;"><strong>La conclusión que escribió el analista.</strong>
           Las tres dosificaciones no rinden lo mismo: el análisis de varianza rechaza la igualdad de medias ($F = 11.8$ con 2 y 20 gl, $p = 0.000412$). Ni el contraste de Shapiro–Wilk sobre los residuos ($p = 0.7348$) ni el de Levene sobre las varianzas de grupo ($p = 0.6586$) dan motivo para dudar del modelo. Los intervalos simultáneos de Tukey separan a <strong>C</strong> de <strong>A</strong> (11.26 MPa, $p = 0.0003$); las diferencias B–A (6.07 MPa) y C–B (5.19 MPa) no alcanzan significancia y sus intervalos cruzan el cero. Se recomienda especificar la dosificación C.</p>
       </div>
-
+      <div class="ejercicio-acciones">
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-I-6">
+            <i class="fas fa-key" aria-hidden="true"></i> Dictamen <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-I-6" hidden>
+        <p><strong>Veredicto: defendible.</strong></p>
+        <p><strong>Por qué cada paso era el adecuado.</strong></p>
+        <ul><li>El DCA <strong>no exige balance</strong>. El balance da robustez frente a la heterogeneidad de varianzas y maximiza la potencia, pero no es un supuesto del modelo: nada en el ANOVA de un factor lo requiere.</li><li>Con $n$ desiguales <code>TukeyHSD</code> aplica <strong>Tukey–Kramer</strong>, que es la extensión correcta. Por eso los tres intervalos tienen anchos distintos —12.756, 11.7605 y 13.071—: cada uno usa los dos $n$ de su par. Eso es la respuesta correcta, no un síntoma.</li><li>El diagnóstico no acusa nada: Shapiro 0.7348 y Levene 0.6586.</li></ul>
+        <p><strong>El cebo, y por qué no es un fallo.</strong> El desbalance. Quien aprendió «desbalanceado = problema» dictaminará fallo. Lo que <strong>sí</strong> habría que vigilar es que la pérdida de probetas no dependa del tratamiento — si se hubieran perdido las más débiles, el desbalance vendría con un sesgo—. El contexto lo descarta: se volcó una bandeja en la que las probetas iban mezcladas. <strong>Ese</strong> es el punto que importa, y señalarlo es la respuesta completa.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«Está desbalanceado, hay que rehacerlo balanceado».</strong> Es el cebo, y es un falso positivo. No se puede rehacer un experimento porque se rompieron unas probetas, y no hace falta: el análisis es válido.</li><li><strong>«Con n desiguales Tukey no vale».</strong> Tukey–Kramer sí vale, y es lo que <code>TukeyHSD</code> calcula solo. Los anchos distintos son la prueba de que lo hizo.</li><li><strong>Dar el informe por bueno sin mencionar la causa de la pérdida.</strong> Se acierta el veredicto por el motivo equivocado. Que el desbalance sea inofensivo <em>depende</em> de que su causa sea ajena al tratamiento; sin esa condición el mismo análisis no sería defendible.</li></ul>
+      </div>
       <div class="entrega" data-entrega="I-6">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · I-6</p>
         <div class="entrega-bloque" data-tope="150">
@@ -5390,9 +5511,21 @@ summary(aov(dureza ~ temperatura, data = revenido))
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-S-1">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-S-1">
+            <i class="fas fa-key" aria-hidden="true"></i> Solución <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-S-1" hidden>
         <p style="margin:0;">Pregúntate <strong>a qué se le asignó la temperatura</strong>. No a las 30 lecturas: la temperatura se fijó tres veces, no treinta. Y una vez identificado eso, cuenta cuántas veces se aplicó cada tratamiento de forma independiente y mete ese número en $gl_E = a(n-1)$.</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-S-1" hidden>
+        <p><strong>La unidad experimental es…</strong> El <strong>horno</strong>, no la probeta. La temperatura se le asigna al horno: es lo más pequeño a lo que se le aplica un tratamiento completo de forma independiente.</p>
+        <p><strong>Réplicas verdaderas por tratamiento</strong> <strong>1</strong> por tratamiento. Hay tres hornos y tres temperaturas: cada tratamiento se aplicó una sola vez.</p>
+        <p><strong>Grados de libertad del error, los correctos</strong> <strong>0</strong>. Con $gl_E = a(n-1) = 3(1-1) = 0$ no hay error experimental estimable, y sin denominador no hay $F$. Los 27 gl del analista son las 30 lecturas menos los 3 grupos: cuentan mediciones, no réplicas.</p>
+        <p><strong>Por qué las 10 probetas son repetición y no replicación</strong> Las diez probetas son <strong>repetición</strong> de la medida sobre la misma unidad tratada: miden la precisión del instrumento y la homogeneidad dentro del horno. La <strong>replicación</strong> mide la variabilidad entre unidades que recibieron el mismo tratamiento por separado, y esa aquí no se observó ni una vez. El efecto de la temperatura está <strong>confundido</strong> con el del horno: no hay forma de separarlos.</p>
+        <p><strong>Rediseño con el mismo presupuesto de 30 mediciones</strong> Con las mismas 30 mediciones: <strong>nueve hornadas</strong>, tres por temperatura, sorteadas. <strong>No hacen falta nueve hornos</strong>: son los mismos tres, corridos tres veces cada uno y volviendo a sortear la temperatura en cada corrida, porque lo que se replica es la <strong>aplicación del tratamiento</strong> y no el equipo. Con 4, 3 y 3 probetas en las tres hornadas de cada temperatura salen 10 mediciones por temperatura y las 30 del presupuesto. Se ganan <strong>6 gl de error</strong> —$gl_E = a(n-1) = 3(3-1)$— y réplicas verdaderas: se cambia precisión dentro de la unidad, que no hacía falta, por información entre unidades, que era la que faltaba.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>«La unidad experimental es la probeta».</strong> A la probeta no se le asignó nada: llegó al horno que ya estaba a su temperatura. La unidad es aquello a lo que se aplica el tratamiento de forma independiente, y eso aquí ocurrió tres veces.</li><li><strong>«Hay 27 gl, pero hay que corregirlos».</strong> No es una corrección: son 0. No hay nada que corregir porque no hay error experimental que estimar. El $F$ de 39.65 no es grande — es que su denominador mide otra cosa.</li><li><strong>«Se arregla con un modelo de efectos aleatorios para el horno».</strong> Con un solo horno por temperatura no hay grados de libertad para ese efecto. El modelo no puede recuperar información que el diseño no tomó.</li></ul>
       </div>
       <div class="entrega" data-entrega="S-1">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · S-1</p>
@@ -5432,9 +5565,22 @@ summary(aov(dureza ~ temperatura, data = revenido))
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-S-2">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-S-2">
+            <i class="fas fa-key" aria-hidden="true"></i> Solución <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-S-2" hidden>
         <p style="margin:0;">Dos avisos. El paso 5 se decide <strong>ahora</strong>, no cuando el diagnóstico salga mal: un plan que no dice qué hará si un supuesto falla deja esa decisión en manos de los datos, que es como se acaba eligiendo el análisis que da el resultado que gusta. Y para el paso 6, cuenta cuántas comparaciones te interesan <strong>de verdad</strong>, y compara ese número con el de todos los pares posibles.</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-S-2" hidden>
+        <p><strong>1 · Factor, niveles y respuesta</strong> Un factor —el <strong>aditivo</strong>— con <strong>cuatro niveles</strong>: control, A, B y C. La respuesta es el rendimiento de la corrida, en porcentaje.</p>
+        <p><strong>2 · La unidad experimental</strong> La <strong>corrida</strong>: cada corrida recibe un tratamiento completo. No el lote de materia prima ni el turno — la corrida, que es lo que se asigna al azar.</p>
+        <p><strong>3 · Cómo se aleatoriza</strong> Se sortea el orden de las 24 corridas: <code>set.seed(202); sample(rep(c("control","A","B","C"), each = n))</code>. La semilla se declara para que el plan sea reproducible y auditable.</p>
+        <p><strong>4 · Cuántas réplicas, y por qué</strong> <strong>6 por tratamiento</strong>, 24 corridas en total. Sale de la potencia: con las medias esperadas y $\sigma = 4.5$, alcanzar 0.80 exige $n = 5.979$, que se redondea al alza. Con 6 la potencia real es 0.8019.</p>
+        <p><strong>5 · Qué análisis se hará, y qué si un supuesto falla</strong> ANOVA de un factor, y el <strong>diagnóstico de residuos antes de interpretar</strong>. Y decidido <strong>ahora</strong>: si aparece el megáfono, estimar $\lambda$ con Box–Cox, reanalizar en la escala transformada y <strong>volver a diagnosticar</strong>. Es literalmente el plan que a I-5 le faltó.</p>
+        <p><strong>6 · ¿Tukey o Dunnett?</strong> <strong>Dunnett.</strong> Hay un control y solo interesan las <strong>3</strong> comparaciones contra él, no los 6 pares. Dunnett gasta el $\alpha$ en 3 comparaciones en vez de 6, así que sus intervalos son más estrechos: más potencia para la pregunta que sí importa. Se pierde poder decir algo sobre A frente a B, que no era la pregunta.</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>Calcular el tamaño de muestra y dejar la unidad experimental sin nombrar.</strong> Se califica la coherencia del plan. Un $n$ impecable sobre una unidad mal identificada está contando la cosa equivocada, y es exactamente el fallo de S-1 con mejor aritmética.</li><li><strong>Elegir Tukey «porque es el que controla el FWER».</strong> Dunnett también lo controla, sobre el conjunto que interesa. Tukey reparte el $\alpha$ entre 6 comparaciones de las que 3 no se van a usar, y eso se paga en intervalos más anchos.</li><li><strong>Dejar el paso 5 en «se comprobarán los supuestos».</strong> Eso no es un plan: es un propósito. Un plan dice qué se hará <em>si</em> fallan, y decidirlo después de ver el diagnóstico es como se acaba eligiendo el análisis que da el resultado que gusta.</li><li><strong>Aleatorizar «asignando al azar cada tratamiento» sin fijar semilla.</strong> El plan tiene que ser reproducible: sin semilla nadie puede comprobar que el orden ejecutado fue el sorteado, y la aleatorización deja de ser auditable.</li></ul>
       </div>
       <div class="entrega" data-entrega="S-2">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · S-2</p>
@@ -5532,9 +5678,25 @@ round(tapply(turnos$productivas, turnos$turno, mean), 3)
           <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="pista-IA-1">
             <i class="fas fa-lightbulb" aria-hidden="true"></i> Pista <i class="fas fa-chevron-down" aria-hidden="true"></i>
           </button>
+          <button type="button" class="ejercicio-boton" aria-expanded="false" aria-controls="dic-IA-1">
+            <i class="fas fa-key" aria-hidden="true"></i> Los tres fallos <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
       </div>
       <div class="ejercicio-panel pista" id="pista-IA-1" hidden>
         <p style="margin:0;">Los tres están en párrafos distintos y ninguno es un error de cálculo: <strong>toda cifra del texto es la que R imprime</strong>, y puedes comprobarlo con el bloque de arriba. Busca en tres sitios: qué dice el texto que <em>significa</em> el valor p; a qué objeto le exige la normalidad y con qué la justifica; y qué tipo de afirmación permite un dato que nadie aleatorizó.</p>
+      </div>
+      <div class="ejercicio-panel solucion" id="dic-IA-1" hidden>
+        <p><strong>F-a — párrafo 3.</strong> «Este valor p es la probabilidad de que la hipótesis nula —la igualdad de las tres medias— sea cierta»</p>
+        <p><strong>Por qué está mal.</strong> El valor $p$ es la probabilidad de observar un estadístico al menos tan extremo como el obtenido <strong>si $H_0$ fuera cierta</strong>. No es $P(H_0 \mid \text{datos})$: no le asigna probabilidad a la hipótesis. La diferencia no es de matiz — invierte el condicionamiento.</p>
+        <p><strong>Reescritura.</strong> «Un valor p de 0.0014 significa que, si las tres medias fueran iguales, un $F$ tan grande como el observado aparecería con probabilidad 0.0014. Por eso se rechaza la igualdad de medias al nivel de 0.05.»</p>
+        <p><strong>F-b — párrafo 2.</strong> «el más importante de ellos es el de normalidad, que exige que los datos de la variable respuesta sigan una distribución normal»</p>
+        <p><strong>Por qué está mal.</strong> Dos errores en una frase. El supuesto recae sobre los <strong>errores</strong> y se comprueba sobre los <strong>residuos</strong> después de ajustar, no sobre los datos crudos —que en un DCA con medias distintas no tienen por qué ser normales ni aunque el modelo sea perfecto—. Y no es el más importante: lo que de verdad compromete al $F$ es la <strong>heterogeneidad de varianzas</strong>. El párrafo remata invocando el teorema central del límite para saltarse el supuesto «porque n es grande»; con 8 observaciones por turno el TLC no es un salvoconducto, y de todos modos habla de la distribución de las medias, no de la de los residuos que hay que diagnosticar.</p>
+        <p><strong>Reescritura.</strong> «Antes de interpretar el modelo hay que diagnosticarlo sobre los residuos: normalidad con un gráfico de probabilidad normal, y sobre todo homogeneidad de varianzas, que es el supuesto cuyo incumplimiento más afecta al contraste. Con 8 observaciones por grupo no cabe apelar al teorema central del límite para omitir esa comprobación.»</p>
+        <p><strong>F-c — párrafo 6.</strong> «los resultados muestran que el turno causa diferencias en la productividad»</p>
+        <p><strong>Por qué está mal.</strong> Los datos son <strong>observacionales</strong>: nadie asignó los turnos al azar. El turno está <strong>confundido</strong> con todo lo que varía con él —operarios, temperatura, mantenimiento, lote de materia prima—, y ninguna de esas variables se controló. Sin asignación aleatoria se puede afirmar <strong>asociación</strong>, no causa. La recomendación que sigue —trasladar «las condiciones del tercer turno»— hereda el error: no se sabe cuáles son esas condiciones ni si son ellas las que producen la diferencia.</p>
+        <p><strong>Reescritura.</strong> «Los datos muestran una asociación entre el turno y la productividad. Al tratarse de registros observacionales, el turno está confundido con otras variables que cambian con él, de modo que no puede atribuírsele la diferencia. Para establecer causa haría falta un experimento con asignación aleatoria.»</p>
+        <p><strong>Errores típicos.</strong> Lo que se espera que salga mal, y por qué:</p>
+        <ul style="margin-bottom:0;"><li><strong>Buscar los fallos recalculando.</strong> Es lo que <strong>no</strong> sirve aquí, y está puesto a propósito: las cifras del texto son las que R imprime. Lo que está mal es lo que dice que significan, y eso no se comprueba ejecutando código.</li><li><strong>Señalar el párrafo 4 o el 5 como fallo.</strong> Falso positivo. Los dos son correctos: el 4 dice bien que el $F$ global no identifica pares y que hace falta un procedimiento con control del FWER, y el 5 separa bien la significancia estadística de la relevancia práctica.</li><li><strong>Localizar los tres y no reescribirlos.</strong> La reescritura es lo que se califica. Detectar sin poder corregir no demuestra dominio: demuestra que se reconoce la etiqueta del error.</li></ul>
       </div>
       <div class="entrega" data-entrega="IA-1">
         <p class="entrega-titulo"><i class="fas fa-pen-nib" aria-hidden="true"></i> Tu respuesta · IA-1</p>
@@ -5682,6 +5844,137 @@ round(tapply(turnos$productivas, turnos$turno, mean), 3)
           se queda sin objeto. Si no escribiste nada, no hay nada que defender.</p>
       </div>
 
+      <h3>El banco de contrafácticos</h3>
+      <p>Las veinte preguntas del tramo 2, con su respuesta. Durante el taller no se
+        publicaron: de aquí salía la que se sorteaba en el oral. Cada una se calculó
+        <strong>volviendo a correr</strong> el análisis con el cambio que propone la pregunta. Intenta
+        contestarla antes de leer «Lo que sale».</p>
+      <h4>I-1</h4>
+      <div class="definition">
+        <p><strong>CF-I1-1.</strong> Supón que Levene hubiera dado un p por debajo de 0.05. ¿Qué cambia en tu dictamen?</p>
+        <p><strong>Qué se cambia.</strong> Se multiplica por 8 la dispersión del grupo D alrededor de SU media, sin mover ninguna media de grupo: el efecto de tratamiento es idéntico y solo cambia la homogeneidad.</p>
+        <p><strong>Lo que sale.</strong> valor p de Levene: <strong>0.026101</strong>; F: <strong>4.4662</strong>; valor p: <strong>0.01844</strong>; CM del error: <strong>69.7866</strong>; veredicto: <strong>deja de ser defendible tal cual</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que el informe no es limpio por lo que hizo sino por lo que le salió. Con Levene rechazando, el mismo procedimiento —ANOVA y Tukey sobre la escala original— ya no vale, y hay que actuar sobre la heterocedasticidad antes de comparar medias.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I1-2.</strong> ¿Y si hubiera usado la LSD de Fisher en vez de Tukey? ¿Habría cambiado alguna conclusión?</p>
+        <p><strong>Qué se cambia.</strong> Se recalculan los seis intervalos por pares con el cuantil de la t en vez del del rango estudentizado, sobre los MISMOS datos.</p>
+        <p><strong>Lo que sale.</strong> pares que separa Tukey: <strong>5</strong>; pares que separa la LSD: <strong>5</strong>; ancho de los intervalos de Tukey: <strong>14.1718</strong>; ancho de los intervalos de la LSD: <strong>10.5007</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que AQUÍ no cambia ninguna conclusión —los dos declaran los mismos pares—, y que eso es suerte del conjunto de datos y no una garantía: los intervalos de la LSD son visiblemente más estrechos, y con las diferencias un poco más pequeñas habría declarado alguna que Tukey no. La LSD controla el error POR COMPARACIÓN, no el de la familia, y esa diferencia se paga cuando se paga.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I1-3.</strong> Si en vez de 5 probetas por formulación hubiera habido 3, ¿seguiría pudiendo recomendar D?</p>
+        <p><strong>Qué se cambia.</strong> Se rehace el análisis con las tres primeras probetas de cada formulación, en el orden en que se registraron.</p>
+        <p><strong>Lo que sale.</strong> F: <strong>22.5545</strong>; valor p: <strong>0.000294</strong>; gl del error: <strong>8</strong>; pares que se separan: <strong>4</strong>; pares que se separaban con 5 por grupo: <strong>5</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que la conclusión depende de la POTENCIA y no solo del efecto. El efecto es el mismo; con menos réplicas el error estándar sube y parte de las diferencias dejan de distinguirse del cero.</p>
+      </div>
+      <h4>I-2</h4>
+      <div class="definition">
+        <p><strong>CF-I2-1.</strong> ¿Y si el F global SÍ hubiera rechazado, con un p por debajo de 0.05? ¿Entonces valdría salir a comparar pares?</p>
+        <p><strong>Qué se cambia.</strong> Se suben 4.0 MPa las cuatro probetas del proveedor C y se rehace todo: ANOVA y Tukey.</p>
+        <p><strong>Lo que sale.</strong> valor p del F: <strong>0.019439</strong>; F: <strong>4.0914</strong>; extremo inferior del intervalo de C−A: <strong>2.1941</strong>; extremo superior del intervalo de C−A: <strong>20.2054</strong>; valor p ajustado de C−A: <strong>0.011869</strong>; ¿el intervalo de C−A contiene el cero?: <strong>no</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que entonces sí se podría decir que C resiste más que A, pero no porque el F haya rechazado: porque el intervalo de C-A ya no contiene el cero. Tukey controla el error de los diez pares con F significativo o sin él, así que lo que manda es ese intervalo, y es justo lo que el informe no leyó.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I2-2.</strong> ¿Y si el interés por C frente a A se hubiera declarado ANTES de tomar los datos?</p>
+        <p><strong>Qué se cambia.</strong> Se calcula el contraste planificado C-A con el MS_E del modelo completo y sus gl del error, sin ajuste por multiplicidad porque la comparación es UNA y estaba declarada.</p>
+        <p><strong>Lo que sale.</strong> estadístico t: <strong>2.4687</strong>; grados de libertad: <strong>15</strong>; valor p: <strong>0.026066</strong>; valor p ajustado de Tukey: <strong>0.150548</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que el problema nunca fue el cálculo sino CUÁNDO se decidió mirar. La misma diferencia, declarada de antemano, se contrasta sin penalización por multiplicidad; encontrada después de ver los datos, no.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I2-3.</strong> ¿Cuántas probetas por proveedor harían falta para detectar una diferencia como la observada?</p>
+        <p><strong>Qué se cambia.</strong> Cálculo de potencia con las medias observadas y el MS_E del propio experimento, para una potencia de 0.80.</p>
+        <p><strong>Lo que sale.</strong> n que da la cuenta, sin redondear: <strong>8.288</strong>; probetas por proveedor que se usaron: <strong>4</strong>; probetas por proveedor que harían falta: <strong>9</strong>; corridas en total: <strong>45</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que 'no significativo' no es 'no hay diferencia': para detectar una diferencia así harían falta más del doble de probetas. La cuenta sirve para planear el SIGUIENTE experimento, no para juzgar éste —la potencia calculada con las medias observadas repite el valor p—, y mejor aún con la diferencia que a la planta le importe. La respuesta al F no significativo no era pescar pares: era decir esto.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I2-4.</strong> El analista dice: «pero C SÍ es mejor que A, lo dicen las medias». ¿Qué le respondes?</p>
+        <p><strong>Qué se cambia.</strong> Se comparan las dos cifras que ya están calculadas: la diferencia observada y la anchura de su intervalo simultáneo.</p>
+        <p><strong>Lo que sale.</strong> diferencia de medias: <strong>7.1997</strong>; extremo inferior del intervalo de Tukey: <strong>-1.8059</strong>; extremo superior del intervalo de Tukey: <strong>16.2054</strong>; CM del error: <strong>17.011</strong>; gl del error: <strong>15</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que la diferencia observada es compatible con cero y con el doble de sí misma. Una estimación sin su incertidumbre no es evidencia; el intervalo es la respuesta, y está impreso en su propia salida.</p>
+      </div>
+      <h4>I-3</h4>
+      <div class="definition">
+        <p><strong>CF-I3-1.</strong> ¿Y si las 12 láminas NO hubieran sido las mismas, sino 24 láminas distintas?</p>
+        <p><strong>Qué se cambia.</strong> No hace falta recalcular nada: el análisis que el informe publica ES el de muestras independientes. Lo que cambia es que pasaría a ser el correcto.</p>
+        <p><strong>Lo que sale.</strong> valor p de la t de dos muestras: <strong>0.321435</strong>; grados de libertad: <strong>21.5098</strong>; veredicto: <strong>la prueba sería la correcta</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que el fallo no está en la aritmética sino en el ENCAJE entre el diseño y la prueba. La misma salida de R, con otro diseño detrás, sería la prueba correcta. La frase final no: no rechazar no permite decir que los dos métodos «pueden usarse indistintamente».</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I3-2.</strong> ¿Y si el micrómetro y el óptico no se hubieran correlacionado dentro de cada lámina?</p>
+        <p><strong>Qué se cambia.</strong> Se reordenan las 12 lecturas del óptico para romper la correspondencia lámina a lámina. Los dos conjuntos de números son LOS MISMOS, así que la t independiente no se mueve; solo se destruye el emparejamiento.</p>
+        <p><strong>Lo que sale.</strong> correlación entre las parejas rotas: <strong>-0.3006</strong>; valor p de la t pareada con las parejas rotas: <strong>0.391949</strong>; valor p de la t pareada con las parejas de verdad: <strong>0.006204</strong>; valor p de la t de dos muestras: <strong>0.321435</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> De dónde sale la ganancia del pareado: NO de emparejar, sino de que lo emparejado se parezca. Con correlación alta el pareo elimina la variabilidad entre láminas; con correlación nula no elimina nada y además gasta gl.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I3-3.</strong> ¿Y si no quisiera suponer normalidad? ¿Con Wilcoxon pareado sale lo mismo?</p>
+        <p><strong>Qué se cambia.</strong> Se corre la prueba de rangos con signo de Wilcoxon sobre las mismas 12 diferencias.</p>
+        <p><strong>Lo que sale.</strong> V de Wilcoxon: <strong>5</strong>; valor p: <strong>0.004883</strong>; valor p de la t pareada: <strong>0.006204</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que la elección que importaba era PAREADO frente a independiente, no paramétrico frente a no paramétrico. Respetando el diseño, las dos vías concluyen lo mismo; ignorándolo, ninguna lo salva.</p>
+      </div>
+      <h4>I-4</h4>
+      <div class="definition">
+        <p><strong>CF-I4-1.</strong> Supón que el operario documenta que la observación 14 se registró en el turno equivocado. ¿Cambia tu dictamen?</p>
+        <p><strong>Qué se cambia.</strong> No cambia ninguna cifra: el análisis sin el dato ya está calculado. Lo que cambia es que el descarte pasa a tener una causa identificada.</p>
+        <p><strong>Lo que sale.</strong> valor p con el dato: <strong>0.074527</strong>; valor p sin el dato: <strong>0.00394</strong>; veredicto: <strong>defendible SI se documenta la causa y se informan los dos análisis</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que lo indefendible nunca fue descartar: fue descartar POR EL VALOR y no informarlo. Con causa documentada el mismo descarte es correcto —y aun así hay que publicar los dos análisis, porque el lector tiene derecho a ver de qué depende la conclusión.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I4-2.</strong> ¿Y si el atípico hubiera caído en T4, el grupo de media más alta, en vez de en T3?</p>
+        <p><strong>Qué se cambia.</strong> Se planta el MISMO desplazamiento sobre una observación de T4 y se rehace el análisis con y sin ella.</p>
+        <p><strong>Lo que sale.</strong> valor p con el dato: <strong>0.004277</strong>; valor p sin el dato: <strong>0.006645</strong>; ¿cambia la conclusión?: <strong>no</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que el efecto de un atípico depende de DÓNDE cae. En el grupo de media más alta refuerza la separación en vez de taparla: el ANOVA rechaza CON el dato y sigue rechazando sin él, así que el descarte no cambiaría la conclusión y sería irrelevante en vez de decisivo. La regla no cambia —se investiga antes de decidir—, pero lo que estaba en juego, sí.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I4-3.</strong> ¿Y si la observación 14 se hubiera salido solo la mitad de lo que se sale?</p>
+        <p><strong>Qué se cambia.</strong> Se planta un desplazamiento de 8 en vez de 17 sobre la misma observación, y se rehace el análisis con y sin ella.</p>
+        <p><strong>Lo que sale.</strong> desplazamiento: <strong>8</strong>; valor p con el dato: <strong>0.011386</strong>; valor p sin el dato: <strong>0.00394</strong>; ¿cambia la conclusión?: <strong>no</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que la gravedad del descarte se mide por lo que CAMBIA. Un borrado que deja la conclusión donde estaba es irrelevante; el del informe la da la vuelta, y por eso es el dato que sostiene todo el resultado.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I4-4.</strong> ¿Cómo sabes que la 14 es el único punto problemático y no hay más?</p>
+        <p><strong>Qué se cambia.</strong> Se ordenan los residuos estudentizados de las 24 observaciones y se mira el mayor después del de la observación 14.</p>
+        <p><strong>Lo que sale.</strong> mayor residuo, en valor absoluto: <strong>3.15</strong>; segundo mayor: <strong>1.609</strong>; cuántos pasan de 2: <strong>1</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que 'atípico' no es una etiqueta que se reparta a ojo: es una distancia, y hay que mirarla en TODOS los puntos antes de señalar uno. Aquí solo uno destaca, y aun así la regla se sostiene: se investiga, no se borra.</p>
+      </div>
+      <h4>I-5</h4>
+      <div class="definition">
+        <p><strong>CF-I5-1.</strong> ¿Y si la dispersión hubiera crecido con la RAÍZ de la media en vez de con la media?</p>
+        <p><strong>Qué se cambia.</strong> Se regenera el escenario con sigma proporcional a mu^0.5 (semilla 628), manteniendo las cinco medias objetivo, y se vuelve a estimar alpha y el perfil de Box-Cox.</p>
+        <p><strong>Lo que sale.</strong> pendiente estimada (α): <strong>0.499</strong>; λ que le corresponde (1 − α): <strong>0.501</strong>; λ de Box–Cox: <strong>0.51</strong>; extremo inferior del intervalo al 95 %: <strong>0.19</strong>; extremo superior del intervalo al 95 %: <strong>0.84</strong>; ¿el intervalo contiene 0.5?: <strong>sí</strong>; veredicto: <strong>la raíz habría sido la transformación correcta</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que el fallo del informe no fue elegir la raíz: fue elegirla SIN ESTIMAR alpha y no volver a comprobarlo. Con otra relación sigma-mu, la misma raíz es la respuesta buena. El remedio depende del exponente, y el exponente se estima.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I5-2.</strong> Si hubiera corrido Kruskal-Wallis sobre log(y) en vez de sobre y, ¿qué habría salido?</p>
+        <p><strong>Qué se cambia.</strong> Se corre la misma prueba sobre los datos transformados con logaritmo.</p>
+        <p><strong>Lo que sale.</strong> H con la respuesta original: <strong>27.5785</strong>; H con el logaritmo: <strong>27.5785</strong>; valor p del informe: <strong>0.0000152</strong>; valor p con el logaritmo: <strong>0.0000152</strong>; ¿son idénticos?: <strong>sí</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Exactamente lo mismo: Kruskal-Wallis trabaja con RANGOS, y una transformación monótona no los altera. Es la prueba de que huir a la no paramétrica no arreglaba nada de lo que estaba mal — el problema era la escala, y a KW la escala le da igual.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I5-3.</strong> ¿Y si hubiera aplicado el logaritmo desde el principio? ¿Qué habría informado?</p>
+        <p><strong>Qué se cambia.</strong> Se ajusta el ANOVA sobre log(y) y se diagnostica: es la vía correcta, calculada entera.</p>
+        <p><strong>Lo que sale.</strong> F: <strong>183.7727</strong>; valor p: <strong>3.8×10<sup>−18</sup></strong>; correlación entre |residuo| y valor ajustado, con el logaritmo: <strong>0.0387</strong>; valor p de Shapiro–Wilk: <strong>0.9211</strong>; la misma correlación tras la raíz del informe: <strong>0.5303</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que la vía correcta no solo concluye lo mismo: además deja el diagnóstico limpio. El megáfono cae y Shapiro sube. Eso es lo que el informe tenía que haber comprobado y no comprobó.</p>
+      </div>
+      <h4>I-6</h4>
+      <div class="definition">
+        <p><strong>CF-I6-1.</strong> ¿Y si las probetas que se perdieron hubieran sido las más débiles de cada dosificación?</p>
+        <p><strong>Qué se cambia.</strong> Se conservan las 6 probetas más resistentes de cada grupo —como si las débiles se hubieran roto antes del ensayo— y se rehace el análisis.</p>
+        <p><strong>Lo que sale.</strong> medias del informe (A, B, C): <strong>31 · 37.074 · 42.264</strong>; medias en este escenario (A, B, C): <strong>33.011 · 37.074 · 45.026</strong>; F: <strong>18.1764</strong>; valor p: <strong>0.0000981</strong>; CM del error del informe: <strong>22.879</strong>; CM del error en este escenario: <strong>12.3296</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Aquí está LO QUE DE VERDAD IMPORTA del informe. El desbalance no invalida nada; lo que invalidaría es que la pérdida dependiera de la respuesta. Las medias de A y C suben —la de B no cambia, porque solo tenía 6— y la variabilidad dentro de los grupos se encoge: el experimento estaría midiendo la selección, no la dosificación.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I6-2.</strong> ¿Y si el diseño hubiera sido balanceado, con 6 probetas en las tres dosificaciones?</p>
+        <p><strong>Qué se cambia.</strong> Se toman las 6 primeras probetas de cada grupo, en el orden en que se registraron, y se rehacen ANOVA y Tukey.</p>
+        <p><strong>Lo que sale.</strong> anchos de los tres intervalos, balanceado: <strong>14.1027 · 14.1027 · 14.1027</strong>; anchos en el informe: <strong>12.756 · 11.7605 · 13.071</strong>; ¿los tres son iguales?: <strong>sí</strong>; F: <strong>10.783</strong>; valor p: <strong>0.001252</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que los tres anchos distintos del informe NO eran un síntoma: eran Tukey-Kramer haciendo su trabajo. Con los n iguales los tres intervalos salen del mismo ancho, y con n desiguales cada par usa los suyos.</p>
+      </div>
+      <div class="definition">
+        <p><strong>CF-I6-3.</strong> ¿Y si de la dosificación B solo hubieran sobrevivido 2 probetas? ¿Seguiría valiendo el análisis?</p>
+        <p><strong>Qué se cambia.</strong> Se rehace el análisis conservando solo las 2 primeras probetas de B y todas las de A y C.</p>
+        <p><strong>Lo que sale.</strong> probetas por grupo (A, B, C): <strong>9 · 2 · 8</strong>; anchos de los tres intervalos: <strong>19.6053 · 12.1863 · 19.8268</strong>; anchos en el informe: <strong>12.756 · 11.7605 · 13.071</strong>; F: <strong>11.3801</strong>; valor p: <strong>0.000843</strong>; pares que se separan: <strong>1</strong>.</p>
+        <p style="margin:0;"><strong>Qué revela.</strong> Que sigue siendo VÁLIDO y es mucho menos útil. El desbalance no rompe el modelo, pero la precisión se paga donde falta información: los intervalos que involucran a B se ensanchan. Antes tampoco separaban a B de nadie, y ahora les falta mucho más.</p>
+      </div>
     </div>
   </template>
 
@@ -5692,7 +5985,7 @@ round(tapply(turnos$productivas, turnos$turno, mean), 3)
     // TALLER 1 DEL CORTE I. Ensamblado por ensamblado/ensambla_taller1.py
     // desde plantilla/plantilla-capitulo.html. NO SE EDITA A MANO: el
     // contenido vive en taller1/*.js y el ensamblador lo vuelve a
-    // renderizar. Este archivo es el ESTADO 1 de la decisión D5.
+    // renderizar. Este archivo es el ESTADO 2 de la decisión D5.
     //
     // Al añadir un componente nuevo a un capítulo, añádelo también aquí
     // en la misma sesión: esta plantilla ya se quedó atrás una vez.

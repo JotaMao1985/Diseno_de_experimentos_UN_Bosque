@@ -35,8 +35,8 @@ Fuera del cronograma y no evaluables.
 
 ## Talleres y proyecto aplicado
 
-- [Taller 1 · Corte I · Peritaje de análisis](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/taller-1-corte-i.html)
-- [Taller 2 · Corte II · Peritaje de diseños](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/taller-2-corte-ii.html)
+- [Taller 1 · Corte I · Peritaje de análisis (con dictámenes)](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/taller-1-corte-i.html)
+- [Taller 2 · Corte II · Peritaje de diseños (con dictámenes)](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/taller-2-corte-ii.html)
 - [Proyecto aplicado · Corte III · Diseñar, correr y defender un experimento](https://jotamao1985.github.io/Diseno_de_experimentos_UN_Bosque/proyecto-aplicado-corte-iii.html)
 
 ## Diapositivas de clase
