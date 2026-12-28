@@ -4363,9 +4363,8 @@
       <div class="rounded-lg border border-amber-300 bg-amber-50 p-4 mb-6 flex items-start gap-3">
         <i class="fas fa-bookmark mt-1 text-amber-600" aria-hidden="true"></i>
         <p class="text-sm text-amber-900" style="margin:0;"><strong>Material complementario — no evaluable en
-          2026-II.</strong> El cronograma del curso no incluye bloques incompletos. Este anexo existe porque cierra
-          §4.4, la única sección del capítulo 4 de Montgomery que los diez capítulos no cubren, y porque el tema
-          estaba en el material del semestre pasado. Léelo si te interesa; no entra en los cortes.</p>
+          2026-II.</strong> El cronograma del curso no incluye bloques incompletos. Aquí se cubre §4.4,
+          la única sección del capítulo 4 de Montgomery que los diez capítulos dejan fuera. Léelo si te interesa; no entra en los cortes.</p>
       </div>
 
       <p>El capítulo 5 dejó una idea clara: si hay una fuente de variación que estorba y se conoce, se convierte en
@@ -4374,8 +4373,7 @@
 
       <p>El propio Montgomery abre §4.4 con el experimento que condujo el capítulo 5. Cuatro presiones de extrusión,
         seis lotes de resina, y el análisis que salió: $F_0 = \mathbf{8.10708}$ con $p = \mathbf{0.0019163}$.
-        Y entonces plantea la pregunta incómoda: <em>«supongamos que cada lote de material solo alcanza para probar
-        tres presiones de extrusión»</em>. Si el lote no da para cuatro, no hay DBCA que valga.</p>
+        Y entonces plantea la pregunta incómoda: ¿y si cada lote de material solo alcanza para probar tres presiones de extrusión? Si el lote no da para cuatro, no hay DBCA que valga.</p>
 
       <div class="definition">
         <h4><i class="fas fa-book mr-2" aria-hidden="true"></i>Diseño en bloques incompletos balanceados</h4>
@@ -4419,7 +4417,7 @@
 
       <p>Mira la fila del catalizador 4: le falta el bloque 2. Y el bloque 2 es el de total más alto
         ($\mathbf{224}$). Su total, $\mathbf{222}$, no es comparable con el del catalizador 1 —que <em>sí</em> pasó
-        por el bloque 2— sin corregir esa diferencia. Ése es todo el problema del capítulo, y de él sale la palabra
+        por el bloque 2— sin corregir esa diferencia. Ése es todo el problema del anexo, y de él sale la palabra
         que lo domina: <strong>ajustado</strong>.</p>
 
             <div class="code-tabs">
@@ -4575,6 +4573,35 @@ for i in range(4):
           —sumas de cuadrados que no suman, dos particiones válidas a la vez, totales que hay que corregir— es
           consecuencia de esa sola pérdida.</p>
       </div>
+    <h3>Los cuatro conjuntos del anexo</h3>
+
+      <p>El catalizador conduce la explicación. Los otros tres sirven para ver qué cambia con otro tamaño de bloque u
+        otro número de tratamientos: vuelven en los módulos A1.2 y A1.7, la gasolina y la madera dura también en el A1.6, y
+        el injerto en el A1.8.</p>
+
+      <table>
+        <caption>Qué se midió en cada conjunto, y los cinco parámetros de su diseño</caption>
+        <thead>
+          <tr><th scope="col">Conjunto</th><th scope="col">Qué se midió</th><th scope="col">$a$</th>
+            <th scope="col">$b$</th><th scope="col">$k$</th><th scope="col">$r$</th>
+            <th scope="col">$\lambda$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Catalizador</strong> (Tabla 4.22)</td><td>Tiempo de reacción con cuatro catalizadores; el
+            bloque es el lote de materia prima</td><td>4</td><td>4</td><td>3</td><td>3</td><td>2</td></tr>
+          <tr><td><strong>Gasolina</strong> (problema 4.45)</td><td>Rendimiento del combustible con cinco aditivos; el
+            bloque es el coche</td><td>5</td><td>5</td><td>4</td><td>4</td><td>3</td></tr>
+          <tr><td><strong>Madera dura</strong> (problema 4.47)</td><td>Resistencia del papel con siete concentraciones
+            de madera dura; el bloque es el día</td><td>7</td><td>7</td><td>3</td><td>3</td><td>1</td></tr>
+          <tr><td><strong>Injerto vascular</strong> (Tabla 4.3)</td><td>El experimento del capítulo 5 con cuatro
+            presiones de extrusión, reducido a dos por lote (módulo A1.8)</td><td>4</td><td>6</td><td>2</td><td>3</td>
+            <td>1</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Qué se concluye.</strong> Cuando en un bloque no caben todos los tratamientos, los totales dejan de ser comparables: el
+        catalizador 4 no pasó por el lote de total más alto y el 1 sí. El modelo es el del capítulo 5; lo que hace falta
+        es ajustar los tratamientos por los bloques que les tocaron.</p>
     </div>
   </template>
 
@@ -4644,7 +4671,7 @@ parametros &lt;- function(N) {
 p &lt;- parametros(N)
 print(p)
 
-# Las tres identidades que definen un BIBD. Ninguna se asume: se comprueban.
+# Las dos identidades de un BIBD y la desigualdad de Fisher, comprobadas.
 cat("lambda(a-1) = r(k-1)?  ", p["lambda"] * (p["a"] - 1) == p["r"] * (p["k"] - 1), "\n")
 cat("N = bk = ar?           ", p["b"] * p["k"] == p["a"] * p["r"], "\n")
 cat("Fisher b &gt;= a?         ", p["b"] &gt;= p["a"], "\n")
@@ -4674,7 +4701,7 @@ def parametros(N):
 p = parametros(Nm)
 print(p)
 
-# Las tres identidades que definen un BIBD. Ninguna se asume: se comprueban.
+# Las dos identidades de un BIBD y la desigualdad de Fisher, comprobadas.
 print("lambda(a-1) = r(k-1)? ", p["lam"] * (p["a"] - 1) == p["r"] * (p["k"] - 1))
 print("N = bk = ar?          ", p["b"] * p["k"] == p["a"] * p["r"])
 print("Fisher b &gt;= a?        ", p["b"] &gt;= p["a"])
@@ -4685,7 +4712,7 @@ print("Fisher b &gt;= a?        ", p["b"] &gt;= p["a"])
         </div>
       </div>
 
-      <h3>Las tres identidades</h3>
+      <h3>Dos identidades y una desigualdad</h3>
 
       <p>Los cinco parámetros no son libres. Contando de dos maneras las observaciones y las coincidencias salen dos
         identidades, y la teoría de diseños añade una desigualdad:</p>
@@ -4746,12 +4773,12 @@ print("Fisher b &gt;= a?        ", p["b"] &gt;= p["a"])
 eficiencia &lt;- function(a, k) a * (k - 1) / (k * (a - 1))
 cat("catalizador (a=4, k=3):", eficiencia(4, 3), "\n")
 cat("gasolina    (a=5, k=4):", eficiencia(5, 4), "\n")
-cat("hardwood    (a=7, k=3):", eficiencia(7, 3), "\n")
+cat("madera dura (a=7, k=3):", eficiencia(7, 3), "\n")
 cat("injerto     (a=4, k=2):", eficiencia(4, 2), "\n")
 cat("bloque completo (k=a) :", eficiencia(4, 4), "\n")
 #&gt; catalizador (a=4, k=3): 0.8888889 
 #&gt; gasolina    (a=5, k=4): 0.9375 
-#&gt; hardwood    (a=7, k=3): 0.7777778 
+#&gt; madera dura (a=7, k=3): 0.7777778 
 #&gt; injerto     (a=4, k=2): 0.6666667 
 #&gt; bloque completo (k=a) : 1 </code></pre>
         </div>
@@ -4771,12 +4798,12 @@ def eficiencia(a, k):
 
 print("catalizador (a=4, k=3):", eficiencia(4, 3))
 print("gasolina    (a=5, k=4):", eficiencia(5, 4))
-print("hardwood    (a=7, k=3):", eficiencia(7, 3))
+print("madera dura (a=7, k=3):", eficiencia(7, 3))
 print("injerto     (a=4, k=2):", eficiencia(4, 2))
 print("bloque completo (k=a) :", eficiencia(4, 4))
 #&gt; catalizador (a=4, k=3): 0.8888888888888888
 #&gt; gasolina    (a=5, k=4): 0.9375
-#&gt; hardwood    (a=7, k=3): 0.7777777777777778
+#&gt; madera dura (a=7, k=3): 0.7777777777777778
 #&gt; injerto     (a=4, k=2): 0.6666666666666666
 #&gt; bloque completo (k=a) : 1.0</code></pre>
         </div>
@@ -4808,6 +4835,9 @@ print("bloque completo (k=a) :", eficiencia(4, 4))
           $\mathbf{0.666667}$ y la segunda $\mathbf{0.333333}$ — y las dos son ciertas, porque no responden lo
           mismo.</p>
       </div>
+          <p><strong>Qué se concluye.</strong> Un BIBD se reconoce contando en $\mathbf{N}$: todas las parejas coinciden las mismas
+        $\lambda$ veces. Y su precio se conoce antes de correrlo, porque $E$ solo depende de $a$ y de $k$: cuanto más
+        pequeño es el bloque, menos información lleva cada observación.</p>
     </div>
   </template>
 
@@ -5101,7 +5131,9 @@ print("los", len(pares7), "pares aparecen", sorted(set(conteo)), "vez cada uno")
             <li>Por inclusión-exclusión, esos bloques son
               $\lambda' = b - r - r + \lambda = b - 2r + \lambda$.</li>
             <li>Ese número no depende de <em>qué</em> pareja sea, así que el complemento también es balanceado.
-              Existe uno si y solo si existe el otro.</li>
+              Así que, mientras
+              $a - k \ge 2$, existe uno si y solo si existe el otro. Con $a - k = 1$ los bloques del complemento tienen un
+              solo tratamiento y no hay parejas que contar.</li>
             <li>Cuando el bloque es grande sale mucho más barato buscar el complemento, que es pequeño: con $a = 9$
               y $k = 6$ el buscador directo no termina en dos millones de nodos, y por el complemento acaba en menos
               de doscientos.</li>
@@ -5210,11 +5242,13 @@ print("lambda' = b - 2r + lambda =", 7 - 2 * 3 + 1, "| medido:", sorted(set(cont
           los bloques $\{1,2,3,5\}$ y $\{1,4,6,9\}$ e ir sumando 1 a todos sus elementos, volviendo de 9 a 1. Salen 18
           bloques, y cada pareja coincide en 3. Es el plan BIBD 24 de Oehlert (2010), p. 614. Así que lo honesto no es escribir «no existe» sino
           reconocer que <em>no se miró entero</em>.</p>
-        <p style="margin-bottom:0;">Publicar una celda vacía como si fuera una imposibilidad es el error que este
-          anexo no comete a propósito: una búsqueda que se detuvo en un límite no demuestra nada. Y de paso explica
-          por qué la literatura publica <strong>tablas</strong> de BIBD en vez de una fórmula — construirlos es un
-          problema combinatorio duro.</p>
+        <p style="margin-bottom:0;">Una búsqueda que se detuvo en un límite no demuestra nada. Por eso los BIBD se
+          consultan en <strong>tablas</strong> y no en una fórmula: construirlos es un problema combinatorio duro.</p>
       </div>
+
+      <p><strong>Qué se concluye.</strong> Antes de planear un BIBD se comprueba que $\lambda$ sea entero. Si no lo es,
+        el diseño no existe. Si lo es, puede existir o no: hay que construirlo, sacarlo de su complemento o tomarlo de una
+        tabla publicada.</p>
     </div>
   </template>
 
@@ -5408,8 +5442,7 @@ print("Q       =", Q)
         <h4><i class="fas fa-circle-info mr-2" aria-hidden="true"></i>El caso completo, como control</h4>
         <p style="margin-bottom:0;">Si $\mathbf{N}$ es la matriz de <strong>unos</strong> —el DBCA—, entonces
           $k = a$, $\lambda = r$ y $\mathbf{C} = r(\mathbf{I} - \mathbf{J}/a)$: la misma forma, y $\hat\tau_i$ se
-          reduce a $\bar y_{i\cdot} - \bar y_{\cdot\cdot}$, el efecto de siempre. El precálculo lo comprueba sobre
-          los datos del injerto vascular del capítulo 5: la SS «ajustada» calculada con la maquinaria de este anexo
+          reduce a $\bar y_{i\cdot} - \bar y_{\cdot\cdot}$, el efecto de siempre. Se ve con los datos del injerto vascular del capítulo 5: la SS «ajustada» calculada con la maquinaria de este anexo
           da $\mathbf{178.171}$, que es exactamente $SS_{\text{tratamientos}}$ del capítulo 5. <strong>Un BIBD no es
           un diseño nuevo.</strong></p>
       </div>
@@ -5436,6 +5469,9 @@ print("Q       =", Q)
         </div>
         <p class="simulador-lectura"></p>
       </div>
+          <p><strong>Qué se concluye.</strong> La media cruda de un tratamiento mezcla su efecto con el de los bloques que le tocaron. En los
+        cuatro conjuntos del anexo eso basta para cambiar el orden, así que se compara sobre los efectos ajustados,
+        $\hat\tau_i = kQ_i/(\lambda a)$.</p>
     </div>
   </template>
 
@@ -5716,32 +5752,8 @@ print(f"  F de bloques ajustados = {F_blq:.4f}, p = {stats.f.sf(F_blq, 3, gl_e):
         </div>
       </div>
 
-      <div class="note">
-        <h4><i class="fas fa-triangle-exclamation mr-2" aria-hidden="true"></i>Dos cifras de la Tabla 4.25 que no
-          cuadran, y solo una es errata</h4>
-        <table>
-          <caption>Contraste entre lo impreso y lo calculado (verificado sobre la página renderizada del PDF)</caption>
-          <thead>
-            <tr><th scope="col">Dónde</th><th scope="col">Dice</th><th scope="col">Debería</th>
-              <th scope="col">Qué pasó</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Tabla 4.25, p. 167</td><td>$F_0 = 33.90$ para bloques ajustados</td><td>$33.89$</td>
-              <td><strong>Errata.</strong> El exacto es $\mathbf{33.8889}$ y, con las cifras que la propia tabla
-                imprime, $22.03/0.65 = \mathbf{33.8923}$: <em>ninguno</em> de los dos redondea a 33.90. Y la Tabla
-                4.26, en la página siguiente, publica $\mathbf{33.89}$ sobre los mismos datos.</td></tr>
-            <tr><td>Tablas 4.24 y 4.25</td><td>$F_0 = 11.66$ para tratamientos</td><td>$11.67$ con los valores
-              exactos</td>
-              <td><strong>No es errata.</strong> $11.66$ es exactamente lo que sale de los cuadrados medios
-                <em>ya redondeados</em> que la tabla imprime: $7.58/0.65 = \mathbf{11.6615}$. El exacto,
-                $\mathbf{11.6667}$, es el que publica Minitab. Es el mismo patrón que el capítulo 8 documentó en las
-                Tablas 6.1 y 6.16.</td></tr>
-          </tbody>
-        </table>
-        <p style="margin-bottom:0;">La lección de las dos juntas: antes de declarar errata, prueba a rehacer la
-          cuenta <strong>con las cifras redondeadas que el propio libro imprime</strong>. Una de las dos se explica
-          así y la otra no, y esa es la diferencia entre una errata y una discrepancia de redondeo.</p>
-      </div>
+      <p>Si comparas con el libro, los dos $F_0$ salen allí algo distintos. La tabla del final del módulo A1.9 dice por
+        qué.</p>
 
       <h3>Cuánta potencia queda</h3>
 
@@ -5762,6 +5774,10 @@ print(f"  F de bloques ajustados = {F_blq:.4f}, p = {stats.f.sf(F_blq, 3, gl_e):
         </div>
         <p class="simulador-lectura"></p>
       </div>
+          <p><strong>Qué se concluye.</strong> Al 5 % se rechaza que los cuatro catalizadores den el mismo tiempo de reacción
+        ($F_0 = 11.6667$, $p = 0.0107387$). Esa prueba lleva la suma de cuadrados de tratamientos
+        <strong>ajustada</strong>, con los bloques delante. Si un programa imprime la otra, el orden de los términos
+        está al revés.</p>
     </div>
   </template>
 
@@ -6082,8 +6098,13 @@ print("SS de tratamientos ajustada: ", round(ss_trt_aj, 6))
           aplicados a los $Q_i$. La respuesta no es lineal: el componente <strong>cuadrático</strong> se lleva
           $\mathbf{694.699}$ de los $\mathbf{1317.43}$ ($p = \mathbf{0.000433029}$) y el lineal solo
           $\mathbf{231.566}$. Hay un máximo interior, y en efecto la media ajustada más alta es la del 10 %
-          ($\mathbf{143}$), no la del 14 % ($\mathbf{128.429}$).</p>
+          ($\mathbf{143}$), no la del 14 % ($\mathbf{128.429}$). Una parábola no lo cuenta todo: el componente de
+          cuarto grado se lleva otros $\mathbf{283.194}$ ($p = \mathbf{0.00634581}$), más que el lineal.</p>
       </div>
+
+      <p><strong>Qué se concluye.</strong> Con el catalizador 4 la reacción tarda más que con los otros tres, y no hay
+        evidencia de diferencias entre el 1, el 2 y el 3. Comparaciones y contrastes son los del capítulo 3; lo que
+        cambia es que van sobre los $Q_i$ y con su error estándar.</p>
     </div>
   </template>
 
@@ -6326,6 +6347,8 @@ print("peso del intrabloque =", round((1 / v_intra) / (1 / v_intra + 1 / v_inter
         <p style="margin-bottom:0;">Y merece la pena conocerla por el principio: pesar dos fuentes de información por el
           inverso de su varianza es lo mismo que hace el <strong>encogimiento</strong> del capítulo 9.</p>
       </div>
+          <p><strong>Qué se concluye.</strong> Recuperar la información interbloque solo compensa cuando los bloques se parecen entre sí. En los
+        cuatro conjuntos del anexo el orden de los tratamientos es el mismo con ella que sin ella.</p>
     </div>
   </template>
 
@@ -6351,9 +6374,9 @@ print("peso del intrabloque =", round((1 / v_intra) / (1 / v_intra + 1 / v_inter
         </div>
       </div>
 
-      <p>El módulo 1 abrió con la frase de Montgomery: <em>«supongamos que cada lote de material solo alcanza para
-        probar tres presiones de extrusión»</em>. Aquí se hace la cuenta, y con dos, que es el caso más duro y el que
-        construye el problema 4.50.</p>
+      <p>El módulo 1 abrió con la pregunta de Montgomery: qué pasa si cada lote de material no alcanza para todas las
+        presiones de extrusión. Aquí se hace la cuenta con dos por lote, que es el caso más duro. El diseño es el que
+        pide construir el problema 4.50: cuatro tratamientos en seis bloques de dos.</p>
 
       <div class="note">
         <h4><i class="fas fa-flask-vial mr-2" aria-hidden="true"></i>La incompletitud es simulada, y se dice</h4>
@@ -6497,12 +6520,8 @@ print(anova_bibd(recorte).to_string(index=False))
 # ---------------------------------------------------------------------------
 comp_full &lt;- anova(aov(y ~ blq + trt, data = largo_c))
 inc_bibd &lt;- anova_bibd(recorte)
-# CINCO decimales, y no cuatro, a proposito. El MS_E del diseno completo vale
-# 7.32575 EXACTO, que cae justo en un empate al redondear a cuatro decimales:
-# el doble que devuelve aov() difiere en el ultimo bit segun lo que se haya
-# cargado antes en la sesion —7.325749999999998 en una sesion limpia y
-# 7.325750000000000 despues de los diez capitulos—, y entonces sprintf imprime
-# 7.3257 o 7.3258. Con cinco decimales el empate desaparece.
+# CINCO decimales, y no cuatro: el MS_E del diseno completo vale 7.32575
+# EXACTO y cae justo en un empate al redondear a cuatro.
 cat(sprintf("%-22s %11s %11s\n", "", "completo", "BIBD k=2"))
 cat(sprintf("%-22s %11d %11d\n", "observaciones", 24, 12))
 cat(sprintf("%-22s %11d %11d\n", "gl del error", comp_full["Residuals", "Df"], inc_bibd$gl[3]))
@@ -6590,6 +6609,10 @@ print(f"{'factor de eficiencia':22s} {1.0:&gt;11.5f} {eficiencia(4, 2):&gt;11.5f
         <p class="tabla-ranking-estado" role="status" aria-live="polite"></p>
         <p class="tabla-ranking-pie"></p>
       </div>
+          <p><strong>Qué se concluye.</strong> El bloque incompleto resuelve una limitación del laboratorio y se paga en precisión. En el
+        injerto, con la mitad de las corridas, el efecto de la presión deja de ser significativo: $p$ pasa
+        de $0.0019163$ a $0.14247$. Antes de elegir el diseño, calcula $E$ y la potencia con los bloques que puedas
+        correr.</p>
     </div>
   </template>
 
@@ -6679,7 +6702,7 @@ print(f"{'factor de eficiencia':22s} {1.0:&gt;11.5f} {eficiencia(4, 2):&gt;11.5f
           <tr><td><strong>Diseños parcialmente balanceados (PBIBD)</strong></td><td>Fuera del curso</td>
             <td>Cuando no existe un BIBD asequible se renuncia a que $\lambda$ sea único: hay dos o tres valores, y
               las comparaciones dejan de tener todas la misma precisión</td></tr>
-          <tr><td><strong>Bloques incompletos en $2^k$</strong></td><td>Montgomery §7, fuera del curso</td>
+          <tr><td><strong>Bloques incompletos en $2^k$</strong></td><td>Montgomery (2017), capítulo 7; fuera del curso</td>
             <td>La confusión (<em>confounding</em>): cuando los tratamientos son combinaciones factoriales, el
               bloque se elige para que lo que se pierda sea una interacción de orden alto</td></tr>
         </tbody>
@@ -6716,16 +6739,37 @@ print(f"{'factor de eficiencia':22s} {1.0:&gt;11.5f} {eficiencia(4, 2):&gt;11.5f
           (1950), sobre la existencia de diseños simétricos.</li>
       </ul>
 
-      <div class="note">
-        <h4><i class="fas fa-flask mr-2" aria-hidden="true"></i>Cómo se hizo este anexo</h4>
-        <p style="margin-bottom:0;">Ninguna cifra de esta página se escribió a mano. Todas salen de
-          <code>precalculo/genera_anexo1.R</code>, que las ancla a las cifras publicadas por Montgomery y para si
-          alguna no cuadra; <code>precalculo/audita_anexo1.py</code> las vuelve a comprobar por caminos que no pasan
-          por R —releyendo las tablas del PDF <em>por coordenadas</em>, para recuperar los huecos que el volcado de
-          texto pierde—; y <code>precalculo/prueba_auditor_anexo1.py</code> le inyecta defectos al auditor
-          y exige que los cace todos. Las salidas de los bloques de código no están transcritas: se ejecutaron y se pegó lo
-          que imprimieron.</p>
-      </div>
+      <h3>Lo que el libro imprime distinto</h3>
+
+      <p>Si sigues el anexo con Montgomery (2017), 9.ª edición, delante, hay cuatro sitios en los que no coinciden. Tres
+        son erratas y uno es un redondeo:</p>
+
+      <table>
+        <caption>Los cuatro sitios, en orden de página</caption>
+        <thead>
+          <tr><th scope="col">Dónde</th><th scope="col">Dice</th><th scope="col">Debería</th>
+            <th scope="col">Por qué</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tablas 4.24 y 4.25, pp. 165 y 167</td><td>$F_0 = 11.66$ para los tratamientos ajustados</td>
+            <td>$11.67$ con los valores exactos</td>
+            <td><strong>No es errata.</strong> $11.66$ es lo que sale con los cuadrados medios ya redondeados que la
+              tabla imprime: $7.58/0.65 = 11.6615$. El valor exacto es $11.6667$.</td></tr>
+          <tr><td>Ec. 4.36, p. 166</td><td>El error estándar de un efecto ajustado, sin el factor $(a-1)/a$</td>
+            <td>$\sqrt{k(a-1)MS_E/(\lambda a^2)}$, que en el catalizador vale $0.427566$</td>
+            <td><strong>Errata.</strong> El factor sí está en la varianza de la p. 170.</td></tr>
+          <tr><td>Tabla 4.25, p. 167</td><td>$F_0 = 33.90$ para los bloques ajustados</td><td>$33.89$</td>
+            <td><strong>Errata.</strong> El valor exacto es $33.8889$ y, con las cifras que la tabla imprime,
+              $22.03/0.65 = 33.8923$: ninguno redondea a $33.90$. La Tabla 4.26, en la página siguiente, trae
+              $33.89$.</td></tr>
+          <tr><td>p. 170</td><td>«(intrablock)» al pie de las dos varianzas</td><td>«(interblock)» en la segunda</td>
+            <td><strong>Errata.</strong> La segunda lleva $\sigma^2 + k\sigma^2_\beta$: es la del estimador
+              interbloque.</td></tr>
+        </tbody>
+      </table>
+
+      <p>Cuando una cifra no te cuadre con la de un libro, rehaz antes la cuenta con los valores redondeados que el
+        libro imprime. Si así sale, era redondeo.</p>
     </div>
   </template>
 
@@ -9033,7 +9077,7 @@ const DATOS_ANEXO1 = {"catalizador":{"nombre":"Tiempo de reacción con cuatro ca
           { texto: 'Si el complemento de un conjunto de bloques es un BIBD, el conjunto original también lo es.', correcta: true,
             retro: 'Cierto, y en las dos direcciones: complementar lleva $(a, b, r, k, \\lambda)$ a $(a, b, b-r, a-k, b-2r+\\lambda)$, y volver a complementar devuelve el original. Es lo que permite construir los diseños de bloque grande buscando el pequeño, que es mucho más barato.' },
           { texto: 'Si un buscador se detiene sin encontrar el diseño, da igual por qué haya parado: queda demostrado que no existe.', correcta: false,
-            retro: 'Falso, y es el error que este anexo evita a propósito. Un buscador se detiene por dos razones distintas: porque agotó el espacio (entonces sí, no existe) o porque llegó a su límite. Sobre el BIBD $(9, 18, 8, 4, 3)$ el de este anexo recorre $\\mathbf{2000010}$ nodos y se planta — y ese diseño <strong>existe</strong>: el módulo 3 lo construye a partir de dos bloques. Por eso la rejilla del módulo 3 llega hasta $a = 8$ y ni una celda más.' },
+            retro: 'Falso. Un buscador se detiene por dos razones distintas: porque agotó el espacio (entonces sí, no existe) o porque llegó a su límite. Sobre el BIBD $(9, 18, 8, 4, 3)$ el de este anexo recorre $\\mathbf{2000010}$ nodos y se planta — y ese diseño <strong>existe</strong>: el módulo 3 lo construye a partir de dos bloques. Por eso la rejilla del módulo 3 llega hasta $a = 8$ y ni una celda más.' },
           { texto: 'La desigualdad de Fisher dice que hacen falta al menos tantos bloques como tratamientos.', correcta: true,
             retro: 'Cierto: $b \\ge a$. Por chico que sea el bloque, no se baja de un bloque por tratamiento; el injerto vascular, con $k = 2$, necesita <strong>seis</strong> para cuatro. Lo que no dice es que achicar el bloque pida siempre más: con $a = 9$, el BIBD más pequeño de $k = 3$ se hace con $12$ bloques y el de $k = 4$ pide $18$.' }
         ]

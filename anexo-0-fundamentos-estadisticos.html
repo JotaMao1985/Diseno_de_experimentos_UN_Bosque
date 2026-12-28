@@ -4363,18 +4363,17 @@
         <i class="fas fa-bookmark mt-1 text-amber-600" aria-hidden="true"></i>
         <p class="text-sm text-amber-900" style="margin:0;"><strong>Repaso previo — no se evalúa por sí
           mismo.</strong> Este anexo no es «material complementario» en el sentido de los anexos
-          <a href="anexo-1-bloques-incompletos.html">A1</a>, <a href="anexo-2-cuadrados-youden.html">A2</a> y <a href="anexo-3-efectos-aleatorios.html">A3</a>, que
-          desarrollan temas que el cronograma no incluye. Aquí está lo que el
+          <a href="anexo-1-bloques-incompletos.html">A1</a>, <a href="anexo-2-cuadrados-youden.html">A2</a> y <a href="anexo-3-efectos-aleatorios.html">A3</a>, que desarrollan temas que el curso no evalúa. Aquí está lo que el
           <a href="capitulo-1-introduccion-comparativos.html">capítulo 1</a> <strong>da por sabido</strong>: por eso
           es el <strong>cero</strong> y va antes, no después. No se evalúa por separado porque no es un tema del
-          syllabus 2026-II; es el prerrequisito de todos.</p>
+          sílabo 2026-II; es el prerrequisito de todos.</p>
       </div>
 
       <div class="note">
         <h4><i class="fas fa-gauge-high mr-2" aria-hidden="true"></i>Cómo está escrito, y a qué velocidad leerlo</h4>
         <p>El cuerpo va <strong>rápido</strong>: da por visto un primer curso de estadística y se limita a reordenar
           esos conceptos en la notación que el curso va a usar durante dieciséis semanas. Si algo no te suena, no
-          hace falta buscar fuera del anexo. Cada módulo abre con una caja <strong>«Si esto no te suena»</strong> que
+          hace falta buscar fuera del anexo. Los módulos A0.2 a A0.9 abren con una caja <strong>«Si esto no te suena»</strong> que
           dice qué hay que traer para leerlo y dónde está, y las cuentas intermedias van en
           <strong>derivaciones plegadas</strong>, que se abren con un clic y que quien no las necesita no ve.</p>
         <p style="margin-bottom:0;">Los nueve módulos se pueden leer en orden, que es como están escritos, o entrar
@@ -4389,10 +4388,7 @@
         muestreo. Ocho páginas.</p>
 
       <p>No es un descuido, sino la elección razonable de un capítulo que tiene que llegar a comparar dos morteros
-        antes de que acabe la semana. Pero deja una marca que se puede medir: en el capítulo 1 publicado, la
-        expresión «variable aleatoria» aparece <strong>una sola vez</strong> al margen de la caja que
-        remite aquí — y esa vez está dentro de la retroalimentación de una pregunta del quiz, no en la
-        exposición. Todo lo que viene después de §2.4 —la
+        antes de que acabe la semana. Pero tiene un precio: todo lo que viene después de §2.4 —la
         $t$, la $\chi^2$, la $F$, el valor $p$, los intervalos— se usa sin haberse presentado nunca. Este anexo es
         esa presentación, y no es otra cosa.</p>
 
@@ -4928,7 +4924,10 @@ for a in (10, 20, 25, 50):
         histograma puede sugerir dos grupos separados o uno solo según el ancho que se elija, y por eso Montgomery
         reserva el histograma para cuando hay datos de sobra.</p>
 
-      <h3>El diagrama de caja, y la convención que hay que declarar</h3>
+      <h3>El diagrama de caja, y sus dos versiones</h3>
+
+      <p>La caja va del primer cuartil al tercero, con una raya en la mediana; los bigotes llegan hasta el último dato
+        que no se considera atípico. Hay más de una manera de calcular esos cuartiles, y por eso hay más de una caja.</p>
 
             <div class="code-tabs">
         <div class="code-tabs-nav" role="tablist" aria-label="El diagrama de caja y las dos convenciones de cuartil">
@@ -4937,17 +4936,16 @@ for a in (10, 20, 25, 50):
         </div>
         <div class="code-tab-panel" data-lang="r">
           <pre><code class="language-r"># ---------------------------------------------------------------------------
-# EL DIAGRAMA DE CAJA, Y LA CONVENCION QUE HAY QUE DECLARAR.
+# EL DIAGRAMA DE CAJA, Y SUS DOS VERSIONES.
 #
 # boxplot() de R dibuja los GOZNES DE TUKEY (fivenum), que con n = 10 NO
 # coinciden con los cuartiles que devuelve quantile() por defecto, los que
 # dibuja geom_boxplot(). La diferencia maxima aqui es 0.0375 kgf/cm2: pequena,
 # pero suficiente para que dos personas dibujen cajas distintas y ninguna sepa
-# por que. Se publican las dos y se declara cual se dibuja.
+# por que. Aqui se dibujan los goznes.
 #
 # Los bigotes llegan al dato mas lejano que queda dentro de 1.5 RIC. Aqui no
-# hay ningun atipico, y eso tambien se publica: un vector vacio es un
-# resultado, no un olvido.
+# hay ningun atipico: el vector sale vacio.
 # ---------------------------------------------------------------------------
 cinco_numeros_a0 &lt;- function(x) {
   fn &lt;- fivenum(x)                        # min, gozne inf, mediana, gozne sup, max
@@ -4986,14 +4984,13 @@ cat(sprintf("\ndiferencia maxima entre las dos convenciones: %.4f kgf/cm2\n", di
         </div>
         <div class="code-tab-panel" data-lang="python" hidden>
           <pre><code class="language-python"># ---------------------------------------------------------------------------
-# EL DIAGRAMA DE CAJA, Y LA CONVENCION QUE HAY QUE DECLARAR.
+# EL DIAGRAMA DE CAJA, Y SUS DOS VERSIONES.
 #
 # boxplot() de R dibuja los GOZNES DE TUKEY (fivenum), que con n = 10 NO
 # coinciden con los cuartiles que devuelve quantile() por defecto, los que
 # dibujan geom_boxplot() y np.quantile. La diferencia maxima sobre estos datos
 # es 0.0375 kgf/cm2: pequena, pero suficiente para que dos personas dibujen
-# cajas distintas y ninguna sepa por que. Se publican las dos y se declara cual
-# se dibuja.
+# cajas distintas y ninguna sepa por que. Aqui se dibujan los goznes.
 #
 # numpy no trae los goznes de Tukey, asi que se escriben: son la mediana de
 # cada mitad de los datos ordenados, con la mediana incluida en las dos cuando
@@ -5049,10 +5046,11 @@ print(f"\ndiferencia maxima entre las dos convenciones: {dif_conv:.4f} kgf/cm2")
         <h4><i class="fas fa-triangle-exclamation mr-2" aria-hidden="true"></i>Dos definiciones de cuartil, dos cajas
           distintas</h4>
         <p>La función <code>boxplot()</code> de R no dibuja los cuartiles que devuelve <code>quantile()</code> por
-          defecto: dibuja los <strong>goznes de Tukey</strong>, que con $n = 10$ no coinciden con ellos.
+          defecto: dibuja los <strong>goznes de Tukey</strong> —la mediana de la mitad
+          inferior de los datos ordenados y la de la mitad superior—, que con $n = 10$ no coinciden con ellos.
           <code>geom_boxplot()</code>, de ggplot2, sí dibuja los de <code>quantile()</code>. Sobre estos datos la diferencia máxima es de <strong>0.0375
           kgf/cm²</strong>. Es poco, pero suficiente para que dos personas dibujen cajas distintas de los mismos
-          números sin que ninguna sepa por qué. Este anexo publica las dos y declara cuál dibuja.</p>
+          números sin que ninguna sepa por qué. Las cajas de este anexo llevan los goznes.</p>
         <p style="margin-bottom:0;">La segunda cosa que hay que decir en voz alta es que <strong>no hay ningún
           atípico</strong>: los bigotes llegan al mínimo y al máximo en los dos grupos. Una lista vacía de atípicos
           es un resultado, no un olvido.</p>
@@ -5465,8 +5463,7 @@ print(f"  int (y-0)^2 f(y) dy = {trapecio(rejilla_n ** 2 * dens_n, paso_n):.10f}
       <p>Hay un detalle que conviene fijar ahora porque reaparece en todo el módulo: el operador $V(\cdot)$ divide por
         $n$, porque es la varianza <em>de esa distribución</em>. Las funciones <code>var()</code> y <code>cov()</code>
         de R dividen por $n-1$, porque estiman la varianza de <em>otra</em>. Las dos cuentas son correctas, dan
-        números distintos, y el anexo publica las dos etiquetadas en vez de elegir una y dejar al lector con dos
-        cifras para lo mismo.</p>
+        números distintos, y por eso aquí cada una aparece con su nombre.</p>
 
       <p>El segundo problema es más sutil. Dos de las doce propiedades, la 10 y la 11, se enuncian para variables
         <strong>independientes</strong> —en realidad les basta covarianza cero—, y las dos puntas de dureza no lo son: miden la misma probeta. Fabricar la
@@ -5599,10 +5596,8 @@ print(f"  Cov de los diez pares observados = {Cov_emp(dureza_p1, dureza_p2):.6f}
           <tr><td><strong>1</strong></td><td>$E(c) = c$</td><td>constante</td><td>2.5</td><td>=</td><td>2.5</td><td>—</td></tr><tr><td><strong>2</strong></td><td>$E(y) = \mu$</td><td>cemento modificado</td><td>16.764</td><td>=</td><td>16.764</td><td>—</td></tr><tr><td><strong>3</strong></td><td>$E(cy) = c\,E(y)$</td><td>cemento modificado</td><td>41.91</td><td>=</td><td>41.91</td><td>—</td></tr><tr><td><strong>4</strong></td><td>$V(c) = 0$</td><td>constante</td><td>0</td><td>=</td><td>0</td><td>—</td></tr><tr><td><strong>5</strong></td><td>$V(y) = \sigma^2$</td><td>cemento modificado</td><td>0.090124</td><td>=</td><td>0.090124</td><td>—</td></tr><tr><td><strong>6</strong></td><td>$V(cy) = c^2 V(y)$</td><td>cemento modificado</td><td>0.563275</td><td>=</td><td>0.563275</td><td>—</td></tr><tr><td><strong>7</strong></td><td>$E(y_1 + y_2) = E(y_1) + E(y_2)$</td><td>durezas</td><td>9.7</td><td>=</td><td>9.7</td><td>—</td></tr><tr><td><strong>8</strong></td><td>$V(y_1 + y_2) = V(y_1) + V(y_2) + 2\,\mathrm{Cov}(y_1,y_2)$</td><td>durezas</td><td>18.01</td><td>=</td><td>18.01</td><td>—</td></tr><tr><td><strong>9</strong></td><td>$V(y_1 - y_2) = V(y_1) + V(y_2) - 2\,\mathrm{Cov}(y_1,y_2)$</td><td>durezas</td><td>1.29</td><td>=</td><td>1.29</td><td>—</td></tr><tr><td><strong>10</strong></td><td>$V(y_1 \pm y_2) = V(y_1) + V(y_2)$ si son independientes</td><td>medida producto de las durezas</td><td>9.65</td><td>=</td><td>9.65</td><td>sí</td></tr><tr><td><strong>11</strong></td><td>$E(y_1 y_2) = E(y_1)\,E(y_2)$ si son independientes</td><td>medida producto de las durezas</td><td>23.52</td><td>=</td><td>23.52</td><td>sí</td></tr><tr><td><strong>12</strong></td><td>$E(y_1/y_2) \neq E(y_1)/E(y_2)$, en general</td><td>medida producto de las durezas</td><td>1.18533</td><td>&gt;</td><td>0.979592</td><td>—</td></tr>
         </tbody>
       </table>
-      <p class="rejilla-nota">Las doce, no seis. El material del semestre pasado publicaba
-        <strong>seis</strong> —tres de la esperanza y tres de la varianza—; es la declaración
-        <strong>D1</strong>. No es una queja de completitud: entre las que faltaban está la
-        <strong>9</strong>, que es exactamente la que explica por qué funciona bloquear. 2 de las doce exigen independencia, y por eso
+      <p class="rejilla-nota">La <strong>9</strong> es la que explica por qué funciona
+        bloquear. Dos de las doce exigen independencia, y por eso
         se comprueban sobre la <em>medida producto</em> de las durezas —los cien pares con igual
         peso—, donde la covarianza es cero por construcción. La <strong>12</strong> es la única que
         se enuncia como desigualdad, así que comprobarla es exigir que los dos lados
@@ -5623,8 +5618,7 @@ print(f"  Cov de los diez pares observados = {Cov_emp(dureza_p1, dureza_p2):.6f}
           <pre><code class="language-r"># ---------------------------------------------------------------------------
 # LAS PROPIEDADES 1 A 6: UNA CONSTANTE Y UNA VARIABLE.
 #
-# Son las seis que traia el material del semestre pasado, y las seis que casi
-# todo el mundo recuerda. Ninguna necesita hablar de dos variables.
+# Las seis primeras: una sola variable y una constante.
 # ---------------------------------------------------------------------------
 CTE &lt;- 2.5
 # La diferencia se imprime con doce decimales y no en notacion cientifica a
@@ -5653,8 +5647,7 @@ propiedad_a0(6, "V(cy) = c^2 V(y)",      V_emp(CTE * cemento_mod), CTE^2 * V_emp
           <pre><code class="language-python"># ---------------------------------------------------------------------------
 # LAS PROPIEDADES 1 A 6: UNA CONSTANTE Y UNA VARIABLE.
 #
-# Son las seis que traia el material del semestre pasado, y las seis que casi
-# todo el mundo recuerda. Ninguna necesita hablar de dos variables.
+# Las seis primeras: una sola variable y una constante.
 # ---------------------------------------------------------------------------
 CTE = 2.5
 
@@ -5685,8 +5678,7 @@ propiedad_a0(6, "V(cy) = c^2 V(y)", V_emp(CTE * cemento_mod), CTE ** 2 * V_emp(c
       </div>
 
       <p>Las seis se comprueban sobre el cemento modificado con $c = 2.5$: nada sorprendente, y ese es justo el
-        punto. La columna de la diferencia se imprime con doce decimales y sin notación científica a propósito, para
-        que lo que se lea sea que <strong>los dos lados coinciden</strong>, y no cuánto vale el residuo de la coma
+        punto. La columna de la diferencia lleva doce decimales para que se vea que <strong>los dos lados coinciden</strong>, y no cuánto vale el residuo de la coma
         flotante.</p>
 
       <h3>La novena, que es el punto del módulo</h3>
@@ -5704,8 +5696,8 @@ propiedad_a0(6, "V(cy) = c^2 V(y)", V_emp(CTE * cemento_mod), CTE ** 2 * V_emp(c
 #   8.  V(y1 + y2) = V(y1) + V(y2) + 2 Cov(y1, y2)
 #   9.  V(y1 - y2) = V(y1) + V(y2) - 2 Cov(y1, y2)    &lt;-- EL PUNTO DEL MODULO
 #
-# La 9 es la que el material anterior no enunciaba, y es la que explica por que
-# funciona bloquear: si las dos medidas estan CORRELACIONADAS positivamente, el
+# La 9 es la que explica por que funciona bloquear:
+# si las dos medidas estan CORRELACIONADAS positivamente, el
 # -2Cov se come parte de la variabilidad de la diferencia.
 #
 # Aqui se mide sobre las durezas por partida doble: con los operadores
@@ -5731,7 +5723,7 @@ v2_obs  &lt;- var(dureza_p2)
 cov_obs &lt;- cov(dureza_p1, dureza_p2)
 vd_obs  &lt;- var(dureza_p1 - dureza_p2)
 vs_obs  &lt;- var(dureza_p1 + dureza_p2)
-cat("\ncon el divisor n-1, que es lo que se publica:\n")
+cat("\ncon el divisor n-1:\n")
 cat(sprintf("  V(y1) = %.5f   V(y2) = %.5f   Cov = %.5f   r = %.6f\n",
             v1_obs, v2_obs, cov_obs, cor(dureza_p1, dureza_p2)))
 cat(sprintf("  V(y1)+V(y2) = %.5f      2Cov = %.5f\n", v1_obs + v2_obs, 2 * cov_obs))
@@ -5752,7 +5744,7 @@ cat(sprintf("razon: %.5f veces mas ancho por tirar un termino que si esta\n",
 #&gt;    8. V(y1+y2) = V1+V2+2Cov                         18.010000 =    18.010000   dif 0.000000000000
 #&gt;    9. V(y1-y2) = V1+V2-2Cov                          1.290000 =     1.290000   dif 0.000000000000
 #&gt;
-#&gt; con el divisor n-1, que es lo que se publica:
+#&gt; con el divisor n-1:
 #&gt;   V(y1) = 5.73333   V(y2) = 4.98889   Cov = 4.64444   r = 0.868417
 #&gt;   V(y1)+V(y2) = 10.72222      2Cov = 9.28889
 #&gt;   V(y1-y2) = 1.43333 = 10.72222 - 9.28889
@@ -5772,8 +5764,8 @@ cat(sprintf("razon: %.5f veces mas ancho por tirar un termino que si esta\n",
 #   8.  V(y1 + y2) = V(y1) + V(y2) + 2 Cov(y1, y2)
 #   9.  V(y1 - y2) = V(y1) + V(y2) - 2 Cov(y1, y2)    &lt;-- EL PUNTO DEL MODULO
 #
-# La 9 es la que el material anterior no enunciaba, y es la que explica por que
-# funciona bloquear: si las dos medidas estan CORRELACIONADAS positivamente, el
+# La 9 es la que explica por que funciona bloquear:
+# si las dos medidas estan CORRELACIONADAS positivamente, el
 # -2Cov se come parte de la variabilidad de la diferencia.
 #
 # Aqui se mide sobre las durezas por partida doble: con los operadores
@@ -5797,7 +5789,7 @@ v2_obs = dureza_p2.var(ddof=1)
 cov_obs = np.cov(dureza_p1, dureza_p2, ddof=1)[0, 1]
 vd_obs = (dureza_p1 - dureza_p2).var(ddof=1)
 vs_obs = (dureza_p1 + dureza_p2).var(ddof=1)
-print("\ncon el divisor n-1, que es lo que se publica:")
+print("\ncon el divisor n-1:")
 print(f"  V(y1) = {v1_obs:.5f}   V(y2) = {v2_obs:.5f}   Cov = {cov_obs:.5f}   "
       f"r = {np.corrcoef(dureza_p1, dureza_p2)[0, 1]:.6f}")
 print(f"  V(y1)+V(y2) = {v1_obs + v2_obs:.5f}      2Cov = {2 * cov_obs:.5f}")
@@ -5817,7 +5809,7 @@ print(f"razon: {np.sqrt((v1_obs + v2_obs) / 10) / np.sqrt(vd_obs / 10):.5f} vece
 #&gt;    8. V(y1+y2) = V1+V2+2Cov                         18.010000 =    18.010000   dif 0.000000000000
 #&gt;    9. V(y1-y2) = V1+V2-2Cov                          1.290000 =     1.290000   dif 0.000000000000
 #&gt;
-#&gt; con el divisor n-1, que es lo que se publica:
+#&gt; con el divisor n-1:
 #&gt;   V(y1) = 5.73333   V(y2) = 4.98889   Cov = 4.64444   r = 0.868417
 #&gt;   V(y1)+V(y2) = 10.72222      2Cov = 9.28889
 #&gt;   V(y1-y2) = 1.43333 = 10.72222 - 9.28889
@@ -6165,8 +6157,8 @@ print(f"\nS2 a mano y con la funcion del lenguaje: "
 #     E[ S2 con divisor n-1 ] = sigma2            (insesgado, para todo n)
 #     E[ S2 con divisor n   ] = sigma2 (n-1)/n    (sesgado por -1/n)
 #
-# Y el sesgo relativo sale EXACTAMENTE -1/n, sin error de simulacion que
-# declarar, porque no hay simulacion.
+# Y el sesgo relativo sale EXACTAMENTE -1/n: es una cuenta, no una
+# simulacion.
 # ---------------------------------------------------------------------------
 poblacion_a0 &lt;- c(1, 2, 3, 5, 9)
 mu_pob    &lt;- mean(poblacion_a0)
@@ -6211,8 +6203,8 @@ cat(sprintf("\ny -1/n para esos mismos n: %s\n",
 #     E[ S2 con divisor n-1 ] = sigma2            (insesgado, para todo n)
 #     E[ S2 con divisor n   ] = sigma2 (n-1)/n    (sesgado por -1/n)
 #
-# Y el sesgo relativo sale EXACTAMENTE -1/n, sin error de simulacion que
-# declarar, porque no hay simulacion.
+# Y el sesgo relativo sale EXACTAMENTE -1/n: es una cuenta, no una
+# simulacion.
 # ---------------------------------------------------------------------------
 poblacion_a0 = np.array([1.0, 2.0, 3.0, 5.0, 9.0])
 mu_pob = poblacion_a0.mean()
@@ -6692,8 +6684,10 @@ for n in (2, 10):
 
       <p>El enunciado que todo el mundo recuerda es cualitativo: la media de muchas observaciones
         <strong>independientes de una misma población</strong> se parece a una normal, sea cual sea la forma de esa
-        población, siempre que tenga <strong>varianza finita</strong>. La pregunta útil es otra — <strong>cuánto</strong> se parece, y
-        con qué $n$ — y esa tiene respuesta numérica.</p>
+        población, siempre que tenga <strong>varianza finita</strong>. La pregunta útil es otra: <strong>cuánto</strong> se parece, y
+        con qué $n$. La responde la <strong>distancia de Kolmogórov</strong>, que es la mayor separación vertical entre
+        la función de distribución acumulada de la media tipificada y la de la normal. Vale $0$ cuando son la misma
+        curva.</p>
 
       <!-- La única tabla del anexo más ancha que la caja del módulo en escritorio: mide
            1011 px contra 960, y el exceso está repartido entre sus nueve columnas, así que
@@ -6715,10 +6709,9 @@ for n in (2, 10):
           <tr><td><strong>Normal</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><strong>Uniforme</strong></td><td>0</td><td>-1.2</td><td>0.0572067</td><td>0.0164308</td><td>0.0057133</td><td>0.00281319</td><td>0.000924308</td><td>0.000275889</td></tr><tr><td><strong>Exponencial</strong></td><td>2</td><td>6</td><td>0.158655</td><td>0.0944625</td><td>0.0596286</td><td>0.0421137</td><td>0.0242914</td><td>0.0133001</td></tr><tr><td><strong>Bimodal</strong></td><td>0</td><td>-1.3122</td><td>0.103617</td><td>0.0310057</td><td>0.00584571</td><td>0.0030883</td><td>0.00101242</td><td>0.000301839</td></tr><tr><td><strong>Bernoulli(0.2)</strong> <span class="text-gray-600">(discreta)</span></td><td>1.5</td><td>0.25</td><td>0.491462</td><td>0.40025</td><td>0.23728</td><td>0.1778</td><td>0.10697</td><td>0.0594616</td></tr>
         </tbody>
       </table>
-      <p class="rejilla-nota">Ninguna de estas cifras sale de un Monte Carlo: las cinco poblaciones
+      <p class="rejilla-nota">Estas cifras no son simuladas: las cinco poblaciones
         se <strong>eligieron</strong> porque la distribución de la suma de $n$ observaciones tiene
-        forma cerrada en las cinco, así que la distancia se <em>calcula</em>. Es la declaración
-        <strong>D4</strong>. Las dos primeras columnas son las de la población, y las de $\bar y$
+        forma cerrada en las cinco, así que la distancia se <em>calcula</em>. Las dos primeras columnas son las de la población, y las de $\bar y$
         salen de ellas sin ninguna cuenta más:
         $\gamma_1(\bar y)=\gamma_1(y)/\sqrt{n}$ y $\gamma_2(\bar y)=\gamma_2(y)/n$. Léase
         la fila de la exponencial: con $n=30$ —el umbral que se repite en todas partes— todavía
@@ -6757,9 +6750,7 @@ for n in (2, 10):
 # Con la exponencial y n = 30 -el umbral que se repite en todas partes- todavia
 # queda un 2.4 %. Con n = 100 baja a la mitad. Llega, pero despacio.
 # ---------------------------------------------------------------------------
-# La misma regla de redondeo que usa el precalculo del anexo: cuatro decimales
-# o seis cifras significativas, lo que sea mas fino. Asi la cifra que imprime el
-# bloque y la que publica el texto son la misma, digito a digito.
+# Cuatro decimales o seis cifras significativas, lo que sea mas fino.
 sig6 &lt;- function(x, dec = 4, sig = 6) {
   vapply(x, function(v) {
     if (!is.finite(v) || v == 0) return(v)
@@ -6806,9 +6797,7 @@ cat(sprintf("%.1f para todo n, porque la media de normales ya es normal con n = 
 # Con la exponencial y n = 30 -el umbral que se repite en todas partes- todavia
 # queda un 2.4 %. Con n = 100 baja a la mitad. Llega, pero despacio.
 # ---------------------------------------------------------------------------
-# La misma regla de redondeo que usa el precalculo del anexo: cuatro decimales
-# o seis cifras significativas, lo que sea mas fino. Asi la cifra que imprime el
-# bloque y la que publica el texto son la misma, digito a digito.
+# Cuatro decimales o seis cifras significativas, lo que sea mas fino.
 def sig6(x, dec=4, sig=6):
     v = float(x)
     if not np.isfinite(v) or v == 0:
@@ -6885,7 +6874,7 @@ print(f"{np.abs(stats.norm.cdf(rejilla_z) - stats.norm.cdf(rejilla_z)).max():.1f
         </div>
         <h2 class="text-3xl font-bold text-gray-900 mb-4" style="border:none; padding:0;">A0.7 Las tres
           distribuciones derivadas: $\chi^2$, $t$ y $F$
-          <span class="text-gray-400 font-normal text-2xl">/ Where they come from</span>
+          <span class="text-gray-400 font-normal text-2xl">/ Chi-square, t and F</span>
         </h2>
         <div class="bg-gray-50 rounded-lg p-4 border border-gray-200 flex items-start gap-3">
           <span class="text-xl">🎯</span>
@@ -7014,10 +7003,10 @@ for x in (0.5, 1.5, 3.0):
         tanto con los grados de libertad: con $k=1$ la densidad se dispara cerca de cero, y a partir de $k=3$ ya
         tiene una joroba clara.</p>
 
-      <p>El bloque cierra con un <strong>anclaje</strong>, que es la manera de no publicar una curva bonita y falsa:
-        la $\chi^2$ con dos grados de libertad <strong>es</strong> la exponencial de media $2$, una distribución que
-        se conoce por otro camino. Las dos acumuladas coinciden hasta la duodécima cifra en los tres puntos
-        impresos, y el precálculo lo comprueba en cuarenta.</p>
+      <p>El bloque cierra con un <strong>anclaje</strong>: un caso en que la curva tiene que coincidir con otra que ya
+        se conoce por otro camino. El módulo tiene cuatro, K1 a K4, y el A0.9 los reúne. El primero, <strong>K1</strong>,
+        es este: la $\chi^2$ con dos grados de libertad <strong>es</strong> la exponencial de media $2$. Las dos
+        acumuladas coinciden hasta la duodécima cifra en los tres puntos impresos.</p>
 
       <div class="derivacion">
         <button type="button" class="derivacion-boton" aria-expanded="false" aria-controls="der-momentos-chi2">
@@ -7156,7 +7145,7 @@ for x in (0.5, 1.0, 2.0):
         veces sale pequeño produce cocientes grandes, y esos cocientes grandes son exactamente la masa que la $t$
         tiene en las colas y la normal no.</p>
 
-      <p>El anclaje de este bloque es la $t$ con un grado de libertad, que <strong>es</strong> la distribución de
+      <p>El anclaje de este bloque, <strong>K2</strong>, es la $t$ con un grado de libertad, que <strong>es</strong> la distribución de
         Cauchy — la que no tiene media. Coincide hasta la duodécima cifra, y el caso extremo es el que más
         tranquiliza: si la construcción aguanta ahí, aguanta en el resto.</p>
 
@@ -7367,8 +7356,8 @@ for nu1, nu2 in ((1, 10), (5, 10), (10, 30)):
 
       <h3>«Para $n$ mayor que 30 las diferencias son despreciables»</h3>
 
-      <p>Esa frase estaba escrita en el material del semestre pasado, y es un juicio disfrazado de umbral. La única
-        manera honesta de sostenerlo o de tirarlo es publicar la cantidad.</p>
+      <p>La frase suena a resultado, y es un juicio disfrazado de umbral. Para sostenerla o descartarla hay que mirar
+        cuánto valen esas diferencias.</p>
 
             <table>
         <caption>Cuánto se parece la $t_\nu$ a la normal estándar, medido en vez de
@@ -7382,15 +7371,12 @@ for nu1, nu2 in ((1, 10), (5, 10), (10, 30)):
           <tr><td>1</td><td>0.125582</td><td>12.7062</td><td>548.2877 %</td></tr><tr><td>2</td><td>0.0710709</td><td>4.30265</td><td>119.5271 %</td></tr><tr><td>3</td><td>0.0492967</td><td>3.18245</td><td>62.3727 %</td></tr><tr><td>4</td><td>0.0376726</td><td>2.77645</td><td>41.658 %</td></tr><tr><td>5</td><td>0.0304644</td><td>2.57058</td><td>31.1545 %</td></tr><tr><td>6</td><td>0.0255636</td><td>2.44691</td><td>24.8447 %</td></tr><tr><td>7</td><td>0.0220177</td><td>2.36462</td><td>20.6463 %</td></tr><tr><td>8</td><td>0.0193338</td><td>2.306</td><td>17.6554 %</td></tr><tr><td>9</td><td>0.0172322</td><td>2.26216</td><td>15.4183 %</td></tr><tr><td>10</td><td>0.0155421</td><td>2.22814</td><td>13.6826 %</td></tr><tr><td>15</td><td>0.0104263</td><td>2.13145</td><td>8.74942 %</td></tr><tr><td>20</td><td>0.00784335</td><td>2.08596</td><td>6.42866 %</td></tr><tr><td>25</td><td>0.00628587</td><td>2.05954</td><td>5.08043 %</td></tr><tr><td>30</td><td>0.00524435</td><td>2.04227</td><td>4.19949 %</td></tr><tr><td>40</td><td>0.00393898</td><td>2.02108</td><td>3.11799 %</td></tr><tr><td>60</td><td>0.00262976</td><td>2.0003</td><td>2.05789 %</td></tr><tr><td>120</td><td>0.00131674</td><td>1.97993</td><td>1.01871 %</td></tr>
         </tbody>
       </table>
-      <p class="rejilla-nota">«Para $n>30$ las diferencias son generalmente despreciables» es la
-        frase del material anterior, y es un juicio disfrazado de umbral: es la declaración
-        <strong>D2</strong>. Con $\nu=30$ el valor crítico al 5 % todavía excede al normal en un
+      <p class="rejilla-nota">«Para $n>30$ las diferencias son generalmente despreciables» es un
+        juicio disfrazado de umbral. Con $\nu=30$ el valor crítico al 5 % todavía excede al normal en un
         <strong>4.19949 %</strong> y la distancia máxima entre las dos
         acumuladas vale 0.00524435; con $\nu=120$ el exceso baja al
         1.01871 %. Despreciable <em>respecto de qué</em> es la pregunta
-        que el umbral no hace, y por eso el anexo publica las columnas y deja el juicio al lector.
-        Se muestran 17 de los 33 valores de $\nu$ que trae el
-        precálculo; los demás están en el simulador <code>familia-t</code>.</p>
+        que el umbral no hace. Hay más valores de $\nu$ en el simulador S5.</p>
 
             <div class="code-tabs">
         <div class="code-tabs-nav" role="tablist" aria-label="La convergencia de la t a la normal, medida en vez de afirmada">
@@ -7401,8 +7387,7 @@ for nu1, nu2 in ((1, 10), (5, 10), (10, 30)):
           <pre><code class="language-r"># ---------------------------------------------------------------------------
 # «PARA n &gt; 30 LAS DIFERENCIAS SON DESPRECIABLES»: LA FRASE, Y LA CIFRA.
 #
-# Es lo que decia el material del semestre pasado, y es un juicio disfrazado de
-# umbral. Estas dos columnas dicen que significa: con 30 grados de libertad el
+# Es un juicio disfrazado de umbral. Estas dos columnas dicen que significa: con 30 grados de libertad el
 # valor critico al 5 % todavia excede al normal en un 4.2 %, y la distancia
 # maxima entre las dos acumuladas no es cero.
 #
@@ -7431,8 +7416,7 @@ for (nu in c(1L, 2L, 5L, 10L, 30L, 120L)) {
           <pre><code class="language-python"># ---------------------------------------------------------------------------
 # «PARA n &gt; 30 LAS DIFERENCIAS SON DESPRECIABLES»: LA FRASE, Y LA CIFRA.
 #
-# Es lo que decia el material del semestre pasado, y es un juicio disfrazado de
-# umbral. Estas dos columnas dicen que significa: con 30 grados de libertad el
+# Es un juicio disfrazado de umbral. Estas dos columnas dicen que significa: con 30 grados de libertad el
 # valor critico al 5 % todavia excede al normal en un 4.2 %, y la distancia
 # maxima entre las dos acumuladas no es cero.
 #
@@ -7482,7 +7466,7 @@ for nu in (1, 2, 5, 10, 30, 120):
         </div>
         <h2 class="text-3xl font-bold text-gray-900 mb-4" style="border:none; padding:0;">A0.8 Para qué sirve todo
           esto: distribución de referencia, valor $p$ e intervalo
-          <span class="text-gray-400 font-normal text-2xl">/ The bridge</span>
+          <span class="text-gray-400 font-normal text-2xl">/ Reference distribution, p-value and interval</span>
         </h2>
         <div class="bg-gray-50 rounded-lg p-4 border border-gray-200 flex items-start gap-3">
           <span class="text-xl">🎯</span>
@@ -7552,7 +7536,7 @@ cat(sprintf("muestra: cemento modificado (n = %d)\n", n_ref))
 cat(sprintf("  media                     %.6f\n", mean(cemento_mod)))
 cat(sprintf("  S                         %.6f\n", sd(cemento_mod)))
 cat(sprintf("  error estandar S/sqrt(n)  %.6f\n", ee_ref))
-cat(sprintf("  valor de referencia mu0   %.1f        (declarado, no sale del libro)\n", mu0_ref))
+cat(sprintf("  valor de referencia mu0   %.1f        (elegido aqui, no sale del libro)\n", mu0_ref))
 cat(sprintf("\nestadistico  (media - mu0)/ee = %.10g\n", sig6(t_obs)))
 cat(sprintf("distribucion de referencia: t con %d grados de libertad\n", gl_ref))
 cat(sprintf("area de las dos colas mas alla de %.10g: %.10g\n",
@@ -7560,8 +7544,7 @@ cat(sprintf("area de las dos colas mas alla de %.10g: %.10g\n",
 cat(sprintf("valor critico al 5 %%: %.10g   -&gt; %.10g lo supera\n",
             sig6(qt(0.975, gl_ref)), sig6(abs(t_obs))))
 
-# La segunda via, que tiene que dar lo mismo (regla del material: toda cifra
-# publicada sale por dos caminos).
+# La segunda via, que tiene que dar lo mismo.
 prueba &lt;- t.test(cemento_mod, mu = mu0_ref)
 cat(sprintf("\nla funcion del lenguaje da t = %.10g y area = %.10g\n",
             sig6(unname(prueba$statistic)), sig6(prueba$p.value)))
@@ -7569,7 +7552,7 @@ cat(sprintf("\nla funcion del lenguaje da t = %.10g y area = %.10g\n",
 #&gt;   media                     16.764000
 #&gt;   S                         0.316446
 #&gt;   error estandar S/sqrt(n)  0.100069
-#&gt;   valor de referencia mu0   16.5        (declarado, no sale del libro)
+#&gt;   valor de referencia mu0   16.5        (elegido aqui, no sale del libro)
 #&gt;
 #&gt; estadistico  (media - mu0)/ee = 2.63818
 #&gt; distribucion de referencia: t con 9 grados de libertad
@@ -7605,7 +7588,7 @@ print(f"muestra: cemento modificado (n = {n_ref})")
 print(f"  media                     {cemento_mod.mean():.6f}")
 print(f"  S                         {cemento_mod.std(ddof=1):.6f}")
 print(f"  error estandar S/sqrt(n)  {ee_ref:.6f}")
-print(f"  valor de referencia mu0   {mu0_ref:.1f}        (declarado, no sale del libro)")
+print(f"  valor de referencia mu0   {mu0_ref:.1f}        (elegido aqui, no sale del libro)")
 print(f"\nestadistico  (media - mu0)/ee = {sig6(t_obs):.10g}")
 print(f"distribucion de referencia: t con {gl_ref} grados de libertad")
 print(f"area de las dos colas mas alla de {sig6(abs(t_obs)):.10g}: "
@@ -7613,8 +7596,7 @@ print(f"area de las dos colas mas alla de {sig6(abs(t_obs)):.10g}: "
 print(f"valor critico al 5 %: {sig6(stats.t.ppf(0.975, gl_ref)):.10g}   -&gt; "
       f"{sig6(abs(t_obs)):.10g} lo supera")
 
-# La segunda via, que tiene que dar lo mismo (regla del material: toda cifra
-# publicada sale por dos caminos).
+# La segunda via, que tiene que dar lo mismo.
 prueba = stats.ttest_1samp(cemento_mod, mu0_ref)
 print(f"\nla funcion del lenguaje da t = {sig6(prueba.statistic):.10g} y "
       f"area = {sig6(prueba.pvalue):.10g}")
@@ -7622,7 +7604,7 @@ print(f"\nla funcion del lenguaje da t = {sig6(prueba.statistic):.10g} y "
 #&gt;   media                     16.764000
 #&gt;   S                         0.316446
 #&gt;   error estandar S/sqrt(n)  0.100069
-#&gt;   valor de referencia mu0   16.5        (declarado, no sale del libro)
+#&gt;   valor de referencia mu0   16.5        (elegido aqui, no sale del libro)
 #&gt;
 #&gt; estadistico  (media - mu0)/ee = 2.63818
 #&gt; distribucion de referencia: t con 9 grados de libertad
@@ -7634,9 +7616,9 @@ print(f"\nla funcion del lenguaje da t = {sig6(prueba.statistic):.10g} y "
       </div>
 
       <p>Los diez datos del mortero modificado dan media $16.764$ y $S = 0.316446$, así que el error estándar es
-        $0.100069$. Frente al valor de referencia $16.5$, el estadístico vale $2.63818$. Y la distribución de
-        referencia es una $t$ con <strong>nueve</strong> grados de libertad — nueve, no diez, por la restricción del
-        módulo A0.5 —. El área de las dos colas más allá de $2.63818$ es $0.0269941$, y el valor crítico al 5 % es
+        $0.100069$. Frente al valor de referencia $16.5$, el estadístico vale $2.63818$. Si las diez
+        observaciones son independientes y salen de una población normal, la distribución de referencia es una $t$ con
+        <strong>nueve</strong> grados de libertad — nueve, no diez, por la restricción del módulo A0.5 —. El área de las dos colas más allá de $2.63818$ es $0.0269941$, y el valor crítico al 5 % es
         $2.26216$, que el estadístico supera.</p>
 
       <div class="definition">
@@ -7823,15 +7805,13 @@ print(f"\nen los dos extremos el area vale {area_de_mu(ic_ref[0]):.6f} y "
       <p class="rejilla-nota">Las tres derivadas no se postulan: se <strong>construyen</strong> a
         partir de la normal, y cada una queda amarrada a un caso con respuesta conocida en otro
         sitio, que es como se sabe que la curva dibujada es la que se dice y no una parecida:</p>
-      <p class="rejilla-nota"><strong>K1</strong> · $\chi^2_2$ es la exponencial de media 2 <span class="text-gray-600">(comprobada en 40 puntos)</span><br><strong>K2</strong> · $t_1$ es la distribución de Cauchy <span class="text-gray-600">(comprobada en 40 puntos)</span><br><strong>K3</strong> · $F_{1,\nu} = t_\nu^2$ <span class="text-gray-600">(comprobada en 20 puntos)</span><br><strong>K4</strong> · $F_{\nu,\infty} = \chi^2_\nu/\nu$ <span class="text-gray-600">(comprobada en 4 puntos)</span></p>
+      <p class="rejilla-nota"><strong>K1</strong> · $\chi^2_2$ es la exponencial de media 2<br><strong>K2</strong> · $t_1$ es la distribución de Cauchy<br><strong>K3</strong> · $F_{1,\nu} = t_\nu^2$<br><strong>K4</strong> · $F_{\nu,\infty} = \chi^2_\nu/\nu$</p>
       <p class="rejilla-nota">Todo lo que hay en esta tabla son <strong>objetos</strong>. Qué se
         hace con ellos —qué prueba, con qué hipótesis y con qué conclusión— es el
-        <a href="capitulo-1-introduccion-comparativos.html">capítulo 1</a>, y es la frontera que
-        este anexo no cruza a propósito.</p>
+        <a href="capitulo-1-introduccion-comparativos.html">capítulo 1</a>.</p>
 
-      <p>La columna de la media y la de la varianza no están tecleadas. Se calculan por <strong>cuadratura</strong>
-        sobre la densidad que el propio anexo publica, y se enfrentan a la fórmula: si una fórmula estuviera mal
-        escrita, las dos columnas dejarían de coincidir.</p>
+      <p>Las fórmulas de la media y la varianza se pueden comprobar: basta integrar numéricamente la densidad y
+        comparar. Es lo que hace el bloque.</p>
 
             <div class="code-tabs">
         <div class="code-tabs-nav" role="tablist" aria-label="Las cuatro distribuciones, con sus momentos por cuadratura">
@@ -7842,7 +7822,7 @@ print(f"\nen los dos extremos el area vale {area_de_mu(ic_ref[0]):.6f} y "
           <pre><code class="language-r"># ---------------------------------------------------------------------------
 # LAS CUATRO DISTRIBUCIONES, EN UNA TABLA.
 #
-# La tabla no se teclea: la media y la varianza de cada una se calculan por
+# La media y la varianza de cada distribucion se calculan por
 # cuadratura sobre su propia densidad y se enfrentan a la formula. Si una
 # formula estuviera mal escrita, las dos columnas dejarian de coincidir.
 #
@@ -7888,7 +7868,7 @@ cat(sprintf("  %-14s %-30s %10.6f %10.6f %10.6f %10.6f\n",
             2 * (20^2) * (5 + 20 - 2) / (5 * (20 - 2)^2 * (20 - 4)), q4$varianza))
 
 cat("\nlas cuatro columnas de la izquierda son la formula; las de la derecha,\n")
-cat("la integral de la densidad publicada. No se teclea ninguna.\n")
+cat("la integral de la densidad.\n")
 #&gt;   distribucion   de donde sale                       media   cuadrat.   varianza   cuadrat.
 #&gt;   N(0,1)         el limite de toda media          0.000000   0.000000   1.000000   1.000000
 #&gt;   chi2 con 5     suma de 5 normales^2             5.000000   5.000000  10.000000  10.000000
@@ -7896,13 +7876,13 @@ cat("la integral de la densidad publicada. No se teclea ninguna.\n")
 #&gt;   F con 5 y 20   cociente de dos chi2/nu          1.111111   1.111111   0.709877   0.709877
 #&gt;
 #&gt; las cuatro columnas de la izquierda son la formula; las de la derecha,
-#&gt; la integral de la densidad publicada. No se teclea ninguna.</code></pre>
+#&gt; la integral de la densidad.</code></pre>
         </div>
         <div class="code-tab-panel" data-lang="python" hidden>
           <pre><code class="language-python"># ---------------------------------------------------------------------------
 # LAS CUATRO DISTRIBUCIONES, EN UNA TABLA.
 #
-# La tabla no se teclea: la media y la varianza de cada una se calculan por
+# La media y la varianza de cada distribucion se calculan por
 # cuadratura sobre su propia densidad y se enfrentan a la formula. Si una
 # formula estuviera mal escrita, las dos columnas dejarian de coincidir.
 #
@@ -7947,7 +7927,7 @@ for nombre, origen, media, varianza, dens, desde, hasta in FILAS:
           f"{varianza:10.6f} {q['varianza']:10.6f}")
 
 print("\nlas cuatro columnas de la izquierda son la formula; las de la derecha,")
-print("la integral de la densidad publicada. No se teclea ninguna.")
+print("la integral de la densidad.")
 #&gt;   distribucion   de donde sale                       media   cuadrat.   varianza   cuadrat.
 #&gt;   N(0,1)         el limite de toda media          0.000000   0.000000   1.000000   1.000000
 #&gt;   chi2 con 5     suma de 5 normales^2             5.000000   5.000000  10.000000  10.000000
@@ -7955,7 +7935,7 @@ print("la integral de la densidad publicada. No se teclea ninguna.")
 #&gt;   F con 5 y 20   cociente de dos chi2/nu          1.111111   1.111111   0.709877   0.709877
 #&gt;
 #&gt; las cuatro columnas de la izquierda son la formula; las de la derecha,
-#&gt; la integral de la densidad publicada. No se teclea ninguna.</code></pre>
+#&gt; la integral de la densidad.</code></pre>
         </div>
       </div>
 
@@ -7963,28 +7943,6 @@ print("la integral de la densidad publicada. No se teclea ninguna.")
         <strong>no siempre existen</strong>. La media pide $\nu_2 &gt; 2$ y depende solo de los grados de libertad del
         denominador; la varianza pide $\nu_2 &gt; 4$ y depende de los dos. Por eso la tabla usa $F(5,20)$ y no un par
         cualquiera.</p>
-
-      <h3>Las cinco declaraciones de este anexo</h3>
-
-      <p>Como los demás anexos del curso, este declara por escrito lo que sostiene sus decisiones y lo que encontró
-        por el camino: dos discrepancias con el material del semestre pasado, una convención de dibujo que cambia el
-        resultado, un fundamento y un método.</p>
-
-            <table>
-        <caption>Las 5 declaraciones de este anexo</caption>
-        <thead>
-          <tr><th scope="col">id</th><th scope="col">Tipo</th><th scope="col">Dónde</th>
-            <th scope="col">Qué, y por qué</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>F1</strong></td><td>⚫ fundamento</td><td>Anexo A0, módulo A0.1 y portada</td><td>El capítulo 1 del curso cubre Montgomery §1.1–1.6, §2.1 y §2.4–2.6, y SALTA §2.2 y §2.3.<br><span class="text-gray-600">Es la razón de que el anexo exista y de que sea el cero. Se sostiene sobre dos hechos comprobables: en el libro, §2.2 ocupa las pp. 25–28 y §2.3 las pp. 28–33, y §2.4 empieza en la p. 33; en el capítulo 1 publicado, los doce módulos van de «qué es diseñar un experimento» a la t de dos muestras sin pasar por las distribuciones de muestreo. El auditor lo verifica en los dos sitios.</span></td></tr><tr><td><strong>D1</strong></td><td>🟡 discrepancia</td><td>Material del semestre pasado, sección 1.2</td><td>Publica SEIS propiedades de E(·) y V(·): tres de la esperanza y tres de la varianza, la última «si X e Y son independientes». <em>Debería: Montgomery §2.2 enuncia DOCE.</em><br><span class="text-gray-600">No es una queja de completitud. Entre las que faltan están las dos que llevan covarianza, la 8 y la 9, y la 9 —V(y1−y2) con su −2Cov— es exactamente la que explica por qué bloquear funciona. El material anterior enseñaba la comparación pareada dos secciones más abajo sin haber enunciado la propiedad que la justifica.</span></td></tr><tr><td><strong>D2</strong></td><td>🟡 discrepancia</td><td>Material del semestre pasado, sección 1.3</td><td>«La distribución t converge a la normal estándar… para n &gt; 30 las diferencias son generalmente despreciables». <em>Debería: una cantidad, no un adjetivo.</em><br><span class="text-gray-600">Con 30 grados de libertad la distancia máxima entre las dos acumuladas todavía no es cero y el valor crítico al 5 % excede al normal en un porcentaje que se puede leer. El anexo publica las dos columnas y deja el juicio al lector, que es lo que un umbral escrito a ojo no hace.</span></td></tr><tr><td><strong>D3</strong></td><td>🔵 convencion</td><td>Anexo A0, módulo A0.2</td><td>El diagrama de caja dibuja los goznes de Tukey (<code>fivenum</code>). <em>Debería: declararlo, porque con n = 10 no coincide con <code>quantile()</code>.</em><br><span class="text-gray-600"><code>boxplot()</code> dibuja goznes; <code>geom_boxplot()</code> dibuja los cuantiles de tipo 7, los que devuelve <code>quantile()</code>. Con diez observaciones las dos convenciones difieren, así que publicar una caja sin decir cuál la hace irreproducible. Se publican las dos.</span></td></tr><tr><td><strong>D4</strong></td><td>🟢 metodo</td><td>Anexo A0, módulos A0.5 y A0.6</td><td>Ni el sesgo de n ni el teorema del límite central se simulan. <em>Debería: nada: es la regla 12 del precálculo aplicada.</em><br><span class="text-gray-600">El sesgo vale exactamente −1/n para cualquier población con varianza finita, y las cinco poblaciones del simulador se ELIGIERON porque la distribución de la suma de n observaciones tiene forma cerrada en las cinco. Un Monte Carlo aquí solo añadiría ruido a cifras exactas. El auditor sí simula, como contraste independiente y con su error de simulación declarado.</span></td></tr>
-        </tbody>
-      </table>
-      <p class="rejilla-nota"><strong>1</strong> convencion, <strong>2</strong> discrepancia, <strong>1</strong> fundamento, <strong>1</strong> metodo. Un <em>fundamento</em> es un hecho sobre el propio
-        material que sostiene una decisión de diseño; una <em>discrepancia</em>, dos afirmaciones
-        distintas sobre la misma cantidad; una <em>convención</em>, una elección que cambia el
-        dibujo y que por eso hay que decir en voz alta; un <em>método</em>, una decisión de cómo se
-        calcula algo. Las cinco se comprueban en el auditor de este anexo.</p>
 
       <h3>Autoevaluación</h3>
 
@@ -10737,7 +10695,7 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
           { texto: 'La $F$ está centrada cerca de <strong>cero</strong>, como la $t$ y la normal, porque numerador y denominador se compensan.', correcta: false,
             retro: 'Falso: cada ingrediente de la $F$ es una $\\chi^2$ dividida por sus grados de libertad, así que vale $1$ en media, y el cociente de dos cosas que valen $1$ está centrado cerca de <strong>uno</strong>: compensarse en una división es dar uno, no cero. Por eso un $F$ observado de $15$ llama la atención. Vuelve al módulo <strong>A0.7</strong>.' },
           { texto: 'Se cumple exactamente que $F_{1,\\nu} = t_\\nu^2$.', correcta: true,
-            retro: 'Cierto: es el anclaje <strong>K3</strong>, comprobado en veinte puntos. Con $\\nu = 10$, el crítico de la $F(1,10)$ vale $\\mathbf{4.9646}$ y el de la $t_{10}$ al $97.5\\ \\%$ vale $\\mathbf{2.22814}$, cuyo cuadrado es ese mismo número.' },
+            retro: 'Cierto: es el anclaje <strong>K3</strong>. Con $\\nu = 10$, el crítico de la $F(1,10)$ vale $\\mathbf{4.9646}$ y el de la $t_{10}$ al $97.5\\ \\%$ vale $\\mathbf{2.22814}$, cuyo cuadrado es ese mismo número.' },
           { texto: 'La $t$ con un grado de libertad tiene media cero, como todas las demás $t$, porque también es simétrica alrededor del cero.', correcta: false,
             retro: 'Falso, y es el caso extremo que amarra la construcción: la $t_1$ <strong>es</strong> la distribución de Cauchy, que <em>no tiene media</em>: su integral no converge. Simétrica sí es, y por eso su <em>mediana</em> es cero. Es el anclaje <strong>K2</strong>. Módulo <strong>A0.7</strong>.' }
         ]
@@ -10758,8 +10716,7 @@ const DATOS_ANEXO0 = {"cemento":{"fuente":"Montgomery (2017), Tabla 2.1 (p. 24):
         retroFallo: 'La relación es $F_{1,\\nu} = t_\\nu^2$, así que basta con elevar al cuadrado: ' +
           '$2.22814^2 = \\mathbf{4.9646}$. Si te salió $\\mathbf{2.22814}$ no elevaste; si te salió ' +
           'algo cercano a $\\mathbf{1.11}$ dividiste por dos en vez de elevar al cuadrado. Es el ' +
-          'anclaje <strong>K3</strong> del módulo <strong>A0.7</strong>, comprobado allí en veinte ' +
-          'puntos.',
+          'anclaje <strong>K3</strong> del módulo <strong>A0.7</strong>.',
         unidad: ''
       },
       {
